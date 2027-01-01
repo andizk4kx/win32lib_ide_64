@@ -1,0 +1,594 @@
+-- style.exw
+--
+-- Shows a variety of EuGrid features
+--
+-- Originally inspired by wstyles.exw by Dan Moyer
+-- (Although it's changed a bit since then!)
+--
+-- Phil Russell October 2002
+--
+-- V1.3 August 2004 Revamped to show new features
+
+
+without warning
+with trace
+
+include win32lib.ew
+include	eugrid.ew
+include	nat_sort.e
+
+atom		void
+integer		colname, coldob, colphone, colemail, colnavkey, coltext
+--constant TCS_MULTILINE = 512
+constant NEWLINE = 13&10
+
+-- bitmaps
+constant
+beany = loadBitmapFromFile( "beany.bmp" ),
+mail = loadBitmapFromFile( "mail.bmp" ),
+smokes = loadBitmapFromFile( "smokes.bmp" ),
+timeb = loadBitmapFromFile( "time.bmp" ), 
+happy = loadBitmapFromFile( "happy.bmp" ),
+hand = loadBitmapFromFile( "hand.bmp" ),
+hello = loadBitmapFromFile( "hello.bmp" )
+
+-- split euphoria logo
+constant
+eu11 = loadBitmapFromFile( "eu11.bmp" ),
+eu12 = loadBitmapFromFile( "eu12.bmp" ),
+eu13 = loadBitmapFromFile( "eu13.bmp" ),
+eu14 = loadBitmapFromFile( "eu14.bmp" ),
+
+eu21 = loadBitmapFromFile( "eu21.bmp" ),
+eu22 = loadBitmapFromFile( "eu22.bmp" ),
+eu23 = loadBitmapFromFile( "eu23.bmp" ),
+eu24 = loadBitmapFromFile( "eu24.bmp" ),
+
+eu31 = loadBitmapFromFile( "eu31.bmp" ),
+eu32 = loadBitmapFromFile( "eu32.bmp" ),
+eu33 = loadBitmapFromFile( "eu33.bmp" ),
+eu34 = loadBitmapFromFile( "eu34.bmp" ),
+
+eu41 = loadBitmapFromFile( "eu41.bmp" ),
+eu42 = loadBitmapFromFile( "eu42.bmp" ),
+eu43 = loadBitmapFromFile( "eu43.bmp" ),
+eu44 = loadBitmapFromFile( "eu44.bmp" )
+
+constant welcomedata = 
+{
+	{ eu11, eu12, eu13, eu14, ""},
+	{ eu21, eu22, eu23, eu24, ""},	
+	{ eu31, eu32, eu33, eu34, ""},
+	{ eu41, eu42, eu43, eu44, ""}
+}
+
+constant testdata =
+{
+	{"row1 col1", "row1 col2", "row1 col3", 11.11,	":-)", "a very long" & NEWLINE & "and dull bit of text" & NEWLINE & "for multiline columns",
+{"apple", "banana", "grape", "orange", "pear", "mango", "kiwi", "lychee", "melon" }, beany},
+	{"row2 col2", "row2 col2", "row2 col3", 22.22,	":-(", "a slightly longer " & NEWLINE & "and duller bit of text" & NEWLINE & "for multiline columns",
+{"red", "yellow", "green", "blue", "purple"}, mail},
+	{"row3 col1", "row3 col2", "row3 col3", 999,	":-p", "", "", smokes },
+	{"row4 col1", "row4 col2", "row4 col3", 0.001,	"=>", "", "", timeb },
+	{"row5 col1", "row5 col2", "row5 col3", 1,		"hi there!", "", {"red", "yellow", "green", "blue", "purple"}, 0 },
+	{"row6 col1", "row6 col2", "row6 col3", 1000000, ":-x", "", "", 0 },
+	{"row7 col1", "row7 col2", "row7 col3", 6.667,	12.5554, "", "", 0 }
+}
+constant combo_default =
+{ "spring", "summer", "autumn", "winter" }
+
+constant sort_data =
+{
+	{"1"},
+	{"2"},
+	{"10"},
+	{"3"},
+	{"11"},
+	{"4"},
+	{"9"},
+	{"5"},
+	{"111"}
+}
+
+constant property_data =
+{
+ {"Cell Font and Color", "Times New Roman", "Times New Roman", EGW_EDIT, 0, {}, Yellow, Blue, 0, {}, 0, EGW_True},
+ {"Cell Alignment", "Right aligned", {}, EGW_EDIT, EGW_RIGHT, {}, 0, 0, 0, {}, 0, EGW_True},
+ {"Cell Type - Static", "Static text", {}, EGW_STATIC, 0, {}, 0, 0, 0, {}, 0, EGW_False},
+ {"Cell Type - Combo", "Combo Box", {}, EGW_COMBO, 0, {"one", "two", "three"}, 0, 0, 0, {}, 0, EGW_True},
+ {"Cell Type - Dropdown List", {}, {}, EGW_DROPDOWN, 0, {"item 1", "item 2", "item 3"}, 0, 0, 0, {}, 0, EGW_False},
+ {"Cell Type - Checkbox", EGW_True, {}, EGW_CHECKBOX, 0, {}, 0, 0, 0, {}, 0, EGW_True},
+ {"Cell Type - Radio Button", EGW_True, {}, EGW_RADIOBUTTON, 0, {}, 0, 0, 0, {}, 0, EGW_True},
+ {"Cell Type - Picture", EGW_True, {}, EGW_PICTURE, 0, {}, 0, 0, 0, {}, 0, EGW_True},
+ {"Formatted Numeric Cell", 12.1, {}, EGW_EDIT, EGW_RIGHT, {}, 0, 0, EGW_NUMBER, "%-0.3f", 0, EGW_True},
+ {"Maximum Characters (5)", "12345", {}, EGW_EDIT, 0, {}, 0, 0, 0, {}, 5, EGW_True}
+}
+--*------------------------------------------------------*
+-- Create Windows
+--*------------------------------------------------------*
+constant
+
+MainWin = create( Window, "EuGrid 1.3.3 Style Demo", 0, 50, 50, 700, 400, 0 ),
+
+-- Hidden windows to provide hfonts (too lazy to use ezcreatefont!)
+fontTNR = create( LText, "", MainWin, 0,0,0,0,0),
+fontComic = create( LText, "", MainWin, 0,0,0,0,0),
+fontTerminal = create( LText, "", MainWin, 0,0,0,0,0),
+
+-- Tab window
+TabC = create(TabControl, "", MainWin, 5, 10, 680, 350, 0 ),
+TabI0 = create(TabItem, "Welcome!", TabC, 0,0,0,0,0 ),
+TabI1 = create(TabItem, "Cell Types", TabC, 0,0,0,0,0 ),
+TabI2 = create(TabItem, "Custom Sort", TabC, 0,0,0,0,0 ),
+TabI3 = create(TabItem, "Text Alignment", TabC, 0,0,0,0,0 ),
+TabI4 = create(TabItem, "Font", TabC, 0,0,0,0,0 ),
+TabI5 = create(TabItem, "Row Header", TabC, 0,0,0,0,0 ),
+TabI6 = create(TabItem, "Number Format", TabC, 0,0,0,0,0 ),
+TabI7 = create(TabItem, "Cell Attributes", TabC, 0,0,0,0,0 ),
+TabI8 = create(TabItem, "Colors", TabC, 0,0,0,0,0 ),
+TabI9 = create(TabItem, "Multiline Edit", TabC, 0,0,0,0,0 ),
+
+-- Grid Windows: create parms=(parent, x, y, width, height, show_window)
+grid0 = EGW_CreateGridEx( TabI0, 20, 40, 450, 132, EGW_True, {} ),
+grid1 = EGW_CreateGrid( TabI1, 20, 40, 645, 285, EGW_True ),
+grid2 = EGW_CreateGrid( TabI2, 20, 40, 645, 285, EGW_True ),
+grid3 = EGW_CreateGrid( TabI3, 20, 40, 645, 285, EGW_True ),
+grid4 = EGW_CreateGrid( TabI4, 20, 40, 645, 285, EGW_True ),
+grid5 = EGW_CreateGrid( TabI5, 20, 40, 645, 285, EGW_True ),
+grid6 = EGW_CreateGrid( TabI6, 20, 40, 645, 285, EGW_True ),
+grid7 = EGW_CreateGrid( TabI7, 20, 40, 645, 285, EGW_True ),
+grid8 = EGW_CreateGrid( TabI8, 20, 40, 645, 285, EGW_True ),
+grid9 = EGW_CreateGrid( TabI9, 20, 40, 645, 285, EGW_True ),
+
+label0 = create( LText, "This is a borderless grid window containing multiple bitmaps and a selection button.", TabI0, 20, 327, 400, 17,0),
+label1 = create( LText, "Various cell types. Row 3 is disabled, row 5 is non-editable, with a hidden dropdown list in column 6.", TabI1, 20, 327, 480, 20,0),
+label2 = create( LText, "Right-click on column headers to sort (Custom sort = Andy Serpa's natsort.e). Also shows multiple row selection.", TabI2, 20, 327, 600, 20,0),
+label3 = create( LText, "Text alignment options.", TabI3, 20, 327, 130, 20,0),
+label4 = create( LText, "Change of font for entire grid.", TabI4, 20, 327, 140, 20,0),
+label5 = create( LText, "Custom row headers based on the contents of a hidden data column.", TabI5, 20, 327, 330, 20,0),
+label6 = create( LText, "Formatting of number columns.", TabI6, 20, 327, 150, 20,0),
+label7 = create( LText, "Formatting of individual cells.", TabI7, 20, 327, 140, 20,0),
+label8 = create( LText, "(Lurid) colors.", TabI8, 20, 327, 120, 20,0),
+label9 = create( LText, "Display of multiline text.", TabI9, 20, 327, 140, 20,0),
+
+-- popup menu
+popMenu   = create( Popup, "", grid1, 0, 0, 0, 0, 0 ),
+popItem1  = create( MenuItem, "Item &1", popMenu, 0, 0, 0, 0, 0 ),
+popItem2  = create( MenuItem, "Item &2", popMenu, 0, 0, 0, 0, 0 )
+
+setWindowBackColor(label0, Yellow)
+setWindowBackColor(label1, Yellow)
+setWindowBackColor(label2, Yellow)
+setWindowBackColor(label3, Yellow)
+setWindowBackColor(label4, Yellow)
+setWindowBackColor(label5, Yellow)
+setWindowBackColor(label6, Yellow)
+setWindowBackColor(label7, Yellow)
+setWindowBackColor(label8, Yellow)
+setWindowBackColor(label9, Yellow)
+
+-- Collect fonts from hidden fields ( let win32lib handle the font resources )
+atom hFontTNR, hFontComic, hFontTerminal
+hFontTNR = 0
+hFontComic = 0
+hFontTerminal = 0
+
+--*------------------------------------------------------*
+-- Set individual grid attributes
+--*------------------------------------------------------*
+
+-- grid0 - welcome
+void = EGW_SetGridProperty( grid0, EGW_ROW_HEADER_WIDTH, 0)
+void = EGW_SetGridProperty( grid0, EGW_COL_HEADER_HEIGHT, 0)
+void = EGW_SetGridProperty( grid0, EGW_ROW_HEIGHT, 32 )
+void = EGW_SetGridProperty( grid0, EGW_CELL_BORDER, EGW_False )
+void = EGW_SetGridProperty( grid0, EGW_LINE_COLOR, EGW_GetGridProperty( grid0, EGW_BACKGROUND_COLOR))
+
+-- grid1 - multiple select, bitmaps, select buttons
+void = EGW_SetGridProperty( grid1, EGW_ROW_SELECT, EGW_MULTIPLE)
+void = EGW_SetGridProperty( grid1, EGW_ALLOW_SELECT_ALL, EGW_False)
+void = EGW_SetGridProperty( grid1, EGW_ROW_HEIGHT, 50 )
+void = EGW_SetGridProperty( grid1, EGW_ROW_HEADER_WIDTH, 25 )
+void = EGW_SetGridProperty( grid1, EGW_COL_HEADER_HEIGHT, 85)
+void = EGW_SetGridProperty( grid1, EGW_SELECTBUTTON_WIDTH, 23)
+void = EGW_SetGridProperty( grid1, EGW_SELECTBUTTON_HEIGHT, 25)
+void = EGW_SetGridProperty( grid1, EGW_ROW_HEADER_WIDTH, 45)
+--void = EGW_SetGridProperty( grid1, EGW_ROW_HEADER_BITMAP, hand)
+void = EGW_SetGridProperty( grid1, EGW_ROW_HEADER_BITMAP_DATACOL, 8)
+
+-- grid2 - allow multiple row select
+void = EGW_SetGridProperty( grid2, EGW_ROW_SELECT, EGW_MULTIPLE)
+void = EGW_SetGridProperty( grid2, EGW_ROW_HEADER_WIDTH, 40)
+void = EGW_SetGridProperty( grid2, EGW_COL_HEADER_HEIGHT, 30)
+
+-- grid6 - no row header
+void = EGW_SetGridProperty( grid6, EGW_ROW_HEADER_WIDTH, 0)
+
+-- grid7 - no row header
+void = EGW_SetGridProperty( grid7, EGW_ROW_HEADER_WIDTH, 0)
+
+-- grid8 - nasty colors
+--void = EGW_SetGridProperty( grid8, EGW_ROW_HEADER_DATACOL, EGW_ROWNUM)
+void = EGW_SetGridProperty( grid8, EGW_LINE_COLOR, BrightWhite)
+void = EGW_SetGridProperty( grid8, EGW_TEXT_COLOR, Yellow)
+void = EGW_SetGridProperty( grid8, EGW_TEXT_COLOR_SELECT, Yellow)
+void = EGW_SetGridProperty( grid8, EGW_BACKGROUND_COLOR_SELECT, Black)
+void = EGW_SetGridProperty( grid8, EGW_CELL_BORDER_COLOR, Purple)
+void = EGW_SetGridProperty( grid8, EGW_NULL_GRID_COLOR, Purple)
+void = EGW_SetGridProperty( grid8, EGW_HEADER_BACKGROUND_COLOR, SkyBlue)
+
+-- grid9 - increased row height
+void = EGW_SetGridProperty( grid9, EGW_ROW_HEIGHT, 50 )
+
+--*------------------------------------------------------*
+-- Set up grid columns
+--*------------------------------------------------------*
+
+-- grid 0 - Welcome
+constant
+grid0col1 = EGW_AddColumn(grid0, "Picture1", 84, EGW_LAST, EGW_PICTURE, 1 ),
+grid0col2 = EGW_AddColumn(grid0, "Picture2", 84, EGW_LAST, EGW_PICTURE, 2 ),
+grid0col3 = EGW_AddColumn(grid0, "Picture3", 84, EGW_LAST, EGW_PICTURE, 3 ),
+grid0col4 = EGW_AddColumn(grid0, "Picture4", 84, EGW_LAST, EGW_PICTURE, 4 ),
+grid0col5 = EGW_AddColumn(grid0, "Static for button", 110, EGW_LAST, EGW_STATIC, 5 )
+
+-- grid 1 - Cell Types
+constant
+
+grid1col1 = EGW_AddColumn(grid1, "Static", 90, EGW_LAST, EGW_STATIC, 1 ),
+grid1col2 = EGW_AddColumn(grid1, "Edit", 90, EGW_LAST, EGW_EDIT, 2 ),
+grid1col3 = EGW_AddColumn(grid1, "Combo", 90, EGW_LAST, EGW_COMBO, 3 ),
+grid1col4 = EGW_AddColumn(grid1, "CheckBox", 70, EGW_LAST, EGW_CHECKBOX, 4 ),
+grid1col5 = EGW_AddColumn(grid1, "Radio Button", 70, EGW_LAST, EGW_RADIOBUTTON, 5 ),
+grid1col6 = EGW_AddColumn(grid1, "Dropdown", 90, EGW_LAST, EGW_DROPDOWN, 3 ),
+grid1col7 = EGW_AddColumn(grid1, "Picture", 79, EGW_LAST, EGW_PICTURE, 8 )
+
+void = EGW_SetColumnProperty(grid1, grid1col1, EGW_COL_SELECTBUTTON, EGW_True)
+void = EGW_SetColumnProperty(grid1, grid1col1, EGW_COL_SELECTBUTTON_BITMAP, happy)
+void = EGW_SetColumnProperty(grid1, grid1col2, EGW_COL_SELECTBUTTON, EGW_True)
+void = EGW_SetColumnProperty(grid1, grid1col2, EGW_COL_SELECTBUTTON_TEXT, "Text")
+void = EGW_SetColumnProperty(grid1, grid1col2, EGW_COL_SELECTBUTTON_WIDTH, 30)
+void = EGW_SetColumnProperty(grid1, grid1col3, EGW_COL_LIST_DATACOL, 7)
+void = EGW_SetColumnProperty(grid1, grid1col3, EGW_COL_LISTVALUES, combo_default)
+void = EGW_SetColumnProperty(grid1, grid1col6, EGW_COL_LISTVALUES, combo_default)
+
+-- grid 2 - Sorting options
+constant
+grid2col1 = EGW_AddColumn(grid2, "Euphoria Sort", 100, EGW_LAST, EGW_EDIT, 1 ),
+grid2col2 = EGW_AddColumn(grid2, "Custom Sort", 100, EGW_LAST, EGW_EDIT, 1 )
+-- column 2 uses Andy Serpa's natural sort routine
+-- NB you could set a custom sort for the whole grid using the EGW_SORT_ROUTINE_ID grid property
+void = EGW_SetColumnProperty(grid2, grid2col2, EGW_COL_SORT_ROUTINE_ID, routine_id("nat_compare"))
+
+-- grid 3 - Text Alignment
+constant
+grid3col1 = EGW_AddColumn(grid3, "Left", 100, EGW_LAST, EGW_EDIT, 1 ),
+grid3col2 = EGW_AddColumn(grid3, "Center", 100, EGW_LAST, EGW_EDIT, 2 ),
+grid3col3 = EGW_AddColumn(grid3, "Right", 100, EGW_LAST, EGW_EDIT, 3 )
+
+void = EGW_SetColumnProperty(grid3, grid3col2, EGW_COL_ALIGN, EGW_CENTER)
+void = EGW_SetColumnProperty(grid3, grid3col3, EGW_COL_ALIGN, EGW_RIGHT)
+
+-- grid 4 - Font
+void = EGW_SetGridProperty( grid4, EGW_ROW_HEADER_DATACOL, EGW_ROWNUM)
+void = EGW_SetGridProperty( grid4, EGW_TEXT_COLOR, Blue)
+setFont( grid4, "Times New Roman", 8, Italic )
+
+constant
+grid4col1 = EGW_AddColumn(grid4, "Col 1", 100, EGW_LAST, EGW_EDIT, 1 ),
+grid4col2 = EGW_AddColumn(grid4, "Col 2", 100, EGW_LAST, EGW_EDIT, 2 ),
+grid4col3 = EGW_AddColumn(grid4, "Col 3", 100, EGW_LAST, EGW_EDIT, 3 )
+
+-- Make column 2 read-only
+void = EGW_SetColumnProperty(grid4, grid4col2, EGW_COL_EDITABLE, EGW_False)
+
+-- grid 5 - Custom row header
+void = EGW_SetGridProperty( grid5, EGW_COL_HEADER_HEIGHT, 0)
+void = EGW_SetGridProperty( grid5, EGW_ROW_HEADER_WIDTH, 100)
+void = EGW_SetGridProperty( grid5, EGW_ROW_HEADER_DATACOL, 5)
+
+constant
+grid5col1 = EGW_AddColumn(grid5, "Col 1", 100, EGW_LAST, EGW_EDIT, 1 ),
+grid5col2 = EGW_AddColumn(grid5, "Col 2", 100, EGW_LAST, EGW_EDIT, 2 ),
+grid5col3 = EGW_AddColumn(grid5, "Col 3", 100, EGW_LAST, EGW_EDIT, 3 )
+
+-- grid 6
+constant
+grid6col1 = EGW_AddColumn(grid6, "Unformatted", 100, EGW_LAST, EGW_EDIT, 4 ),
+grid6col2 = EGW_AddColumn(grid6, "Formatted", 100, EGW_LAST, EGW_EDIT, 4 )
+
+void = EGW_SetColumnProperty(grid6, grid6col1, EGW_COL_ALIGN, EGW_RIGHT)
+void = EGW_SetColumnProperty(grid6, grid6col1, EGW_COL_DATATYPE, EGW_NUMBER)
+void = EGW_SetColumnProperty(grid6, grid6col2, EGW_COL_ALIGN, EGW_RIGHT)
+void = EGW_SetColumnProperty(grid6, grid6col2, EGW_COL_DATATYPE, EGW_NUMBER)
+void = EGW_SetColumnProperty(grid6, grid6col2, EGW_COL_NUMFORMAT, "%-0.2f")
+
+-- grid 7 - individual cell attributes
+constant
+grid7col1 = EGW_AddColumn(grid7, "Property", 170, EGW_LAST, EGW_STATIC, 1 ),
+grid7col2 = EGW_AddColumn(grid7, "Formatted Cell", 150, EGW_LAST, EGW_EDIT, 2 )
+void = EGW_SetColumnProperty(grid7, grid7col2, EGW_COL_LIST_DATACOL, 6)
+void = EGW_SetColumnProperty(grid7, grid7col2, EGW_COL_SORT_ROUTINE_ID, routine_id("nat_compare"))
+
+-- grid 8 - colors
+constant
+grid8col1 = EGW_AddColumn(grid8, "Col 1", 100, EGW_LAST, EGW_EDIT, 1 ),
+grid8col2 = EGW_AddColumn(grid8, "Col 2", 100, EGW_LAST, EGW_EDIT, 2 ),
+grid8col3 = EGW_AddColumn(grid8, "Col 3", 100, EGW_LAST, EGW_EDIT, 3 )
+void = EGW_SetColumnProperty(grid8, grid8col1, EGW_COL_TEXT_COLOR, Black)
+void = EGW_SetColumnProperty(grid8, grid8col1, EGW_COL_BACKGROUND_COLOR, Green)
+void = EGW_SetColumnProperty(grid8, grid8col2, EGW_COL_TEXT_COLOR, BrightWhite)
+void = EGW_SetColumnProperty(grid8, grid8col2, EGW_COL_BACKGROUND_COLOR, Red)
+void = EGW_SetColumnProperty(grid8, grid8col3, EGW_COL_TEXT_COLOR, Green)
+void = EGW_SetColumnProperty(grid8, grid8col3, EGW_COL_BACKGROUND_COLOR, Yellow)
+
+-- grid 9
+constant
+grid9col1 = EGW_AddColumn(grid9, "Multiline - Left Align", 120, EGW_LAST, EGW_EDIT, 6 ),
+grid9col2 = EGW_AddColumn(grid9, "Multiline - Center Align", 120, EGW_LAST, EGW_EDIT, 6 ),
+grid9col3 = EGW_AddColumn(grid9, "Multiline - Right Align", 120, EGW_LAST, EGW_EDIT, 6 )
+void = EGW_SetColumnProperty(grid9, grid9col1, EGW_COL_MULTILINE, EGW_True )
+void = EGW_SetColumnProperty(grid9, grid9col2, EGW_COL_MULTILINE, EGW_True )
+void = EGW_SetColumnProperty(grid9, grid9col3, EGW_COL_MULTILINE, EGW_True )
+void = EGW_SetColumnProperty(grid9, grid9col2, EGW_COL_ALIGN, EGW_CENTER )
+void = EGW_SetColumnProperty(grid9, grid9col3, EGW_COL_ALIGN, EGW_RIGHT )
+
+--*------------------------------------------------------*
+-- Load data into grids
+--*------------------------------------------------------*
+void = EGW_LoadData( grid0, welcomedata, EGW_REPLACE )
+void = EGW_LoadData( grid1, testdata, EGW_REPLACE )
+void = EGW_LoadData( grid2, sort_data, EGW_REPLACE )
+void = EGW_LoadData( grid3, testdata, EGW_REPLACE )
+void = EGW_LoadData( grid4, testdata, EGW_REPLACE )
+void = EGW_LoadData( grid5, testdata, EGW_REPLACE )
+void = EGW_LoadData( grid6, testdata, EGW_REPLACE )
+void = EGW_LoadData( grid7, property_data, EGW_REPLACE )
+void = EGW_LoadData( grid8, testdata, EGW_REPLACE )
+void = EGW_LoadData( grid9, testdata, EGW_REPLACE )
+
+void = EGW_ScrollToCell( grid1, 1, 0)
+repaintWindow(grid1)
+--*------------------------------------------------------*
+-- onGrid0Event: Event handler for grid0
+--*------------------------------------------------------*
+procedure onGrid0Event (atom self, atom event, sequence parms)
+	atom msg, wParam, lParam, row, col
+	sequence click_pos
+
+	msg = parms[1]
+	wParam = parms[2]
+	lParam = parms[3]
+
+	if msg=EGW_CELLFORMAT then
+
+		-- Get row and column id for cell being formatted
+		row = EGW_GetCellProperty(self, wParam, EGW_CELL_ROW)
+		col = EGW_GetCellProperty(self, wParam, EGW_CELL_COL_ID)
+		
+		-- If last row and column 5 then draw selection button
+		if row=4 and col = grid0col5 then
+
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_SELECTBUTTON, EGW_True)
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_SELECTBUTTON_WIDTH, 73)
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_SELECTBUTTON_HEIGHT, 35)
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_SELECTBUTTON_BITMAP, "help.bmp")		
+		
+		end if
+
+	-- Display Eugrid help on select button press
+	elsif msg=EGW_SELECTBUTTONUP and wParam=4 and lParam=grid0col5 then
+		shellExecute("open", "eugrid.htm", SW_SHOWNORMAL)
+		repaintWindow(self)
+	end if
+
+end procedure
+setHandler(grid0, w32HEvent, routine_id("onGrid0Event"))
+--*------------------------------------------------------*
+-- onGrid1Event: Event handler for grid1
+--*------------------------------------------------------*
+procedure onGrid1Event (atom self, atom event, sequence parms)
+	atom msg, wParam, lParam, row, col, color
+	sequence click_pos
+
+	msg = parms[1]
+	wParam = parms[2]
+	lParam = parms[3]
+
+	-- Set attributes for individual cells as they are drawn
+	if msg=EGW_CELLFORMAT then
+
+		-- Get row and column id for cell being formatted
+		row = EGW_GetCellProperty(self, wParam, EGW_CELL_ROW)
+		col = EGW_GetCellProperty(self, wParam, EGW_CELL_COL_ID)
+
+		-- col header
+		if row=0 and col=0 then
+			void=EGW_SetCellProperty(self, wParam, EGW_CELL_TEXT, "hello.bmp" )
+			void=EGW_SetCellProperty(self, wParam, EGW_CELL_DATATYPE, EGW_HEADER_BITMAP )
+			--void=EGW_SetCellProperty(self, wParam, EGW_CELL_BITMAP_ROP, SRCCOPY )
+		end if
+
+		if row> 0 and col=0 then 
+			if EGW_GetDataRowFlag(self, row, EGW_ROW_SELECTED) then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_TEXT, "hand.bmp" )
+			else
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_TEXT, {} )		
+			end if
+		end if
+				
+		-- Disable cells on row 3
+		if row = 3 then
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_DISABLED, EGW_True)
+		end if
+
+		-- Disallow edits on row 5
+		if row = 5 then
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_EDITABLE, EGW_False)
+			-- Hide dropdown list for row 5 dropdown
+			if col = grid1col6 then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_SHOW_LIST, EGW_False)
+			end if
+		end if
+
+	
+	-- Suppress sort menu (you could also do this explictly via the EGW_ALLOW_COL_SORT property)
+	elsif msg=EGW_RIGHTBUTTONDOWN then
+		returnValue(1)
+	
+	-- Display pop-up menu on right button click
+	elsif msg=EGW_RIGHTBUTTONUP then
+	
+		-- Get position of mouse as at last click - returns {x,y}
+		click_pos = EGW_GetGridProperty( self, EGW_MOUSE_CLICK_POSITION )
+		
+		-- integer check to avoid blowing up ClientToScreen
+		if integer(click_pos[1]) and integer(click_pos[2]) then
+			-- 131 Fix for menu position problem
+			--popup( popMenu, click_pos[1], click_pos[2] )			
+ 	    	if Win32LibVersion[2] > 59 then
+ 	    		popup( {popMenu, self}, click_pos[1], click_pos[2]  )
+ 	    	else
+ 	    		popup( popMenu, click_pos[1], click_pos[2] )
+ 	    	end if
+		end if
+		returnValue(1)
+		
+	-- a select button was pressed
+	elsif msg=EGW_SELECTBUTTONUP then
+		void = EGW_SetGridProperty( self, EGW_BACKGROUND_COLOR, getColorDialog( self, #FF0000 ) )
+		repaintWindow(self)
+	end if
+
+end procedure
+setHandler(grid1, w32HEvent, routine_id("onGrid1Event"))
+--*------------------------------------------------------*
+-- onGrid2Event: Event handler for grid2
+--*------------------------------------------------------*
+procedure onGrid2Event (atom self, atom event, sequence parms)
+	atom msg, wParam, lParam, row, col
+
+	msg = parms[1]
+	wParam = parms[2]
+	lParam = parms[3]
+
+	-- Set attributes for individual cells as they are drawn
+	if msg=EGW_CELLFORMAT then
+	
+		-- Get row and column id for cell being formatted
+		row = EGW_GetCellProperty(self, wParam, EGW_CELL_ROW)
+		col = EGW_GetCellProperty(self, wParam, EGW_CELL_COL_ID)
+
+		-- Display select all text in [0,0]
+		if row=0 and col=0  then
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_BACKGROUND_COLOR, Yellow)
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_TEXT, "Select\nAll")
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_DATATYPE, EGW_HEADER_TEXT )
+		end if
+
+	end if
+
+end procedure
+setHandler(grid2, w32HEvent, routine_id("onGrid2Event"))
+--*------------------------------------------------------*
+-- onGrid7Event: Event handler for grid7
+--*------------------------------------------------------*
+procedure onGrid7Event (atom self, atom event, sequence parms)
+	atom msg, wParam, lParam, row, col
+	object rowdata
+
+	msg = parms[1]
+	wParam = parms[2]
+	lParam = parms[3]
+
+	-- Set attributes for individual cells as they are drawn
+	if msg=EGW_CELLFORMAT then
+
+		-- Get row and column information
+		row = EGW_GetCellProperty(self, wParam, EGW_CELL_ROW)
+		col = EGW_GetCellProperty(self, wParam, EGW_CELL_COL_ID)
+		
+		-- Set cell properties in column 2 according to data held in the row
+		if row>0 and col=grid7col2 then
+
+			-- Get data for row
+				rowdata = EGW_GetDataRow(self, row)
+
+			-- If new font specified for cell then load it
+			if row>0
+			and sequence(rowdata)
+			and equal(rowdata[3], "Times New Roman") then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_FONT, hFontTNR)
+			end if
+
+			-- Set cell type
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_TYPE, rowdata[4])
+			
+			-- If cell type is picture then display it
+			if rowdata[4] = EGW_PICTURE then
+				-- The 'text' in a picture cell is a bitmap file name or handle
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_TEXT, "hand.bmp")
+			end if
+			
+			-- Set cell alignment
+			if rowdata[5]>0 then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_ALIGN, rowdata[5])
+			end if
+
+			-- Set cell text color
+			if rowdata[7]>0 then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_TEXT_COLOR, rowdata[7])
+			end if
+
+			-- Set cell background color
+			if rowdata[8]>0 then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_BACKGROUND_COLOR, rowdata[8])
+			end if
+
+			-- Set cell datatype
+			if rowdata[9]>0 then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_DATATYPE, rowdata[9])
+			end if
+
+			-- Set cell number format
+			if length(rowdata[10])>0 then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_NUMFORMAT, rowdata[10])
+			end if
+
+			-- Set cell max characters
+			if rowdata[11]>0 then
+				void = EGW_SetCellProperty(self, wParam, EGW_CELL_MAXCHARS, 5)
+			end if
+
+			-- Set cell editability
+			void = EGW_SetCellProperty(self, wParam, EGW_CELL_EDITABLE, rowdata[12])
+		
+		end if
+
+	end if
+
+end procedure
+setHandler(grid7, w32HEvent, routine_id("onGrid7Event"))
+
+--*------------------------------------------------------*
+-- Set and collect fonts if needed
+--*------------------------------------------------------*
+if hFontTNR <= 0 then
+	setFont(fontTNR, "Times New Roman", 10, Bold+Italic+Underline )
+	hFontTNR = w32Func( xSendMessage, { getHandle(fontTNR), WM_GETFONT, 0, 0 } )
+end if
+
+if hFontComic <= 0 then
+	setFont(fontComic, "Comic Sans MS", 8, Bold )
+	hFontComic = w32Func( xSendMessage, { getHandle(fontComic), WM_GETFONT, 0, 0 } )
+end if
+
+if hFontTerminal <= 0 then
+	setFont(fontTerminal, "Terminal", 8, Normal )
+	hFontTerminal = w32Func( xSendMessage, { getHandle(fontTerminal), WM_GETFONT, 0, 0 } )
+end if
+--*------------------------------------------------------*
+-- Open main window
+--*------------------------------------------------------*
+setFocus(TabI0)
+WinMain( MainWin, Normal  )

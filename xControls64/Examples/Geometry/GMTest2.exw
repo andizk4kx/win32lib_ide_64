@@ -1,0 +1,27 @@
+without warning
+
+include Win32Lib.ew
+include xControls.ew
+
+constant
+main		= create( Window, "GM Test", NULL, 0.25, 0.25, 0.5, 0.5, 0 ),
+win1		= create( Window, "", main, 0, 0, 1, 1, {WS_CHILD,WS_VISIBLE} ),
+win2		= create( Window, "", main, 0, 0, 1, 1, {WS_CHILD,WS_VISIBLE} ),
+win3		= create( Window, "", main, 0, 0, 1, 1, {WS_CHILD,WS_VISIBLE} ),
+win4		= create( Window, "", main, 0, 0, 1, 1, {WS_CHILD,WS_VISIBLE} ),
+main_gm		= xControl( Geometry, "", main, 0, 0, 0, 0, 0, 0 )
+
+manage( main_gm, win1, {0.00,5}, {0.00,5}, {0.25,0}, {1.00,-5} )
+manage( main_gm, win2, {win1,5}, {0.00,5}, {win2,50}, {win2,20} )
+manage( main_gm, win3, {win1,5}, {win2,5}, {win3,100}, {win3,20} )
+manage( main_gm, win4, {win1,5}, {win3,5}, {1.00,-5}, {1.00,-5} )
+
+procedure ModifyWinColors( integer self, integer event, sequence parms )
+	setWindowBackColor( win1, #FF0000 )
+	setWindowBackColor( win2, #0000FF )
+	setWindowBackColor( win3, #FFFFFF )
+	setWindowBackColor( win4, #00FF00 )
+end procedure
+setHandler( main, w32HOpen, routine_id("ModifyWinColors") )
+
+WinMain( main, Normal )

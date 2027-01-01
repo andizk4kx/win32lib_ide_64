@@ -1,0 +1,59 @@
+-- EuGrid 1.3.2
+-- Demo of new messages EGW_KEYDOWN, EGW_KEYUP, EGW_KEYCHAR
+-- Phil Russell April 2005
+
+include win32lib.ew
+include eugrid.ew
+
+without warning
+
+constant GRID_DATA = 
+{
+ {""},
+ {""},
+ {""},
+ {""},
+ {""},
+ {""},
+ {""},
+ {""}
+}
+constant Main = create( Window, "Test 1.3.2 EuGrid Keyboard Messages", 0, 50, 50, 400, 200, 0 )
+constant Grid = EGW_CreateGrid(Main, 10, 10, 360, 120, EGW_True)
+constant Col1 = EGW_AddColumn(Grid, "Column1", 308, EGW_LAST, EGW_EDIT, 1)
+
+object void
+
+void = EGW_LoadData(Grid, GRID_DATA, EGW_REPLACE)
+
+procedure onGridEvent (atom self, atom event, sequence parms)
+	atom msg, wParam, lParam, row, col
+	sequence cell
+	object rowdata
+
+	msg = parms[1]
+	wParam = parms[2]
+	lParam = parms[3]
+
+	-- Monitor keystrokes
+	if msg=EGW_KEYDOWN then
+		-- Display CTRL-<key pressed> in window title
+		if wParam != VK_CONTROL and getKeyState(VK_CONTROL) then
+			void = w32Func( xSetWindowText, { getHandle( Main ), "EGW_KEYDOWN: CTRL-" & wParam } )
+		end if
+	elsif msg = EGW_KEYUP then
+		-- Display CTRL-<key pressed> in window title
+		if wParam != VK_CONTROL and getKeyState(VK_CONTROL) then
+			void = w32Func( xSetWindowText, { getHandle( Main ), "EGW_KEYUP: CTRL-" & wParam } )
+		end if
+	elsif msg = EGW_KEYCHAR then
+		-- Show character typed in window title
+		if not getKeyState(VK_CONTROL) then
+			void = w32Func( xSetWindowText, { getHandle( Main ), "EGW_KEYCHAR: " & wParam } )
+		end if
+	end if
+	
+end procedure
+setHandler(Grid, w32HEvent, routine_id("onGridEvent"))
+
+WinMain( Main, Normal )

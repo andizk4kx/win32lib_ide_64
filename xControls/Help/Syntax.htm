@@ -1,0 +1,738 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 9">
+<meta name=Originator content="Microsoft Word 9">
+<link rel=File-List href="./Syntax_files/filelist.xml">
+<title>Syntax</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Matthew W Lewis</o:Author>
+  <o:LastAuthor>Don Phillips</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>32</o:TotalTime>
+  <o:Created>2002-04-18T19:43:00Z</o:Created>
+  <o:LastSaved>2002-04-18T19:43:00Z</o:LastSaved>
+  <o:Pages>2</o:Pages>
+  <o:Words>349</o:Words>
+  <o:Characters>1994</o:Characters>
+  <o:Company>KAPCO</o:Company>
+  <o:Lines>16</o:Lines>
+  <o:Paragraphs>3</o:Paragraphs>
+  <o:CharactersWithSpaces>2448</o:CharactersWithSpaces>
+  <o:Version>9.3821</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:DoNotHyphenateCaps/>
+  <w:PunctuationKerning/>
+  <w:DrawingGridHorizontalSpacing>6 pt</w:DrawingGridHorizontalSpacing>
+  <w:DrawingGridVerticalSpacing>6 pt</w:DrawingGridVerticalSpacing>
+  <w:DisplayHorizontalDrawingGridEvery>0</w:DisplayHorizontalDrawingGridEvery>
+  <w:DisplayVerticalDrawingGridEvery>3</w:DisplayVerticalDrawingGridEvery>
+  <w:UseMarginsForDrawingGridOrigin/>
+  <w:DoNotShadeFormData/>
+  <w:Compatibility>
+   <w:FootnoteLayoutLikeWW8/>
+   <w:ShapeLayoutLikeWW8/>
+   <w:AlignTablesRowByRow/>
+   <w:ForgetLastTabAlignment/>
+   <w:LayoutRawTableWidth/>
+   <w:LayoutTableRowsApart/>
+  </w:Compatibility>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:Courier;
+	panose-1:0 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:0;
+	mso-generic-font-family:modern;
+	mso-font-format:other;
+	mso-font-pitch:fixed;
+	mso-font-signature:3 0 0 0 1 0;}
+@font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:2;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:0 268435456 0 0 -2147483648 0;}
+@font-face
+	{font-family:"MS Mincho";
+	panose-1:0 0 0 0 0 0 0 0 0 0;
+	mso-font-alt:"MS ??";
+	mso-font-charset:128;
+	mso-generic-font-family:roman;
+	mso-font-format:other;
+	mso-font-pitch:fixed;
+	mso-font-signature:1 134676480 16 0 131072 0;}
+@font-face
+	{font-family:"\@MS Mincho";
+	panose-1:0 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:128;
+	mso-generic-font-family:roman;
+	mso-font-format:other;
+	mso-font-pitch:fixed;
+	mso-font-signature:1 134676480 16 0 131072 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+h1
+	{mso-style-next:Normal;
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:Courier;
+	color:blue;
+	mso-font-kerning:0pt;}
+h2
+	{mso-style-next:Normal;
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:2;
+	text-autospace:none;
+	font-size:18.0pt;
+	font-family:Courier;
+	font-weight:normal;}
+h3
+	{mso-style-next:Normal;
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:3;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:Courier;
+	font-weight:normal;
+	font-style:italic;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:none;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:Courier;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	font-weight:bold;}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+ /* Page Definitions */
+@page
+	{mso-page-border-surround-header:no;
+	mso-page-border-surround-footer:no;}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+@list l0
+	{mso-list-id:9843739;
+	mso-list-type:hybrid;
+	mso-list-template-ids:729289316 -2010495852 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l0:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:\F06E;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-fareast-font-family:"MS Mincho";}
+@list l0:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l0:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l0:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l0:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1
+	{mso-list-id:796726699;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-544825184 -2010495852 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l1:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:\F06E;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-fareast-font-family:"MS Mincho";}
+@list l1:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l1:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l1:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l1:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2
+	{mso-list-id:1101800562;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-909983678 -2010495852 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l2:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:\F06E;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-fareast-font-family:"MS Mincho";}
+@list l2:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l2:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l2:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l2:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3
+	{mso-list-id:1442140444;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-1080649462 -2010495852 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l3:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:\F06E;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-fareast-font-family:"MS Mincho";}
+@list l3:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l3:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l3:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l3:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4
+	{mso-list-id:2105760680;
+	mso-list-type:hybrid;
+	mso-list-template-ids:729289316 67698693 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l4:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l4:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l4:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l4:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="1026"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=EN-US link=blue vlink=purple style='tab-interval:.5in;text-justify-trim:
+punctuation'>
+
+<div class=Section1>
+
+<p class=MsoNormal style='mso-pagination:none'><b><u><span style='font-family:
+Courier;color:black'>*</span></u></b><b><u><span style='font-family:Courier'>
+Warning * The format is completely revamped<o:p></o:p></span></u></b></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Now it is just </span></b><i><span style='font-family:Courier'>Include
+xControl.ew<o:p></o:p></span></i></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class=MsoBodyText>This will allow me to add new controls without each one
+requiring an include statement in the main file.</p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Function: <span style='color:#3366FF'>SYN</span></span></b><span
+style='font-family:Courier'> = xControl( Syntax, <span style='color:red'>“”</span>,
+<b><span style='color:blue'>Parent</span></b>, x, y, cx, cy, style, exStyle )<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Creates a new syntax highlighter and returns it's
+ID. The extra fields colored in red are not used in this control but needed for
+uniformity.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Note: This is a subclassed RichEdit control so if you need hook into some of its events, please be careful with the callbacks.  Also this control is pre-setup with little to no artificial limit on file size and also unlimited undo/redo capabilities<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Function: <span style='color:blue'>ListID</span> = </span></b><span
+style='font-family:Courier'>synAddWords( <b><span style='color:#3366FF'>SYN</span></b>,
+sequence <b><span style='color:#3366FF'>WordList</span></b>, atom <b><span
+style='color:blue'>Color</span></b> )<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Adds WordList to the syntax highlighter.<span
+style="mso-spacerun: yes">  </span>When the words are encountered, it will
+highlight them in the appropriate color.  The ID of the WordList is returned to be used with
+other functions / Procedures.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Note:<span style="mso-spacerun: yes">  </span>Three
+wordlists are automatically added when the control is created.<span
+style="mso-spacerun: yes">  </span>First is Syn_Comment which defaults to
+Euphoria standard “--“, second is Syn_Quotes (either ‘ or “), and third is SynDefText (No text).<span
+style="mso-spacerun: yes">  </span>If you are using this to create a Euphoria
+highlighter no need to worry about these two.<span style="mso-spacerun: yes"> 
+</span>Just add word lists.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Procedure: </span></b><span style='font-family:Courier'>synModifyWords(
+<b><span style='color:#3366FF'>SYN</span></b>, integer <b><span
+style='color:blue'>ListID</span></b>, object <b><span style='color:#3366FF'>WordList
+</span></b>)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Replaces older wordlist ListID with new
+WordList.<span style="mso-spacerun: yes">  </span>Especially useful to change
+the default Syn_Comment.<span style="mso-spacerun: yes">  </span>So changing
+Syn_Comment to a Perl syntax would look like:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>synModifyWords( <b><span style='color:#3366FF'>SYN</span></b>,
+<b><span style='color:blue'>ListID</span></b>, “#”<b><span style='color:#3366FF'>
+</span></b>)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Note: Block comments are not currently supported
+and only the first word in Syn_Comment is currently used.<span
+style="mso-spacerun: yes">  </span>Which should be ok as I cannot think of any
+language which uses two different symbols for single line comments.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Note: Changing Syn_Quotes and Syn_DefText while technically
+possible (and will not generate an error) is fruitless.<span
+style="mso-spacerun: yes">  </span>The quotes are hard coded into the control
+so resetting this will not change anything.<span style="mso-spacerun: yes"> 
+</span>Mainly the only use for Syn_Quotes and Syn_DefText is for changing the colors.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Procedure: </span></b><span style='font-family:Courier'>synSetColor( <b><span
+style='color:#3366FF'>SYN</span></b>, integer <b><span style='color:blue'>ListID</span></b>,
+atom <b><span style='color:blue'>Color</span><span style='color:#3366FF'> </span></b>)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Allows for color changes to an existing wordlist or the defaults (Syn_Comment, Syn_Quotes, and Syn_DefText).<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Procedure: </span></b><span style='font-family:Courier'>synSetBckColor( <b><span
+style='color:#3366FF'>SYN</span></b>, atom <b><span style='color:blue'>Color</span><span style='color:#3366FF'> </span></b>)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='text-indent:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Routine to change the Highlighters background color.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Procedure: </span></b><span style='font-family:Courier'>synReset( <b><span
+style='color:#3366FF'>SYN</span></b> )<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Removes all existing wordlists and reinstates the
+defaults (Syn_Comment and Syn_Quotes) and resets these to their original
+default colors as well.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Procedure: </span></b><span style='font-family:Courier'>synSetFont( <b><span
+style='color:#3366FF'>SYN</span></b>, sequence <b><span style='color:blue'>FaceName</span></b>,
+integer <b><span style='color:blue'>Point</span><span style='color:#3366FF'> </span></b>)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>Do not use Win32Libs default routine to set the
+font.<span style="mso-spacerun: yes">  </span>Use this one instead.<span
+style="mso-spacerun: yes">  </span>Needed because of the way I had to code the
+control.<span style="mso-spacerun: yes">  </span>Sets the control to FaceName
+with the size of Point.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier;
+color:yellow;background:black;mso-highlight:black'>Version 1.0</span><span
+style='font-family:Courier'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Initial
+release<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>------<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Enjoy!<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Any
+questions, comments, suggestions, (ack bugs!) are welcome:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>&lt;
+<a href="..\..\..\Clutter\Backup\Geometry\dphillips@KBSI.com">eunexus@yahoo.com</a>
+&gt;<o:p></o:p></span></p>
+
+</div>
+
+</body>
+
+</html>

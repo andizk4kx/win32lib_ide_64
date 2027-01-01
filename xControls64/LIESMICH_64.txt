@@ -1,0 +1,34 @@
+xControls - Portierung auf OpenEuphoria 4.x, 64 Bit
+===================================================
+GEAENDERTE Fassung (Original von Don Phillips in ..\xControls).
+Braucht win32lib64. Die Module aus Include liegen auch in
+win32lib64\Include, "include xControls.ew" genuegt also.
+
+Starten, im Ordner des Beispiels (PicMenuTst braucht seine Bilder dort):
+  cd Examples\PicMenu
+  ..\..\..\win32lib64\oe64.bat PicMenuTst.exw
+
+EuGrid mit xControls: ..\eugrid64\xctest.exw
+
+Aenderungen fuer 64 Bit
+- Handles und Zeiger mit 64 Bit, Aufbau von DRAWITEMSTRUCT und TEXTRANGE.
+- Syntax.ew: Variable "loop" heisst "loop1" (reserviertes Wort).
+
+Behoben - diese Fehler hat das Original mit win32lib 0.70 auch unter Euphoria 3
+- Geometry.ew: onResize[] gibt es nicht mehr, kein Beispiel startete. Eigene
+  w32HResize-Handler des Fensters werden trotzdem aufgerufen.
+- PicMenu.ew: Abbruch "GetDC failed" beim Oeffnen des Menues.
+- Syntax.ew: das RichEdit liefert Unicode. Dadurch wurde fast nichts
+  eingefaerbt, kurze Texte fuehrten zum Abbruch.
+- Syntax.ew: beim Tippen wurden Woerter in anderen Zeilen fett, weil sie
+  mehrfach uebermalt wurden. Jetzt werden nur die neu gezeichneten Zeilen
+  eingefaerbt.
+- Syntax.ew: ein Kommentar oder Text direkt hinter einem Wort oder einer
+  Zeichenkette (x-- Kommentar) blieb schwarz.
+- SynTest.exw zeigt sich selbst an, wenn Win32Lib.ew nicht im Startordner liegt.
+
+Wie im Original
+- Ein PicMenu (Untermenue) hat kein Bild, nur PicMenuItem.
+
+Anders als unter Euphoria 3
+- Das Bild eines gesperrten Menuepunkts bleibt farbig, nur der Text ist grau.

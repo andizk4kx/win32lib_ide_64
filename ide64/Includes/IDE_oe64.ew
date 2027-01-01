@@ -1,0 +1,74 @@
+-- IDE_oe64.ew
+-- Anpassungen fuer OpenEuphoria 4.x 64-Bit, gemeinsam fuer IDE.exw und Editor.exw
+
+include wildcard.e
+
+-- Verzeichnis von OpenEuphoria (erster Eintrag von EUDIR)
+global function oeDir()
+    object dirs
+    integer at
+
+    dirs = getenv("EUDIR")
+    if atom(dirs) then
+        return ""
+    end if
+    at = find(';', dirs)
+    if at then
+        dirs = dirs[1..at-1]
+    end if
+    return dirs
+end function
+
+-- Interpreter: .ex laeuft in der Konsole, alles andere ohne
+global function oeInterpreter(sequence fileName)
+    if length(fileName) > 3
+    and equal(lower(fileName[length(fileName)-2..length(fileName)]), ".ex") then
+        return oeDir() & "\\bin\\eui.exe"
+    end if
+    return oeDir() & "\\bin\\euiw.exe"
+end function
+
+-- Optionen fuer den Interpreter. -batch: bei einem Fehler nicht auf eine Taste
+-- warten. -ldb mit absolutem Pfad vermeidet die langsame Suche nach
+-- Sprachdateien (siehe OE42_Startverzoegerung.md).
+global function oeOptions()
+    return "-batch -ldb \"" & oeDir() & "\\bin\\teksto\" "
+end function
+
+-- vollstaendige Befehlszeile zum Starten eines Programms
+global function oeCommand(sequence fileName)
+    return "\"" & oeInterpreter(fileName) & "\" " & oeOptions()
+         & "\"" & fileName & "\""
+end function
+
+-- Seite der OpenEuphoria-Dokumentation zu einem Wort, "/index.html" wenn
+-- nichts gefunden wird. Der Verweis steht in key_index.html in der Form
+--   <a href="std_eds.html#_4136_db_open">db_open (...)</a>
+global function oeHelpLink(sequence word)
+    integer handle, at, from
+    object line
+    sequence key
+
+    handle = open(oeDir() & "\\docs\\html\\key_index.html", "r")
+    if handle = -1 then
+        return "/index.html"
+    end if
+    key = "\">" & word & " ("
+    while 1 do
+        line = gets(handle)
+        if atom(line) then
+            exit
+        end if
+        at = match(key, line)
+        if at then
+            from = at - 1
+            while from > 0 and line[from] != '"' do
+                from -= 1
+            end while
+            close(handle)
+            return "/" & line[from+1..at-1]
+        end if
+    end while
+    close(handle)
+    return "/index.html"
+end function

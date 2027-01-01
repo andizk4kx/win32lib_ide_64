@@ -1,0 +1,84 @@
+IDE fuer Win32Lib - Fassung fuer OpenEuphoria 4.x, 64 Bit
+=========================================================
+
+Start:  ide64.bat              oder  ide64.bat projekt.prj
+
+Erwartet werden die Nachbarordner euphoria4.2_Win64 und win32lib64. Ein anderer
+OpenEuphoria-Ordner laesst sich mit der Variablen OE64DIR angeben. Projekte
+(.prj) der 32-Bit-IDE koennen geoeffnet werden, das Format ist gleich.
+
+Ohne Umgebungsvariablen: ist EUDIR oder EUINC nicht gesetzt, lesen IDE und
+Editor die Dateien eudir.txt und euinc.txt in diesem Ordner.
+- Inhalt: ein Verzeichnis pro Zeile (oder mit ; getrennt). Relative Angaben
+  gelten ab dem Ordner der IDE. Verzeichnisse, die es nicht gibt, werden
+  uebergangen.
+- Gesetzte Variablen haben Vorrang vor den Dateien.
+- Die Werte gelten auch fuer Programme, die aus der IDE gestartet werden.
+- win32lib.ew sucht der Interpreter schon vor dem Start der IDE. Ohne EUINC
+  findet er sie ueber eu.cfg, und die wird nur im aktuellen Ordner gesucht.
+  IDE.exw und Editor.exw also in diesem Ordner starten (Doppelklick genuegt).
+  Wird win32lib verschoben: euinc.txt und eu.cfg anpassen.
+- ide64.bat benutzt OE64DIR, sonst eudir.txt, sonst den Nachbarordner.
+
+Schneller Start (-ldb)
+----------------------
+Ohne den Schalter -ldb braucht der Start etwa 12 statt 2 Sekunden, weil der
+Interpreter staendig nach Sprachdateien sucht. ide64.bat setzt ihn selbst. Fuer
+den Doppelklick auf IDE.exw oder Editor.exw steht er in eu.cfg in diesem Ordner:
+
+  -I ..\win32lib64\include
+  -ldb c:\teksto
+
+- Der Pfad MUSS absolut sein (mit Laufwerk). Relativ bringt er nichts.
+- Er muss nicht existieren. Es ist kein Verzeichnis, sondern Pfad plus Anfang
+  des Dateinamens: gesucht wird c:\teksto.edb. Fehlt die Datei, kommen die
+  eingebauten englischen Meldungen.
+- eu.cfg gilt nur, wenn in ihrem Ordner gestartet wird. Fuer Programme in
+  anderen Ordnern dort ebenfalls eine eu.cfg anlegen.
+- In der Euphoria-Doku fehlt der Schalter, nur "eui --help" nennt ihn.
+  Hintergrund: ..\OE42_Startverzoegerung.md
+
+Was geaendert wurde
+-------------------
+- DLL-Aufrufe und Strukturen: Zeiger und Handles haben 64 Bit
+  (process.ew, Irregular.ew, alphablend.ew, nlsEu.ew, Prop.ew,
+  IDE_ScrollingTable.ew, IDE_syntax.ew, IDE.exw).
+- Includes\IDE_oe64.ew ist neu: Interpreter, Startoptionen, Hilfeseiten.
+- Run und Launch starten euiw.exe (bei .ex eui.exe) statt exw.exe / ex.exe.
+- Bind benutzt eubind.exe statt bindw.
+- Hilfe zu Euphoria-Woertern oeffnet die Seiten in euphoria4.2_Win64\docs\html.
+- Schriftdatei der 32-Bit-IDE (Files\SynFont2.ini) wird weiter gelesen.
+- Fensterposition "Taskleiste beachten": der erzeugte Code benutzt jetzt
+  w32new_memset/w32acquire_mem, die immer vorhanden sind.
+- convertIDEcfg.exw: die fehlende Datei tk_trim.e wird nicht mehr gebraucht.
+- Files\IDE.cfg verweist auf die Hilfedateien in ide64.
+- Launcher: von Hand eingetippte Argumente werden gespeichert (gingen im Original
+  verloren), Programme mit Leerzeichen im Pfad werden gefunden.
+- Drucken: "Use Default Printer" wirkt jetzt (der Haken wurde im Original erst
+  nach dem Schliessen des Fensters gelesen); ohne "More Options" bricht die IDE
+  nicht mehr mit "prter has not been assigned" ab; Querformat nutzt das ganze
+  Blatt.
+- F1 auf einem Win32lib-Wort ohne eigene Hilfeseite zeigt die Uebersicht statt
+  einer nicht vorhandenen Datei. Files\IDE.cfg kennt jetzt auch die Hilfe zu
+  Win32lib (win32lib64\docs) und zu Colored Buttons.
+
+Bekannt
+-------
+- Druck mit "2 Up" / "4 Up": die Zeilenbreite wird mit der mittleren Zeichen-
+  breite geschaetzt. Bei Proportionalschrift koennen lange Zeilen in die
+  Nachbarspalte ragen (wie im Original). Abhilfe: Schrift mit fester Breite,
+  z.B. Courier New.
+- Die Hilfe des XPM-Editors (Docs\XPMmer.hlp) hat das alte Format WinHelp, das
+  Windows 11 nicht mehr anzeigt.
+
+Beim Anpassen eigener Projekte beachten
+---------------------------------------
+- Kein "include dll.e" zusammen mit win32lib. OpenEuphoria nimmt dann seine
+  eigene Datei, darin ist C_POINTER nur 32 Bit breit. win32lib.ew bringt alles
+  Noetige mit. Programme ganz ohne win32lib nehmen "include std/dll.e".
+- Neue reservierte Woerter gehen nicht mehr als Namen, z.B. loop, switch, case,
+  break, continue, entry, label, override, public, export, routine, until.
+- systray.ew und eugrid.ew liegen als 64-Bit-Fassung in win32lib64\Include.
+  Projekte, die noch eine alte Kopie im Projektordner haben: diese ersetzen,
+  sonst wird die 32-Bit-Fassung genommen.
+- Eine mit Bind erzeugte EXE braucht etwa 3 Sekunden bis zum ersten Fenster.

@@ -1,0 +1,972 @@
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=ProgId content=Word.Document>
+<meta name=Generator content="Microsoft Word 9">
+<meta name=Originator content="Microsoft Word 9">
+<link rel=File-List href="./Geometry_files/filelist.xml">
+<link rel=Edit-Time-Data href="./Geometry_files/editdata.mso">
+<!--[if !mso]>
+<style>
+v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style>
+<![endif]-->
+<title>Geometry</title>
+<!--[if gte mso 9]><xml>
+ <o:DocumentProperties>
+  <o:Author>Matthew W Lewis</o:Author>
+  <o:LastAuthor>Don Phillips</o:LastAuthor>
+  <o:Revision>2</o:Revision>
+  <o:TotalTime>1</o:TotalTime>
+  <o:Created>2002-04-17T19:53:00Z</o:Created>
+  <o:LastSaved>2002-04-17T19:53:00Z</o:LastSaved>
+  <o:Pages>3</o:Pages>
+  <o:Words>574</o:Words>
+  <o:Characters>3272</o:Characters>
+  <o:Company>KAPCO</o:Company>
+  <o:Version>9.3821</o:Version>
+ </o:DocumentProperties>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <w:WordDocument>
+  <w:DoNotHyphenateCaps/>
+  <w:PunctuationKerning/>
+  <w:DrawingGridHorizontalSpacing>6 pt</w:DrawingGridHorizontalSpacing>
+  <w:DrawingGridVerticalSpacing>6 pt</w:DrawingGridVerticalSpacing>
+  <w:DisplayHorizontalDrawingGridEvery>0</w:DisplayHorizontalDrawingGridEvery>
+  <w:DisplayVerticalDrawingGridEvery>3</w:DisplayVerticalDrawingGridEvery>
+  <w:UseMarginsForDrawingGridOrigin/>
+  <w:DoNotShadeFormData/>
+  <w:Compatibility>
+   <w:FootnoteLayoutLikeWW8/>
+   <w:ShapeLayoutLikeWW8/>
+   <w:AlignTablesRowByRow/>
+   <w:ForgetLastTabAlignment/>
+   <w:LayoutRawTableWidth/>
+   <w:LayoutTableRowsApart/>
+  </w:Compatibility>
+ </w:WordDocument>
+</xml><![endif]-->
+<style>
+<!--
+ /* Font Definitions */
+@font-face
+	{font-family:Courier;
+	panose-1:0 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:0;
+	mso-generic-font-family:modern;
+	mso-font-format:other;
+	mso-font-pitch:fixed;
+	mso-font-signature:3 0 0 0 1 0;}
+@font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:2;
+	mso-generic-font-family:auto;
+	mso-font-pitch:variable;
+	mso-font-signature:0 268435456 0 0 -2147483648 0;}
+@font-face
+	{font-family:"MS Mincho";
+	panose-1:0 0 0 0 0 0 0 0 0 0;
+	mso-font-alt:"MS ??";
+	mso-font-charset:128;
+	mso-generic-font-family:roman;
+	mso-font-format:other;
+	mso-font-pitch:fixed;
+	mso-font-signature:1 134676480 16 0 131072 0;}
+@font-face
+	{font-family:"\@MS Mincho";
+	panose-1:0 0 0 0 0 0 0 0 0 0;
+	mso-font-charset:128;
+	mso-generic-font-family:roman;
+	mso-font-format:other;
+	mso-font-pitch:fixed;
+	mso-font-signature:1 134676480 16 0 131072 0;}
+ /* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{mso-style-parent:"";
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	mso-fareast-font-family:"Times New Roman";}
+h1
+	{mso-style-next:Normal;
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:1;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:Courier;
+	color:blue;
+	mso-font-kerning:0pt;}
+h2
+	{mso-style-next:Normal;
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:2;
+	text-autospace:none;
+	font-size:18.0pt;
+	font-family:Courier;
+	font-weight:normal;}
+h3
+	{mso-style-next:Normal;
+	margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:none;
+	page-break-after:avoid;
+	mso-outline-level:3;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:Courier;
+	font-weight:normal;
+	font-style:italic;}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{margin:0in;
+	margin-bottom:.0001pt;
+	mso-pagination:none;
+	text-autospace:none;
+	font-size:10.0pt;
+	font-family:Courier;
+	mso-fareast-font-family:"Times New Roman";
+	mso-bidi-font-family:"Times New Roman";
+	font-weight:bold;}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;
+	text-underline:single;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;
+	text-underline:single;}
+ /* Page Definitions */
+@page
+	{mso-page-border-surround-header:no;
+	mso-page-border-surround-footer:no;}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;
+	mso-header-margin:.5in;
+	mso-footer-margin:.5in;
+	mso-paper-source:0;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+@list l0
+	{mso-list-id:9843739;
+	mso-list-type:hybrid;
+	mso-list-template-ids:729289316 -2010495852 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l0:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:\F06E;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-fareast-font-family:"MS Mincho";}
+@list l0:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l0:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l0:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l0:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l0:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1
+	{mso-list-id:796726699;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-544825184 -2010495852 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l1:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:\F06E;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-fareast-font-family:"MS Mincho";}
+@list l1:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l1:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l1:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l1:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l1:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2
+	{mso-list-id:1101800562;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-909983678 -2010495852 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l2:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:\F06E;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-fareast-font-family:"MS Mincho";}
+@list l2:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l2:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l2:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l2:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l2:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3
+	{mso-list-id:1442140444;
+	mso-list-type:hybrid;
+	mso-list-template-ids:-1080649462 -2010495852 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l3:level1
+	{mso-level-start-at:0;
+	mso-level-number-format:bullet;
+	mso-level-text:\F06E;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-fareast-font-family:"MS Mincho";}
+@list l3:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l3:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l3:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l3:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l3:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4
+	{mso-list-id:2105760680;
+	mso-list-type:hybrid;
+	mso-list-template-ids:729289316 67698693 67698691 67698693 67698689 67698691 67698693 67698689 67698691 67698693;}
+@list l4:level1
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level2
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:1.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l4:level3
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:1.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level4
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:2.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level5
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:2.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l4:level6
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:3.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level7
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0B7;
+	mso-level-tab-stop:3.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Symbol;
+	mso-bidi-font-family:"Times New Roman";}
+@list l4:level8
+	{mso-level-number-format:bullet;
+	mso-level-text:o;
+	mso-level-tab-stop:4.0in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:"Courier New";}
+@list l4:level9
+	{mso-level-number-format:bullet;
+	mso-level-text:\F0A7;
+	mso-level-tab-stop:4.5in;
+	mso-level-number-position:left;
+	text-indent:-.25in;
+	font-family:Wingdings;
+	mso-bidi-font-family:"Times New Roman";}
+ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+<!--[if gte mso 9]><xml>
+ <o:shapedefaults v:ext="edit" spidmax="1026"/>
+</xml><![endif]--><!--[if gte mso 9]><xml>
+ <o:shapelayout v:ext="edit">
+  <o:idmap v:ext="edit" data="1"/>
+ </o:shapelayout></xml><![endif]-->
+</head>
+
+<body lang=EN-US link=blue vlink=purple style='tab-interval:.5in;text-justify-trim:
+punctuation'>
+
+<div class=Section1>
+
+<p class=MsoNormal style='mso-pagination:none'><b><u><span style='font-family:
+Courier;color:black'>*</span></u></b><b><u><span style='font-family:Courier'>
+Warning * The format is completely revamped<o:p></o:p></span></u></b></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Now it is just </span></b><i><span style='font-family:Courier'>Include
+xControl.ew<o:p></o:p></span></i></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class=MsoBodyText>This will allow me to add new controls without each one
+requiring an include statement in the main file.</p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></b></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Function: <span style='color:#3366FF'>GMID</span></span></b><span
+style='font-family:Courier'> = xControl( Geometry, <span style='color:red'>“”</span>,
+<b><span style='color:blue'>Parent</span></b>, <span style='color:red'>0</span>,
+<span style='color:red'>0</span>, <span style='color:red'>0</span>, <span
+style='color:red'>0</span>, <span style='color:red'>0</span>, <span
+style='color:red'>0</span> )<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span style='font-family:Courier'>Creates
+a new geometry manager and returns it's ID. The extra fields colored in red are
+not used in this control but needed for uniformity.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><span style='font-family:
+Courier'>Procedure: </span></b><span style='font-family:Courier'>manage( <b><span
+style='color:#3366FF'>GMID</span></b>, <b><span style='color:#3366FF'>ChildID</span></b>,
+{<b><span style='color:fuchsia'>%</span></b>,<b><span style='color:red'>#</span></b>},
+{<b><span style='color:fuchsia'>%</span></b>,<b><span style='color:red'>#</span></b>},
+{<b><span style='color:fuchsia'>%</span></b>,<b><span style='color:red'>#</span></b>},
+{<b><span style='color:fuchsia'>%</span></b>,<b><span style='color:red'>#</span></b>}
+)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span style='font-family:Courier'>Adds
+ChildID to the list of managed windows for the geometry manager.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span style='font-family:Courier'>Parameters
+3-6 are respectively Left, Top, Right and Bottom and they let the manager know
+how to position each child when a change in the parent is detected and are in
+the form:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span style='font-family:Courier'>{<b><span
+style='color:fuchsia'>Percentage</span></b>, <b><span style='color:red'>Offset</span></b>}<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><b><span style='font-family:
+Courier;color:fuchsia'>Percentage</span></b><span style='font-family:Courier'>:
+may be any number between 0 and 1 inclusive.<span style="mso-spacerun: yes"> 
+</span>0 being 0%<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span style='font-family:Courier'>and
+1 being 100%.<span style="margin-left:.5in;mso-spacerun: yes">  </span>This tells the manager
+where to place that side of the window relative to the parent<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><b><span style='font-family:
+Courier;color:red'>Offset</span></b><span style='font-family:Courier'>: any
+whole number.<span style="margin-left:.5in;mso-spacerun: yes">  </span>This gives the offset (in
+pixels) that should be applied to the side after the percentage.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Examples:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>manage(
+<b><span style='color:blue'>GMID</span></b>, <b><span style='color:blue'>ChildID</span></b>,
+{<b><span style='color:fuchsia'>0</span></b>, <b><span style='color:red'>0</span></b>},<span
+style="mso-spacerun: yes">  </span>{<b><span style='color:fuchsia'>0</span></b>,
+<b><span style='color:red'>0</span></b>},<span style="mso-spacerun: yes"> 
+</span>{<b><span style='color:fuchsia'>0.5</span></b>, <b><span
+style='color:red'>0</span></b>},<span style="mso-spacerun: yes">  </span>{<b><span
+style='color:fuchsia'>0.5</span></b>, <b><span style='color:red'>0</span></b>}
+)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l0 level1 lfo2;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Left = place at 0% with no offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l0 level1 lfo2;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Top = place at 0% with no offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l0 level1 lfo2;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Right = place at 50% with no offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l0 level1 lfo2;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Bottom = place at 50% with no offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.25in;mso-pagination:none'><span
+style='font-family:Courier'><!--[if gte vml 1]><v:shapetype id="_x0000_t75"
+ coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe"
+ filled="f" stroked="f">
+ <v:stroke joinstyle="miter"/>
+ <v:formulas>
+  <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+  <v:f eqn="sum @0 1 0"/>
+  <v:f eqn="sum 0 0 @1"/>
+  <v:f eqn="prod @2 1 2"/>
+  <v:f eqn="prod @3 21600 pixelWidth"/>
+  <v:f eqn="prod @3 21600 pixelHeight"/>
+  <v:f eqn="sum @0 0 1"/>
+  <v:f eqn="prod @6 1 2"/>
+  <v:f eqn="prod @7 21600 pixelWidth"/>
+  <v:f eqn="sum @8 21600 0"/>
+  <v:f eqn="prod @7 21600 pixelHeight"/>
+  <v:f eqn="sum @10 21600 0"/>
+ </v:formulas>
+ <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+ <o:lock v:ext="edit" aspectratio="t"/>
+</v:shapetype><v:shape id="_x0000_i1025" type="#_x0000_t75" style='width:111.75pt;
+ height:111.75pt'>
+ <v:imagedata src="./Geometry_files/image001.png" o:title="Pic1"/>
+</v:shape><![endif]--><![if !vml]><img width=149 height=149
+src="./Geometry_files/image002.jpg" v:shapes="_x0000_i1025"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.25in;mso-pagination:none'><span
+style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>manage(
+<b><span style='color:blue'>GMID</span></b>, <b><span style='color:blue'>ChildID</span></b>,
+{<b><span style='color:fuchsia'>0</span></b>, <b><span style='color:red'>5</span></b>},<span
+style="mso-spacerun: yes">  </span>{<b><span style='color:fuchsia'>0</span></b>,
+<b><span style='color:red'>5</span></b>},<span style="mso-spacerun: yes"> 
+</span>{<b><span style='color:fuchsia'>0.5</span></b>, <b><span
+style='color:red'>0</span></b>},<span style="mso-spacerun: yes">  </span>{<b><span
+style='color:fuchsia'>1</span></b>, <b><span style='color:red'>-5</span></b>} )<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l1 level1 lfo3;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Left = place at 0% with a 5 pixel offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l1 level1 lfo3;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Top = place at 0% with a 5 pixel offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l1 level1 lfo3;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Right = place at 50% with no offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l1 level1 lfo3;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Bottom = place at 100% with a -5 pixel offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.25in;mso-pagination:none'><span
+style='font-family:Courier'><!--[if gte vml 1]><v:shape id="_x0000_i1026"
+ type="#_x0000_t75" style='width:111.75pt;height:111.75pt'>
+ <v:imagedata src="./Geometry_files/image003.png" o:title="Pic2"/>
+</v:shape><![endif]--><![if !vml]><img width=149 height=149
+src="./Geometry_files/image004.jpg" v:shapes="_x0000_i1026"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>I
+think you get the general idea...<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>For
+any controls side which has already been calculated, you can sub in its ChildID
+for the Percentage.<span style="mso-spacerun: yes">  </span>In this case it is
+the position of the ChildID's <b><u>opposite</u></b> side.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Example:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>manage(
+<b><span style='color:blue'>GMID</span></b>, <b><span style='color:blue'>ChildID1</span></b>,
+{<b><span style='color:fuchsia'>0</span></b>, <b><span style='color:red'>5</span></b>},
+{<b><span style='color:fuchsia'>0</span></b>, <b><span style='color:red'>5</span></b>},
+{<b><span style='color:fuchsia'>0.5</span></b>, <b><span style='color:red'>0</span></b>},
+{<b><span style='color:fuchsia'>1</span></b>, <b><span style='color:red'>-5</span></b>}
+)<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>manage(
+<b><span style='color:blue'>GMID</span></b>, <b><span style='color:blue'>ChildID2</span></b>,
+{<b><span style='color:fuchsia'>ChildID1</span></b>, <b><span style='color:
+red'>5</span></b>}, {<b><span style='color:fuchsia'>0</span></b>, <b><span
+style='color:red'>5</span></b>}, {<b><span style='color:fuchsia'>1</span></b>, <b><span
+style='color:red'>-5</span></b>}, {<b><span style='color:fuchsia'>0.5</span></b>,
+<b><span style='color:red'>0</span></b>} )<o:p></o:p></span></p>
+
+<h1 style='margin-left:.5in;text-indent:-.25in;mso-list:l2 level1 lfo5;
+tab-stops:list .5in'><![if !supportLists]><span style='font-family:Wingdings;
+mso-fareast-font-family:"MS Mincho";font-weight:normal'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]>ChildID1</h1>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l3 level1 lfo4;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Left = place at 0% with a 5 pixel offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l3 level1 lfo4;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Top = place at 0% with a 5 pixel offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l3 level1 lfo4;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Right = place at 50% with no offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l3 level1 lfo4;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Bottom = place at 100% with a -5 pixel offset<o:p></o:p></span></p>
+
+<h1 style='margin-left:.5in;text-indent:-.25in;mso-list:l3 level1 lfo4;
+tab-stops:list .5in'><![if !supportLists]><span style='font-family:Wingdings;
+mso-fareast-font-family:"MS Mincho";font-weight:normal'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]>ChildID2</h1>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l3 level1 lfo4;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Left = place at ChildID1's <b>right</b> side plus 5
+pixels<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l3 level1 lfo4;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Top = place at 0% percent with a 5 pixel offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l3 level1 lfo4;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Right = place at 100% with a -5 pixel offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;text-indent:-.25in;mso-pagination:
+none;mso-list:l3 level1 lfo4;tab-stops:list .5in'><![if !supportLists]><span
+style='font-family:Wingdings;mso-fareast-font-family:"MS Mincho"'>n<span
+style='font:7.0pt "Times New Roman"'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span></span><![endif]><span
+style='font-family:Courier'>Bottom = place at 50% with no offset<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.25in;mso-pagination:none'><span
+style='font-family:Courier'><!--[if gte vml 1]><v:shape id="_x0000_i1027"
+ type="#_x0000_t75" style='width:111.75pt;height:111.75pt'>
+ <v:imagedata src="./Geometry_files/image005.png" o:title="Pic3"/>
+</v:shape><![endif]--><![if !vml]><img width=149 height=149
+src="./Geometry_files/image006.jpg" v:shapes="_x0000_i1027"><![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.25in;mso-pagination:none'><span
+style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Note:<span
+style="mso-spacerun: yes">  </span>It is legal syntax to include the current
+controls ID in the field as well. This facilitates controls with constant
+widths / heights.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Example:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>manage(
+<b><span style='color:blue'>GMID</span></b>, <b><span style='color:blue'>ChildID1</span></b>,<span
+style="mso-spacerun: yes">  </span>{<b><span style='color:fuchsia'>0</span></b>,
+<b><span style='color:red'>5</span></b>}, {<b><span style='color:fuchsia'>0</span></b>,
+<b><span style='color:red'>5</span></b>}, {<b><span style='color:fuchsia'>ChildID1</span></b>,
+<b><span style='color:red'>30</span></b>}, {<b><span style='color:fuchsia'>1</span></b>
+, <b><span style='color:red'>-5</span></b>} )<o:p></o:p></span></p>
+
+<p class=MsoNormal style='margin-left:.5in;mso-pagination:none'><span
+style='font-family:Courier'>This control has a constant width of 30
+pixels.<span style="mso-spacerun: yes">  </span>It is read as ChildID1's <b>left</b>
+position plus 30.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><u><span style='font-family:
+Courier;color:red'>Warning:<o:p></o:p></span></u></b></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>The
+afore mentioned stipulation of only using windows / sides which have been
+previously calculated holds true here as well.<span style="mso-spacerun: yes"> 
+</span>Using a reference to yourself in the Left field will give unpredictable
+results as the right side has yet to be calculated.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><b><u><span style='font-family:
+Courier;color:red'>Of further note:<o:p></o:p></span></u></b></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>This
+manager only has knowledge of the controls added to its scope.<span
+style="mso-spacerun: yes">  </span>Therefore you should not reference a side of
+a control not managed by the current geometry manager.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier;
+color:yellow;background:black;mso-highlight:black'>Version 1.1 new features:</span><span
+style='font-family:Courier;color:yellow'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier;
+color:black'>Thanks to Matt Lewis for both of these excellent suggestions.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>1&gt;<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>In
+version 1.0, adding a new child to the geometry manager would basically append
+itself to a managed sequence and there was no way once defined to modify
+it.<span style="mso-spacerun: yes">  </span>In version 1.1 its implementation
+has changed so it can be redefined dynamically.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Note:
+The changes in a controls geometry will not take place until one of two
+conditions.<span style="mso-spacerun: yes">  </span>Either you must wait for a
+resize, or you must call the new function “manage_now”.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>2&gt;<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Added
+procedure manage_now( GMID ).<span style="mso-spacerun: yes">  </span>This will
+force a reposition of all child controls according to their current
+definition.<span style="mso-spacerun: yes">  </span>I considered the
+possibility of doing this automatically when a control is redefined, but if you
+need to update multiple controls it would cause a lot of repositionings.<span
+style="mso-spacerun: yes">  </span>This way they are all done at once.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier;
+color:yellow;background:black;mso-highlight:black'>Version 1.2</span><span
+style='font-family:Courier'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>No
+new features in this version, just streamlining a bit.<span
+style="mso-spacerun: yes">  </span>I had failed to realize that from moving to
+version 1.0 I had optimized away the need for the child window I was placing on
+the parent.<span style="mso-spacerun: yes">  </span>I removed the un-needed
+lines from the geometry function.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier;
+color:yellow;background:black;mso-highlight:black'>Version 1.3</span><span
+style='font-family:Courier'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Modified
+geometry for the new format<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier;
+color:yellow;background:black;mso-highlight:black'>Version 1.4</span><span
+style='font-family:Courier'><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Noticed that the onResize event for the parent was no longer being called.  Added code to implicitly call it myself on a resize.  This event is still needed because an object might need to resize and be a child of the parent but apart from the manager.<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>------<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'><![if !supportEmptyParas]>&nbsp;<![endif]><o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Enjoy!<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>Any
+questions, comments, suggestions, (ack bugs!) are welcome:<o:p></o:p></span></p>
+
+<p class=MsoNormal style='mso-pagination:none'><span style='font-family:Courier'>&lt;
+<a href="..\..\..\Clutter\Backup\Geometry\dphillips@KBSI.com">eunexus@yahoo.com</a>
+&gt;<o:p></o:p></span></p>
+
+</div>
+
+</body>
+
+</html>

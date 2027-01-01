@@ -1,0 +1,32 @@
+without warning
+include Win32Lib.ew
+include xControls.ew
+
+constant
+main		= create( Window, "", NULL, 0.25, 0.25, 0.5, 0.5, 0 )
+
+constant
+vGMID		= xControl( Geometry, "", main, 0, 0, 0, 0, 0, 0 ),
+paneLeft	= create( Window, "", main, 0, 0, 0, 0, {WS_CHILD,WS_VISIBLE,WS_CLIPSIBLINGS} ),
+vsplit		= xControl( VSplitter, "", main, 100, 0, 0, 0, 0, vGMID ),
+paneRight	= create( Window, "", main, 0, 0, 0, 0, {WS_CHILD,WS_VISIBLE,WS_CLIPSIBLINGS} )
+manage( vGMID, paneLeft, {0,0}, {0,0}, {vsplit,0}, {1.0,0} )
+manage( vGMID, paneRight, {vsplit,0}, {0,0}, {1.0,0}, {1.0,0} )
+
+constant
+hGMID		= xControl( Geometry, "", paneLeft, 0, 0, 0, 0, 0, 0 ),
+paneTop		= create( Window, "", paneLeft, 0, 0, 0, 0, {WS_CHILD,WS_VISIBLE,WS_CLIPSIBLINGS} ),
+hsplit		= xControl( HSplitter, "", paneLeft, 0, 100, 0, 0, 0, hGMID ),
+paneBottom	= create( Window, "", paneLeft, 0, 0, 0, 0, {WS_CHILD,WS_VISIBLE,WS_CLIPSIBLINGS} )
+manage( hGMID, paneTop, {0,0}, {0,0}, {1.0,0}, {hsplit,0} )
+manage( hGMID, paneBottom, {0,0}, {hsplit,0}, {1.0,0}, {1.0,0} )
+
+manage_now( vGMID )
+manage_now( hGMID )
+
+-- set background colors for easy viewing
+setWindowBackColor( paneRight, #0000FF )
+setWindowBackColor( paneTop, #00FF00 )
+setWindowBackColor( paneBottom, #000000 )
+
+WinMain( main, Normal )

@@ -1,0 +1,57 @@
+-- xctest.exw
+--
+-- Example of using EuGrid with xControls geometry manager
+-- (modified from example program by Don Phillips)
+--
+-- Phil Russell September 2002
+--
+
+include Win32Lib.ew
+include xControls.ew
+include eugrid.ew
+without warning
+
+constant testdata =
+{
+	{"1  Nobby Wombat",		"23-04-66",	"01273 772244",	"nobby@aol.com"		},
+	{"2  Benny Bear",		"01-05-77", "0181 123456",	"benny@aol.com"		},
+	{"3  Carl Cat", 		"22-07-92", "01273 665544",	"carlcat@aol.com"	},
+	{"4  Winnie Wallaby",	"20-05-54", "0208 6772555",	"winnie@aol.com"	},
+	{"5  Sid Snake", 		"17-09-01", "01273 998877",	"sid@aol.com"		},
+	{"6  Fred Frog", 		"05-12-95", "01273 010101",	"fred@frog.com"		},
+	{"7  Steve Sheep", 		"17-09-01", "01273 498857",	"steve@aol.com"		},
+	{"8  Dennis Dog", 		"12-09-55", "01273 999999",	"dennis@aol.com"	},
+	{"9  Bjorn Badger", 	"02-11-88", "09191 224455",	"bjorn@virgin.net"	},
+	{"10 Pete Platypus",	"02-02-77", "0208 1996678",	"pete@aol.com"		},
+	{"11 Velma Vole", 		"10-09-43", "01273 121212",	"velma@aol.com"		},
+	{"12 Eric Bison", 		"17-12-66", "01273 202020",	"eric@bison.com"	},
+	{"13 Percy Pig", 		"23-09-49", "01273 554433",	"hogboy@aol.com"	},
+	{"14 Bill Beetle", 		"13-10-84", "01203 191919",	"creepy@aol.com"	}
+}
+
+constant
+
+main		= create( Window, "EuGrid and xControls Demo", NULL, 0.25, 0.25, 0.5, 0.5, 0),
+ID1			= EGW_CreateGrid( main, 0, 0, 1, 1, True ),
+ID2			= EGW_CreateGrid( main, 0, 0, 1, 1, True ),
+GMID		= xControl( Geometry, "", main, 0, 0, 0, 0, 0, 0 )
+
+constant
+colname1 	= EGW_AddColumn(ID1, "Name", 100, EGW_LAST, EGW_STATIC, 1 ),
+coldob1 	= EGW_AddColumn(ID1, "DOB", 100, EGW_LAST, EGW_EDIT, 2 ),
+colphone1 	= EGW_AddColumn(ID1, "Phone", 100, EGW_LAST, EGW_EDIT, 3 ),
+colemail1 	= EGW_AddColumn(ID1, "Email", 125, EGW_LAST, EGW_EDIT, 4 ),
+colname2 	= EGW_AddColumn(ID2, "Name", 100, EGW_LAST, EGW_STATIC, 1 ),
+coldob2 	= EGW_AddColumn(ID2, "DOB", 100, EGW_LAST, EGW_EDIT, 2 ),
+colphone2 	= EGW_AddColumn(ID2, "Phone", 100, EGW_LAST, EGW_EDIT, 3 ),
+colemail2 	= EGW_AddColumn(ID2, "Email", 125, EGW_LAST, EGW_EDIT, 4 )
+
+integer void
+
+void = EGW_LoadData( ID1, testdata, EGW_REPLACE )
+void = EGW_LoadData( ID2, testdata, EGW_REPLACE )
+
+manage( GMID, ID1, {0.0, 5}, {0, 5}, {0.5, 00}, {1.0 , -5} )
+manage( GMID, ID2, {ID1, 5}, {0, 5}, {1.0, -5}, {0.5 , 00} )
+
+WinMain( main, Normal )

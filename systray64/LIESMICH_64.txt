@@ -1,0 +1,18 @@
+systray - Portierung auf OpenEuphoria 4.x, 64 Bit
+=================================================
+GEAENDERTE Fassung (Original von Thomas Parslow in ..\systray).
+Braucht win32lib64; systray.ew liegt auch in win32lib64\Include.
+
+Starten:  ..\win32lib64\oe64.bat example.exw
+
+Aenderungen
+- NOTIFYICONDATA und ICONINFO im 64-Bit-Aufbau, Handles mit 64 Bit.
+- systray_Bitmap2Icon nimmt ausser einem Bitmap-Handle auch eine Pixmap-Id.
+- example.exw verwendet setHandler. Mit onOpen[]/onClose[] lief es auch unter
+  Euphoria 3 mit win32lib 0.70 nicht mehr.
+
+systray_onevent.ew ist umgestellt, laeuft mit win32lib 0.70 aber nicht, weil
+es onEvent[] dort nicht mehr gibt (auch unter Euphoria 3). systray.ew nehmen.
+
+Wie im Original: Bei systray_Bitmap2Icon ist der durchsichtige Bereich nicht
+wirklich durchsichtig, sondern erscheint farbig. Eine .ico-Datei ist besser.

@@ -1,0 +1,17 @@
+EuGrid 1.3.4 - Portierung auf OpenEuphoria 4.x, 64 Bit
+======================================================
+GEAENDERTE Fassung von eugrid.ew (Original von Phil Russell in ..\eugrid).
+Braucht win32lib64; dieselbe Datei liegt auch in win32lib64\Include.
+
+Starten:  ..\win32lib64\oe64.bat simple.exw
+
+Aenderungen in eugrid.ew
+- DRAWITEMSTRUCT und die eigenen DLL-Aufrufe mit 64-Bit-Handles.
+- Handles werden mit != 0 statt > 0 geprueft (sie koennen negativ sein).
+  Sonst fehlten zufaellig einzelne Bilder.
+- WM_PRINTCLIENT wird abgefangen. Mit den modernen Steuerelementen (Common
+  Controls 6) zeichnete sich ein aktives Kombofeld sonst endlos neu.
+
+nat_sort.e ist ein kleiner Ersatz fuer das fehlende natsort.e von Andy Serpa,
+damit style.exw laeuft (style.exw startet ohne diese Datei auch unter
+Euphoria 3 nicht). xctest.exw braucht xControls.ew (jetzt in win32lib64\Include).

@@ -1,0 +1,219 @@
+-- menu08.exw
+--
+-- This example places a menu in a window
+
+include win32lib.ew
+without warning
+---------------------------
+procedure menu_item_selected(integer self)
+---------------------------
+    integer lPosn
+
+    lPosn = getMenuPosn(self)
+
+    showMessage(sprintf("Item %d %d, %s parent=[%s]",
+                           {lPosn, self, getCaption(self),
+                            getCaption(findParent(self))}))
+end procedure
+
+---------------------------
+procedure FontWeight(integer pWeight)
+---------------------------
+sequence lChildren
+   VOID = setFontWeight(pWeight)
+
+   lChildren = findChildren(getId(w32GetMainWindow))
+   for i = 1 to length(lChildren) do
+         setFont(lChildren[i][1], "Courier New", 10, Bold)
+   end for
+
+end procedure
+
+---------------------------
+procedure ChangeCase(sequence pName)
+---------------------------
+    sequence lText
+    integer lId
+
+    lId = getNameId(pName)
+    lText = getCaption(lId)
+
+    for i = 1 to length(lText) do
+        if lText[i] != '&' then
+            if lText[i] = upper(lText[i]) then
+                -- change to lowercase
+                lText = lower(lText)
+            else
+                lText = upper(lText)
+            end if
+
+            setText(lId, lText)
+
+            exit
+        end if
+    end for
+end procedure
+
+
+----------------------------------
+------ Event Handlers ------------
+----------------------------------
+
+---------------------------
+global procedure Click_New(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_New", routine_id("Click_New"))
+
+---------------------------
+global procedure Click_Open(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_Open", routine_id("Click_Open"))
+
+---------------------------
+global procedure Click_Save(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_Save", routine_id("Click_Save"))
+
+---------------------------
+global procedure Click_SaveAs(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_SaveAs", routine_id("Click_SaveAs"))
+
+---------------------------
+global procedure Click_Undo(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_Undo", routine_id("Click_Undo"))
+
+---------------------------
+global procedure Click_Delete(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_Delete", routine_id("Click_Delete"))
+
+---------------------------
+global procedure Click_Cut(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_Cut", routine_id("Click_Cut"))
+
+---------------------------
+global procedure Click_Copy(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_Copy", routine_id("Click_Copy"))
+
+---------------------------
+global procedure Click_Paste(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_Paste", routine_id("Click_Paste"))
+
+---------------------------
+global procedure Click_miEdit(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_miEdit", routine_id("Click_miEdit"))
+
+---------------------------
+global procedure Click_Contents(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_Contents", routine_id("Click_Contents"))
+
+---------------------------
+global procedure Click_MenuTestSB(integer self, integer event, sequence parms)
+    menu_item_selected( self )
+end procedure
+registerRoutine("Click_MenuTestSB", routine_id("Click_MenuTestSB"))
+
+---------------------------
+global procedure Click_About(integer self, integer event, sequence parms)
+---------------------------
+    integer result
+    sequence lText
+    result = message_box(   sprintf("Win32Lib V%d.%d.%d\nMenu Demo\n\n" &
+                                    "This also changes the case on some menu items.",
+                                       {Win32LibVersion[1],
+                                        Win32LibVersion[2],
+                                        Win32LibVersion[3]
+                                       }),
+                            "About This Demo",                  -- title
+                            MB_ICONINFORMATION+MB_TASKMODAL )   -- icon
+
+    -- Demonstrate some caption changing...
+    ChangeCase("About")
+    ChangeCase("Erase")
+    ChangeCase("Help")
+    ChangeCase("File")
+
+
+end procedure
+registerRoutine("Click_About", routine_id("Click_About"))
+
+---------------------------
+global procedure Click_BoldText(integer self, integer event, sequence parms)
+    FontWeight(FW_HEAVY)
+end procedure
+registerRoutine("Click_BoldText", routine_id("Click_BoldText"))
+
+---------------------------
+global procedure Click_LightText(integer self, integer event, sequence parms)
+    FontWeight(FW_LIGHT)
+end procedure
+registerRoutine("Click_LightText", routine_id("Click_LightText"))
+
+---------------------------
+global function main(sequence argv)
+---------------------------
+    createForm( {
+            "Window,Menu Test,bar=status",
+            "Menu,&File",
+                "MenuItem,&New",
+                "MenuItem,&Open...",
+                "MenuItem,&Save",
+                "MenuItem,Save &As...",
+                "MenuSpacer",
+                "MenuItem,Exit,flag=Autoclose",
+            "Menu, &Edit",
+                "MenuItem,&Undo",
+                "MenuItem,-",
+                "Menu,Erase,parent=&Edit",
+                    "MenuItem,Delete",
+                    "MenuItem,Cut",
+                "pragma=Parent,type=menu,name=&Edit",
+                "MenuItem,-",
+                "MenuItem,Copy",
+                "Menuitem,Paste",
+                "Menuitem,Name=miEdit,&Edit",
+            "Menu, &Help",
+                "MenuItem,Contents",
+                "MenuItem,About...",
+
+            "Popup,Font Change",
+                "MenuItem,&Light Text",
+                "MenuItem,&Bold Text",
+
+            "MleText,name=The Text, Right Mouse Click for Popup.\r\n" &
+                          "Play with Shift & Ctrl keys\r\n" &
+                          " for different menus.," &
+                     "at=(20, 20), size=(320, 80)," &
+                     "font=(Courier New, 10, bold)," &
+                     "popup=(Font Change,Edit,File,Help)",
+
+            "PushButton, &Close,at=( 20, 110), size=(60, 25),flag=w32AUTOCLOSE"
+    })
+
+
+    -- Bypass the default Microsoft F10 processing.
+    VOID = skipF10(w32True)
+    return 0
+end function
+
+
+-- This calls 'main' then starts the application running.
+include w32start.ew

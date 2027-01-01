@@ -1,0 +1,124 @@
+win32lib 0.70.4 - Portierung auf OpenEuphoria 4.x, 64 Bit
+=========================================================
+
+Dies ist eine GEAENDERTE Fassung von win32lib. Das Original (Euphoria 3,
+32 Bit) ist unveraendert. Getestet mit OpenEuphoria 4.2, Windows 11, 64 Bit.
+Die Portierung laeuft nur mit einem 64-Bit-Interpreter.
+
+
+Starten
+-------
+  oe64.bat Demo\EX05.EXW
+
+oe64.bat setzt EUDIR und EUINC. Von Hand:
+
+  set EUDIR=<OpenEuphoria-Ordner>
+  set EUINC=<win32lib64>\Include
+
+EUINC muss auf win32lib64\Include zeigen: dort liegen eigene Fassungen von
+dll.e und msgbox.e. Die mit OpenEuphoria gelieferte alte dll.e verwendet
+32-Bit-Zeiger und passt nicht.
+
+WICHTIG: In eigenen Programmen kein "include dll.e" neben win32lib.ew. Der
+Interpreter nimmt dann trotz EUINC seine eigene dll.e (C_POINTER nur 32 Bit).
+win32lib.ew bringt alles mit. Programme ganz ohne win32lib nehmen
+"include std/dll.e" und "include std/machine.e" (siehe Demo\apidemo.exw).
+
+Ladezeit: Der Interpreter 4.2 sucht beim Laden sehr oft nach nicht vorhandenen
+Sprachdateien. Ohne Gegenmittel dauert der Start 7 bis 12 Sekunden, mit der
+Option -ldb und einem absoluten Pfad (macht oe64.bat) etwa 1,5 Sekunden:
+
+  eui -ldb C:\nix\teksto prog.exw
+
+Der Pfad muss absolut sein, sonst hilft er nicht; existieren muss er nicht.
+Die Option kann auch in einer eu.cfg im Startordner stehen (eine Zeile):
+
+  -ldb C:\nix\teksto
+
+Warnungen "module constant 'M_ALLOC_LOW' is not used" nach dem Beenden sind
+harmlos. Sie kommen aus der machine.e von OpenEuphoria, nicht aus win32lib.
+Abschalten mit -wf nul, auch als Zeile in der eu.cfg (Fehler bleiben sichtbar):
+
+  -wf nul
+
+In win32lib.ew nicht auf std/machine.e oder std/dll.e umstellen: dann ist alles
+doppelt deklariert ("has been declared more than once").
+
+Mit euc uebersetzte Programme sind nicht betroffen:
+
+  euc -gcc -o prog.exe prog.exw
+
+
+Eigene Programme anpassen
+-------------------------
+* Eigene Strukturen: Zeiger, Handles, WPARAM und LPARAM mit dem neuen Typ Ptr
+  anlegen, nicht mit Long:
+      myHwnd = w32allot( Ptr )
+  Felder werden wie in C ausgerichtet. Fuer gepackte Strukturen vorher
+  w32packing(n) aufrufen (gilt bis zum naechsten w32allotted_size()).
+* Zeiger im Speicher: w32peek_ptr / w32poke_ptr statt peek4u / poke4.
+  SIZEOF_Ptr ist 8.
+* Feste Offsets wie lParam+12 durch w32fetch( lParam, FELD ) ersetzen.
+* Eigene DLL-Aufrufe: C_POINTER fuer Zeiger und Handles, auch als
+  Rueckgabetyp. C_LONG, C_INT, C_UINT und C_ULONG sind 32 Bit.
+* xGetWindowLong/xSetWindowLong/xGetClassLong/xSetClassLong rufen die
+  ...LongPtr-Funktionen auf.
+* lParam, wParam und Handles kommen als vorzeichenbehaftete 64-Bit-Zahlen an.
+  not_bits() und xor_bits() liefern dagegen vorzeichenlose 64-Bit-Werte, die
+  nicht in eine integer-Variable passen.
+* Handles (HBITMAP, HDC, HBRUSH ...) koennen negativ sein. Nie mit > 0 oder
+  <= 0 pruefen, sondern mit != 0 bzw. = 0.
+* Neue reservierte Woerter in OpenEuphoria, die nicht mehr als Namen gehen:
+  break case continue deprecate entry enum export fallthru goto ifdef label
+  loop override public retry routine switch until (und elsedef, elsifdef).
+
+
+Zusatzmodule in Include
+-----------------------
+* eugrid.ew (EuGrid 1.3.4) und systray.ew, fuer 64 Bit portiert. Demos und
+  Doku: ..\eugrid64 und ..\systray64. Kein weiteres Kopieren noetig.
+* xControls.ew mit Geometry, HSplitter, VSplitter, LimitSize, PicMenu, Syntax.
+  Beispiele und Doku: ..\xControls64.
+
+Dabei behobene Fehler des Originals
+-----------------------------------
+* setClipboard/getClipboard: vertauschte Parameter, falsches Handle,
+  Zwischenablage blieb offen, Text wurde als Handle geliefert.
+* w32release_handle: Abbruch, obwohl der Speicher nur anderweitig gesperrt war.
+* setPrinterPointers: Groesse und Flags bei der Speicheranforderung vertauscht.
+* CBEN_ENDEDIT (ComboBoxEx): Grund wurde an falscher Stelle gelesen.
+* TreeView: setText auf ein Element und das Uebernehmen eines fremden
+  TreeView verwendeten falsche Werte.
+* usBuffer-Felder (Unicode) wurden falsch gelesen.
+* NMCBEENDEDIT_szText hatte keine feste Laenge.
+* xReleaseDC in getFontSize wurde mit einem Parameter zu wenig aufgerufen.
+* ComboBoxEx: Absturz beim Schliessen mit Common Controls 6 (eui.exe laedt
+  Version 6, das alte exw.exe Version 5).
+
+Bekannt und unveraendert gelassen
+---------------------------------
+* xCharUpperBuff ruft CharLowerBuffA auf, xGetShortPathName ruft
+  GetLongPathNameA auf.
+* Demo bitmap_zoom bricht ab, wenn man den Dateidialog abbricht, und splash,
+  wenn man das Startbild schliesst - wie unter Euphoria 3.
+
+
+Pruefstand
+----------
+* Alle 247 Programme in Demo wurden gestartet und wieder geschlossen.
+  Darunter sind drei Konsolenprogramme; www.exw oeffnet nur eine Webseite.
+* Zwei Testprogramme (Steuerelemente, Menues, Meldungen, Zeitgeber,
+  Zwischenablage, RichEdit-Streams, Schriften, Dateinamen) lieferten unter
+  Euphoria 3 / 32 Bit und OpenEuphoria 4.2 / 64 Bit dieselben Werte. Nur die
+  ListView-Sortierung weicht ab: hier ist die 64-Bit-Fassung richtig.
+* Strukturen wurden mit den Windows-Headern (GCC) verglichen.
+* Uebersetzen mit euc (GCC) wurde an einem der Testprogramme geprueft.
+
+* Drucken in PDF-Dateien geprueft: printerlines, BitmapPrint, PrintRichText,
+  GENERIC. Hinweis: getClientRect(Printer) liefert immer die Masse der
+  Standardeinstellung, auch bei Querformat (wie im Original); die Masse des
+  gewaehlten Formats liefert getRect(Printer).
+
+Nicht geprueft: Drucken auf Papier, Drag & Drop, Suchen/Ersetzen-Dialog
+und das Bedienen der einzelnen Demos von Hand. Der Ordner Docs beschreibt
+weiterhin das 32-Bit-Original.

@@ -1,0 +1,114 @@
+-- A button whos painting is user controllled, yet is not owner drawn
+include win32lib.ew
+
+constant w=create(Window,"eee",0,50,50,140,140,0),
+         b=create(PushButton,"Push",w,10,10,50,60,0)
+
+integer f f=Cyan
+integer g g=2
+integer winpaints
+
+procedure p(integer id,integer event,sequence data)
+    -- paint inside of button, the color is set by the mouse handler
+    setPenColor(b,f)
+    drawEllipse(b,w32True,5,5,38,48)
+    
+    -- paint thick borders
+    if event=WM_LBUTTONDOWN then
+        setPenColor(b,Red)
+        drawEllipse(b,w32False,2,2,42,52)
+        setPenColor(b,BrightGreen)
+        drawEllipse(b,w32False,4,4,44,54)
+    else
+        setPenColor(b,BrightGreen)
+        drawEllipse(b,w32False,2,2,42,52)
+        setPenColor(b,Red)
+        drawEllipse(b,w32False,4,4,44,54)
+    end if
+    -- write control's text
+    wPuts({b,7,26},getText(b))
+    
+    -- prevent the OS to redraw behind my back; position in handler is irrelevant
+    returnValue(0)
+    
+    -- The w32HClick event won't fire, so emulate it on releasing the left mouse button
+    if id and event=WM_LBUTTONUP then
+        -- claim we got pushed
+        w32VOID=message_box("You clicked me!","Not an owner drawn button",MB_ICONEXCLAMATION)
+    end if
+end procedure
+-- the above is what to do when painting the button
+setHandler(b,w32HPaint,routine_id("p"))
+
+procedure p1(integer id,integer event,sequence data)
+    if data[1]=WM_LBUTTONDOWN or data[1]=WM_LBUTTONUP then
+    -- left button activity, time to paint
+        -- choose filler color
+        f=w32iff(data[1]=WM_LBUTTONDOWN,Yellow,Cyan)
+        
+        -- call painter, telling him this is a mouse event and which one
+        p(id,data[1],"")
+    elsif not winpaints then
+        -- pointer just entered button rectangle, paint border as active not pushed
+        p(0,WM_LBUTTONUP,"")
+        setPenColor(b,Red)
+        drawEllipse(b,w32False,2,2,42,52)
+        -- no need for returnValue(), as p() will set it for us
+
+        -- next time the main window detects mouse activity, it must show it
+        winpaints=w32True
+    -- else 
+       -- the main window will paint and the button needs not waste CPU cycles
+    end if
+end procedure
+-- the above is what to do when there's any mouse activity over the button rectangle
+setHandler(b,w32HMouse,routine_id("p1"))
+
+procedure p2(integer id,integer event,sequence data)
+    if winpaints then
+        -- paint button border as inactive
+        p(0,WM_LBUTTONUP,"")
+        setPenColor(b,Yellow)
+        drawEllipse(b,w32False,3,3,43,53)
+        resetReturnValue()
+
+        -- no need to update it until told to do so
+        winpaints=w32False
+    -- else
+       -- no need to redraw the same thing over and over, wasting CPU cycles
+    end if
+end procedure
+-- the above is what to do when there's any mouse activity over the main window, outside the button rectangle
+setHandler(w,w32HMouse,routine_id("p2"))
+
+-- want thick ellipse lines
+setPenWidth(b,3)
+
+-- this kludge is needed because Eu can't handle a pair as a pair of arguments
+sequence mouse_ptr
+integer x,y
+mouse_ptr=getPointerRelPos(w)
+x=mouse_ptr[1]
+y=mouse_ptr[2]
+
+procedure p3(integer id,integer event,sequence data)
+    -- ensure text isibility
+    setTextColor(b,Red)
+    -- set winpaints to a consistent state
+    winpaints = isScreenPointIn(b,x,y) or not isScreenPointIn(b,x,y)
+    if winpaints then
+        p2(0,0,"")
+        -- perhaps the window has other mouse activity to monitor, let's not jam the traffic
+        resetReturnValue()
+    -- else
+       -- button already painted, nothing to do
+    end if
+end procedure
+-- do this to initialise display. This is why this code goes in the window Activate event.
+setHandler(w,w32HActivate,routine_id("p3"))
+
+-- Ignition!
+WinMain(w,Normal)
+
+-- Q: But what is the button's use, after all?
+-- A: Showing why returnValue() is needed. Using a mouse trap with the same bounding rectangle would be even easier.

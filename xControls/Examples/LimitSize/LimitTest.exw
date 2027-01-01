@@ -1,0 +1,9 @@
+without warning
+include Win32Lib.ew
+include xControls.ew
+
+constant
+main		= create( Window, "", NULL, 0.25, 0.25, 325, 325, 0 ),
+LS			= xControl( LimitSize, "", main, 300, 300, 350, 350, 0, 0 )
+
+WinMain( main, Normal )

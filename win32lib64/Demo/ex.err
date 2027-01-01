@@ -1,0 +1,147 @@
+C:\claude4\win32lib64\Demo\..\include\win32lib.ew:24633
+<0074>:: Errors resolving the following references:
+	'open_dll' (..\include\win32lib.ew:3359) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'C_POINTER' (..\include\win32lib.ew:3359) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'C_INT' (..\include\win32lib.ew:3359) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'define_c_func' (..\include\win32lib.ew:3359) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'open_dll' (..\include\win32lib.ew:3679) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'C_POINTER' (..\include\win32lib.ew:3680) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'C_UINT' (..\include\win32lib.ew:3680) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'define_c_func' (..\include\win32lib.ew:3680) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'call_back' (..\include\win32lib.ew:6385) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'call_back' (..\include\win32lib.ew:6425) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'call_back' (..\include\win32lib.ew:21755) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'call_back' (..\include\win32lib.ew:5476) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:7218) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:7253) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:7775) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:7968) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:7977) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:7979) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:8436) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:8458) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'call_back' (..\include\win32lib.ew:8993) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:12447) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:12800) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:13442) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:13467) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:15255) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:16849) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:16852) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:22282) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:22739) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:22887) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:23461) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'call_back' (..\include\win32lib.ew:24381) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'call_back' (..\include\win32lib.ew:24389) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+	'NULL' (..\include\win32lib.ew:24633) has been declared more than once.
+		in ../include/dll.e
+		in c:/claude/EUPHORIA/include/std/dll.e
+
+        VOID = w32Func( xInvalidateRect, {hWnd, NULL, w32True} )
+                                                    ^
+
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'M_ALLOC_LOW' is not used
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'M_FREE_LOW' is not used
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'M_INTERRUPT' is not used
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'M_USE_VESA' is not used
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'M_TICK_RATE' is not used
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'M_GET_VECTOR' is not used
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'M_SET_VECTOR' is not used
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'M_LOCK_MEMORY' is not used
+Warning { not_used }:
+	<0228>:: c:\claude\EUPHORIA\include\machine.e - module constant 'LOW_ADDR' is not used
+Warning { resolution }:
+	findfile.ew:262 - identifier 'doEvents' in '..\include\win32lib.ew' is not included
+Warning { resolution }:
+	findfile.ew:262 - identifier 'StopOrNot' in 'RunDemos.exw' is not included
+
+--- Defined Words ---
+EUPORTABLE
+EU4
+EU4_2
+EU4_2_0
+WINDOWS
+WIN32
+CONSOLE
+X86_64
+BITS64
+LONG32
+EUI
+-------------------

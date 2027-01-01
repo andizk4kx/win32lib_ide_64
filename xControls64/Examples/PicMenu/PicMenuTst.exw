@@ -1,0 +1,21 @@
+include win32lib.ew
+include xControls.ew
+without warning
+
+constant	TestWin = create( Window, "Simple Picture Menus", 0, 0, 0, 320,200, 0 ),
+			SB        = create( StatusBar, "", TestWin, 0, {200,-1}, 0, 0, 0 ),
+
+			File      = create( Menu, "File", TestWin, 0, 0, 0, 0, 0 ),
+				File_New  = xControl( PicMenuItem, "New", File, 0, 0, 0, 0, 0, "New.bmp" ),
+				File_Edit = xControl( PicMenuItem, "Edit", File, 0, 0, 0, 0, 0, "Open.bmp" ),
+				File_Save = xControl( PicMenuItem, "Save", File, 0, 0, 0, 0, 0, "Save.bmp" ),
+				File_Sep = create( MenuItem, "-", File, 0, 0, 0, 0, 0 ),
+				File_Pref = xControl( PicMenu, "Preferences", File, 0, 0, 0, 0, 0, "Pref.bmp" ),
+					Data = xControl( PicMenuItem, "Data", File_Pref, 0, 0, 0, 0, 0, "Data.bmp" ),
+					Sources = xControl( PicMenuItem, "Sources", File_Pref, 0, 0, 0, 0, 0, "Links.bmp" ),
+				File_Exit = xControl( PicMenuItem, "Exit", File, 0, 0, 0, 0, 0, "Exit.bmp" ),
+			Help      = create( Menu, "Help", TestWin, 0, 0, 0, 0, 0 ),
+				About_Info  = xControl( PicMenuItem, "About TestWin", Help, 0, 0, 0, 0, 0, "Exit.bmp" )
+
+setEnable( File_Edit, 0 )
+WinMain( TestWin, Normal )

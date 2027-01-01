@@ -1,0 +1,34 @@
+without warning
+include win32lib.ew
+
+global constant
+  Win = create( Window, "Listview on TabControl Problem",0,1,1,550,600,0),
+  SB  = create( StatusBar,"", Win, 0, 0, 0, 0, 0),
+  tc  = create( TabControl,"",Win,20,40,500,500,0 ),
+  ti1 = create( TabItem, "Tab 1", tc, 0, 0, 500, 500, 0),
+  lv1 = create( ListView,{"column 1","column 2","column 3"},ti1,10,30,410,100,
+                    or_all({LVS_LIST,LVS_SHOWSELALWAYS,WS_VSCROLL})),
+  ti2 = create( TabItem, "Tab 2", tc, 0, 0, 500, 500, 0),
+  lv2 = create( ListView,{"column 1"},ti2,10,30,410,260,
+                    or_all({LVS_REPORT,LVS_SHOWSELALWAYS}))
+
+object index
+--setLVStyle(lv2, LVS_EX_CHECKBOXES)
+for cnt = 1 to 50 do
+    index = addLVItem( {lv1,-1}, 0, {sprintf("Item %d",cnt), "A","B"})
+end for
+index = addLVItem( lv2, 0, {"apples"})
+index = addLVItem( lv2, 0, {"oranges"})
+index = addLVItem( lv2, 0, {"grapefruits"})
+
+VOID = sendMessage(lv2, LVM_SETEXTENDEDLISTVIEWSTYLE, LVS_EX_CHECKBOXES ,0)
+
+procedure Activate_lv1(integer self, integer event, sequence parms)
+
+    setText(SB, sprintf("Clicked %d", self))
+end procedure
+setHandler({lv1,lv2}, w32HClick, routine_id("Activate_lv1"))
+setColumn(lv1,2,0)
+setIndex(lv2, 2)
+                  
+WinMain({Win,lv2},Normal)

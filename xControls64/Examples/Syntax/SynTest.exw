@@ -1,0 +1,46 @@
+without warning
+include Win32Lib.ew
+include xControls.ew
+
+sequence TestSeq1 TestSeq1 = { "if", "end", "then", "procedure", "else", "for", "return", "do", "elsif" }
+sequence TestSeq2 TestSeq2 = { "length", "puts", "integer", "sequence", "position", "object", "append" }
+
+constant
+MainWin		= create( Window, "Syntax testing", NULL, 0.25, 0.25, 0.5, 0.5, 0 ),
+Placer		= xControl( Geometry, "", MainWin, 0, 0, 0, 0, 0, 0 ),
+Highlight	= xControl( Syntax, "", MainWin, 0, 0, 200, 200, WS_HSCROLL, 0 )
+
+manage( Placer, Highlight, {0,0}, {0,0}, {1,0}, {1,0} )
+
+constant
+wordlist1 = synAddWords( Highlight, TestSeq1, #0000FF ),
+wordlist2 = synAddWords( Highlight, TestSeq2, #FFFF00 )
+
+-- Load the text into the RichEdit control
+atom fn
+sequence rich
+integer c
+
+		   fn = open("Win32Lib.ew", "r")
+           if fn = -1 then
+               fn = open("SynTest.exw", "r")
+           end if
+           if fn != -1 then
+               rich = {}
+               c = 0
+               while c != -1 do
+                   c = getc( fn )
+                   rich &= c
+               end while
+               rich = rich[1 .. length(rich)-1]
+                putStream( Highlight, StreamText, rich )
+
+               close( fn )
+           end if
+
+synSetFont( Highlight, "Tahoma", 14 )
+
+-- note: quotes are chars ' and " with \ being the escape char
+-- note: default comment is euphorias --
+
+WinMain( MainWin, Normal )

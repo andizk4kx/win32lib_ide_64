@@ -1,0 +1,25 @@
+c:\claude4\ide\IDE.exw:21
+<0052>:: can't find 'win32lib.ew' in any of ...
+	c:\claude4\ide
+	c:\claude4\ide\IDE.exw
+	C:\claude\EUPHORIA\include
+	C:\Users\user\euphoria\include
+	C:\claude\EUPHORIA
+
+include win32lib.ew
+                   ^
+
+
+--- Defined Words ---
+EUPORTABLE
+EU4
+EU4_2
+EU4_2_0
+WINDOWS
+WIN32
+CONSOLE
+X86_64
+BITS64
+LONG32
+EUI
+-------------------

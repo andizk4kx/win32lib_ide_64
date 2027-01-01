@@ -1,0 +1,143 @@
+-- IDE_env.ew
+-- Ersatz fuer fehlende Umgebungsvariablen, gemeinsam fuer IDE.exw und Editor.exw
+--
+-- Ist EUDIR nicht gesetzt, wird eudir.txt gelesen, ist EUINC nicht gesetzt,
+-- euinc.txt. Beide Dateien liegen im Ordner der IDE und enthalten ein
+-- Verzeichnis pro Zeile (oder mehrere, mit ; getrennt). Relative Angaben
+-- gelten ab dem Ordner der IDE. Gesetzte Variablen haben Vorrang.
+--
+-- Die Werte werden als Umgebungsvariablen dieses Prozesses eingetragen. Damit
+-- gelten sie auch fuer alle Programme, die aus der IDE gestartet werden.
+--
+-- Muss vor allen Dateien eingebunden werden, die EUDIR oder EUINC lesen.
+
+constant ENV_SET = 73       -- M_SET_ENV, siehe std/os.e
+
+-- Ordner des laufenden Programms, ohne \ am Ende
+function envHome()
+    sequence cmd, name
+
+    cmd = command_line()
+    if length(cmd) > 1 then
+        name = cmd[2]
+        for i = length(name) to 1 by -1 do
+            if name[i] = '\\' or name[i] = '/' then
+                name = name[1..i-1]
+                if length(name) > 1 and (name[2] = ':' or name[1] = '\\') then
+                    return name
+                end if
+                return current_dir() & "\\" & name
+            end if
+        end for
+    end if
+    return current_dir()
+end function
+
+-- Leerraum und Anfuehrungszeichen am Rand entfernen
+function envTrim(sequence s)
+    while length(s) and find(s[1], " \t\r\n\"") do
+        s = s[2..length(s)]
+    end while
+    while length(s) and find(s[length(s)], " \t\r\n\"") do
+        s = s[1..length(s)-1]
+    end while
+    return s
+end function
+
+-- vollstaendiger Pfad; loest "." und ".." am Anfang auf
+function envFullPath(sequence home, sequence path)
+    integer cut
+
+    for i = 1 to length(path) do
+        if path[i] = '/' then
+            path[i] = '\\'
+        end if
+    end for
+    if not (length(path) > 1 and path[2] = ':')
+    and path[1] != '\\' then
+        while 1 do
+            if equal(path, "..") or match("..\\", path) = 1 then
+                cut = length(home)
+                while cut > 0 and home[cut] != '\\' do
+                    cut -= 1
+                end while
+                if cut > 0 then
+                    home = home[1..cut-1]
+                end if
+                path = path[3..length(path)]
+            elsif equal(path, ".") or match(".\\", path) = 1 then
+                path = path[2..length(path)]
+            else
+                exit
+            end if
+            if length(path) then
+                path = path[2..length(path)]    -- \ nach dem Punkt
+            end if
+        end while
+        if length(path) then
+            path = home & "\\" & path
+        else
+            path = home
+        end if
+    end if
+    -- \ am Ende stoert beim Anhaengen von Dateinamen
+    while length(path) > 3 and path[length(path)] = '\\' do
+        path = path[1..length(path)-1]
+    end while
+    return path
+end function
+
+procedure envFromFile(sequence name, sequence fileName)
+    object value, line
+    sequence home, list, folder
+    integer handle, at
+
+    value = getenv(name)
+    if sequence(value) then
+        if length(value) then
+            return
+        end if
+    end if
+
+    home = envHome()
+    handle = open(home & "\\" & fileName, "r")
+    if handle = -1 then
+        return
+    end if
+
+    list = ""
+    while 1 do
+        line = gets(handle)
+        if atom(line) then
+            exit
+        end if
+        if match({#EF,#BB,#BF}, line) = 1 then      -- UTF-8-Kennung
+            line = line[4..length(line)]
+        end if
+        line = line & ';'
+        while length(line) do
+            at = find(';', line)
+            folder = envTrim(line[1..at-1])
+            line = line[at+1..length(line)]
+            if length(folder) then
+                folder = envFullPath(home, folder)
+                -- nicht vorhandene Verzeichnisse auslassen
+                if sequence(dir(folder)) then
+                    if length(list) then
+                        list &= ';'
+                    end if
+                    list &= folder
+                end if
+            end if
+        end while
+    end while
+    close(handle)
+
+    if length(list) then
+        if machine_func(ENV_SET, {name, list, 1}) then
+        end if
+    end if
+end procedure
+
+envFromFile("EUDIR", "eudir.txt")
+envFromFile("EUINC", "euinc.txt")

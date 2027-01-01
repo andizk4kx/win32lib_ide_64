@@ -1,0 +1,7524 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN">
+<html>
+<head>
+
+  
+
+
+  
+  <title>EuGrid 1.3.3</title>
+  <style>
+<!--
+.style1 {font-family: Verdana, Arial, Helvetica, sans-serif}
+-->
+  </style>
+  
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+</head>
+
+
+<body style="color: black; background-color: rgb(255, 255, 255);" alink="red" link="blue" vlink="purple">
+
+
+<p align="center"><font color="#400080" face="Verdana" size="6"><a name="Top">EuGrid
+1.3.4</a></font></p>
+
+
+<p align="center"><font face="Verdana" size="4">A
+Grid Control for Euphoria &amp; Win32lib</font></p>
+
+
+<p align="center"><font face="Verdana" size="4">&copy; 2002-2008 Phil Russell</font></p>
+
+
+<p><font color="#400080" face="Verdana" size="4">Contents</font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><a href="#What%20is%20EuGrid?">What Is EuGrid?</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#What%27s%20New">What's New?</a></font> </li>
+
+
+  <li><font face="Verdana"><a href="#Features%20of%20EuGrid">Features of EuGrid</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EuGrid%20Concepts">EuGrid Concepts</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#System%20Requirements">System Requirements</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#Installing%20EuGrid">Installing EuGrid</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#Using%20EuGrid">Using EuGrid</a></font> </li>
+
+
+  <li><font face="Verdana"><a href="#Demo%20Programs">Demo Programs</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#End%20User%20Licence%20Agreement">End User Licence
+Agreement</a></font> </li>
+
+
+  <li><font face="Verdana"><a href="#Disclaimer">Disclaimer</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#Support">Support</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#Future%20Enhancements">Future Enhancements</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#Change%20History">Change History</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EuGrid%20Functions">EuGrid Functions</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EuGrid%20Messages">EuGrid Messages</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EuGrid%20Properties%20&amp;%20Constants">EuGrid
+Properties &amp; Constants</a></font> </li>
+
+
+  <li><font face="Verdana"><a href="#Win32lib%20Compatibility">Win32lib Compatibility</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#Known%20Problems">Known Problems</a></font>
+  </li>
+
+
+</ul>
+
+
+<font face="Verdana">
+<hr></font>
+<p><font color="#400080" face="Verdana" size="4"><a name="What is EuGrid?">What is EuGrid?</a></font></p>
+
+
+<p><font face="Verdana">EuGrid is a datagrid control
+for MS Windows, written entirely in the Euphoria language and designed
+to be used with the win32lib windows programming library. It allows
+data to be displayed and edited in a spreadsheet-like format. It is
+intended to be useful for developing applications where two-dimensional
+'record' data needs to be displayed e.g. in database applications.</font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="What's New">What's New?</a></font></p>
+
+
+<p><b><font face="Verdana"><u>Release 1.3.4</u></font></b></p>
+
+
+<p><font face="Verdana">This is a minor release:</font></p>
+
+
+<ul>
+
+
+  <li><font face="Verdana">Removed dependency on eugrid_mem.e (allows EuGrid to
+    work with win32lib v0.7.*)</font></li>
+
+
+  <li><font face="Verdana">Bugfix for screen flicker when dialog invoked from a
+    grid</font></li>
+
+
+  <li><font face="Verdana">New functions EGW_IsRowVisible and
+    EGW_GetCurrentCellValue (contributed by Jonas Temple)</font></li>
+
+
+</ul>
+
+
+<p><b><font face="Verdana"><u>Release
+1.3.3</u></font></b></p>
+
+
+<p><font face="Verdana">This is a minor release:</font></p>
+
+
+<ul>
+
+
+  <li><font face="Verdana">Bugfix for incorrect
+bitmap handle processing in EGW_SetCellProperty</font></li>
+
+
+  <li><font face="Verdana">Bugfix for GDI memory
+leak in EGW_DrawBitmap</font></li>
+
+
+  <li><font face="Verdana">Some&nbsp;improvements
+to the documentation&nbsp;</font></li>
+</ul>
+<font face="Verdana">&nbsp;&nbsp;&nbsp; (thanks to Craig Welch for the above)</font>
+<ul>
+  <li><font face="Verdana">Bugfix: reset current row correctly when grid is cleared (thanks to Tony Steward)<br>
+    </font></li>
+
+
+</ul>
+
+
+<p><b><font face="Verdana"><u>Release
+1.3.2</u></font></b></p>
+
+
+<p><font face="Verdana">This is a minor release:</font></p>
+
+
+<ul>
+
+
+  <li><font face="Verdana">New messages <a href="#EGW_KEYUP">EGW_KEYDOWN</a>, <a href="#EGW_KEYUP">EGW_KEYUP</a> and <a href="#EGW_KEYCHAR">EGW_KEYCHAR</a>.</font></li>
+
+
+</ul>
+
+
+<p><font face="Verdana">A new demo program <b>keymsg.exw</b>
+shows these in action...</font></p>
+
+
+<p><b><font face="Verdana"><u>Release
+1.3.1</u></font></b></p>
+
+
+<p><font face="Verdana">This is a minor release:</font></p>
+
+
+<ul>
+
+
+  <li><font face="Verdana">Bugfix for menu
+positioning problem with different versions of win32lib</font></li>
+
+
+  <li><font face="Verdana">Bugfix for incorrect row
+selection when selecting from last row</font></li>
+
+
+</ul>
+
+
+<p><b><font face="Verdana"><u>Release
+1.3.0</u></font></b></p>
+
+
+<ul>
+
+
+  <li><font face="Verdana">Picture cells</font></li>
+
+
+  <li><font face="Verdana">Picture headers</font></li>
+
+
+  <li><font face="Verdana">Optional selection
+buttons in cells</font></li>
+
+
+  <li><font face="Verdana">Dropdown list cells</font></li>
+
+
+  <li><font face="Verdana">Select multiple rows with
+mouse or keyboard&nbsp;</font></li>
+
+
+  <li><font face="Verdana">New messages <a href="#EGW_RIGHTBUTTONDOWN"> EGW_RIGHTBUTTON_DOWN</a>
+and <a href="#EGW_RIGHTBUTTONUP"> EGW_RIGHTBUTTON_UP</a>.</font></li>
+
+
+  <li><font face="Verdana">Many bug and
+compatibility fixes</font></li>
+
+
+</ul>
+
+
+<p><b><font face="Verdana"><u>Release
+1.2.0</u></font></b></p>
+
+
+<ul>
+
+
+  <li><font face="Verdana">Radiobutton cell</font></li>
+
+
+  <li><font face="Verdana">Change cell type for
+individual cells</font></li>
+
+
+  <li><font face="Verdana">Custom sort routines</font></li>
+
+
+  <li><font face="Verdana">Ability to disable
+columns and cells</font></li>
+
+
+  <li><font face="Verdana">Interim file eugrid_mem.e
+supplied to cope with expected future releases of win32lib</font></li>
+
+
+</ul>
+
+
+<p><b><font face="Verdana"><u>Release
+1.1.1</u></font></b></p>
+
+
+<p><font face="Verdana">This is a minor release:</font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana">New messages </font><font face="Verdana"><a href="#EGW_LEFTBUTTONDOWN">EGW_LEFTBUTTONDOWN</a></font><font face="Verdana"> and </font><font face="Verdana"><a href="#EGW_LEFTBUTTONUP">EGW_LEFTBUTTONUP</a></font><font face="Verdana"> (needed for using checkboxes)</font> </li>
+
+
+  <li><font face="Verdana">Bugfix for problem where
+current cell is lost if a dataset is replaced</font>
+  </li>
+
+
+</ul>
+
+
+<p><b><font face="Verdana"><u>Release
+1.1.0</u></font></b></p>
+
+
+<p><font face="Verdana">The main highlights:</font></p>
+
+
+<p><font face="Verdana"><b>Sortable Columns</b></font><font face="Verdana"> &nbsp;</font></p>
+
+
+<p><font face="Verdana">Columns can be sorted by
+right-clicking on column headers. &nbsp;A new grid property </font><font face="Verdana"><a href="#EGW_ALLOW_COL_SORT">EGW_ALLOW_COL_SORT</a></font><font face="Verdana"> turns this behaviour on or off.
+&nbsp;Columns can be sorted programmatically by using the </font><font face="Verdana"><a href="#EGW_SortByColumn">EGW_SortByColumn</a></font><font face="Verdana"> function.</font></p>
+
+
+<p><font face="Verdana"><b>Combobox Columns</b></font></p>
+
+
+<p><font face="Verdana">Combobox columns can be
+created by specifying </font><font face="Verdana"><a href="#EGW_COMBO">EGW_COMBO</a></font><font face="Verdana"> as the column type in </font><font face="Verdana"><a href="#EGW_AddColumn">EGW_AddColumn</a></font><font face="Verdana">. Combobox columns can only be left-aligned,
+but can be made read-only in the same way as edit columns.
+&nbsp;List items can be specified in two ways:</font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana">At the column level, by
+providing a list of values to the </font><font face="Verdana"><a href="#EGW_COL_LISTVALUES">EGW_COL_LISTVALUES</a></font><font face="Verdana"> property.</font> </li>
+
+
+  <li><font face="Verdana">At row level by
+nominating a data column via </font><font face="Verdana"><a href="#EGW_COL_LIST_DATACOL">EGW_COL_LIST_DATACOL</a></font><font face="Verdana"> which contains the list values for each row.
+Row-level list items will be used in preference to column-level list
+items if they are present.</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana"><b>Checkbox Columns</b></font></p>
+
+
+<p><font face="Verdana">Checkbox columns can be
+created by specifying </font><font face="Verdana"><a href="#EGW_CHECKBOX">EGW_CHECKBOX</a></font><font face="Verdana"> as the column type in </font><font face="Verdana"><a href="#EGW_AddColumn">EGW_AddColumn</a></font><font face="Verdana">. The column will be displayed as checked if
+the value in the underlying datacolumn is anything other than </font><font face="Verdana"><b>False</b></font><font face="Verdana">. &nbsp;</font></p>
+
+
+<p><font face="Verdana"><b>Multiline Edit
+Columns</b></font></p>
+
+
+<p><font face="Verdana">Editable cells (specified
+with a column type of </font><font face="Verdana"><a href="#EGW_EDIT">EGW_EDIT</a></font><font face="Verdana">) can be made multiline by setting the column
+property of </font><font face="Verdana"><a href="#EGW_COL_MULTILINE">EGW_COL_MULTILINE</a></font><font face="Verdana"> to True.</font></p>
+
+
+<p><font face="Verdana"><b>Improved Drawing</b></font></p>
+
+
+<p><font face="Verdana">The grid now draws more
+efficiently with less flickering. &nbsp;EuGrid can now be used with
+Don Phillips' xControls library without the need for a patched version
+of geometry.ew.</font></p>
+
+
+<p><font face="Verdana"><b>Improved Keyboard
+Navigation</b></font></p>
+
+
+<p><font face="Verdana">The right and left arrow
+keys now move the focus to the next and previous cells respectively
+when the end or beginning of text in an editable cell is reached.
+&nbsp;Text is now highlighted by default when an editable cell
+receives the focus.</font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="Features of EuGrid">Features of EuGrid</a></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana">Built using win32lib and
+the Windows API</font> </li>
+
+
+  <li><font face="Verdana">Supports multiple grid
+controls in a single application</font> </li>
+
+
+  <li><font face="Verdana">Size of dataset limited
+only by Euphoria memory limits</font> </li>
+
+
+  <li><font face="Verdana">Allows in-place editing
+of data</font> </li>
+
+
+  <li><font face="Verdana">Grid columns and rows can
+be created, changed and deleted at runtime</font> </li>
+
+
+  <li><font face="Verdana">Flexible control over
+font, color and text alignment attributes</font> </li>
+
+
+  <li><font face="Verdana">Grid cells can be
+individually formatted</font> </li>
+
+
+  <li><font face="Verdana">User-resizable columns</font>
+  </li>
+
+
+  <li><font face="Verdana"> User-sortable columns</font>
+  </li>
+
+
+  <li><font face="Verdana">Cell types: Static text,
+Edit text, Combo box, Dropdown list, Check box, Radio button, Picture
+cell</font></li>
+
+
+  <li><font face="Verdana">Optional selection
+buttons in most cell types</font></li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EuGrid Concepts">EuGrid Concepts</a></font></p>
+
+
+<p><font face="Verdana">EuGrid is designed to
+display a dataset which is arranged into rows and columns. In Euphoria,
+this will typically be a sequence which contains a number of other
+sequences, all of which have the same number of elements. Data at the
+same offset in each of the contained sequences is considered to belong
+to the same column. Each individual contained sequence equates to a
+row. The value for a particular row and column is known as a cell.</font></p>
+
+
+<p><font face="Verdana">EuGrid separates the display
+of data from the data itself. In practice this means that when you load
+a dataset into a grid, none of the rows and columns in the dataset will
+be displayed automatically. In order to show the data, it is necessary
+to define one or more grid columns which act as 'windows' to the
+underlying dataset and render the information visible. This approach
+has two advantages, namely:</font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana">Not all columns in the
+dataset need to be displayed. This is often useful in database
+applications which need to store data items necessary for database
+processing (e.g. key values) but which do not need to be displayed to
+the user. </font> </li>
+
+
+  <li><font face="Verdana">The visible grid columns
+can be dynamically created, changed, moved or deleted without needing
+to change the underlying dataset. </font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana">This flexibility makes life
+slightly more complex. Developers using EuGrid need to make a clear
+distinction between </font><font face="Verdana"><b>dataset
+columns</b></font><font face="Verdana"> (which
+are not visible) and </font><font face="Verdana"><b>grid
+columns</b></font><font face="Verdana"> (which
+are). Accordingly, EuGrid functions are divided into those which affect
+the underlying dataset, and those which affect grid column attributes. </font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="System Requirements">System Requirements</a></font></p>
+
+
+<p><font face="Verdana">Programs which use EuGrid
+should include win32lib.ew and eugrid.ew.</font></p>
+
+
+<p><font face="Verdana">The current version of
+EuGrid was written and tested using win32lib version 0.70.3 and
+Euphoria 3.1. It may work with earlier/later versions of either but I have
+not personally tried it.</font></p>
+
+
+<p><font face="Verdana">The current version of
+EuGrid has been tested on Windows XP Home Edition. </font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="Installing EuGrid">Installing EuGrid</a></font></p>
+
+
+<p><font face="Verdana">Copy <b> eugrid.ew</b>
+ to your Euphoria include directory
+(recommended), or into the directory where your program is located.</font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="Using EuGrid">Using EuGrid</a></font></p>
+
+
+<p><font face="Verdana"><b>Keyboard Navigation:</b></font></p>
+
+
+<table border="1">
+
+
+  <tbody>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Up Arrow</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana">Move up one row</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Shift+Up Arrow</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana"> If in a
+combobox/dropdown list column, this will navigate up through the list
+items without having to drop the list down.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Alt+Up Arrow</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana"> If in a
+combobox/dropdown list column, this hides the list portion of the
+combobox/dropdown list if it is visible</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Down Arrow</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana">Move down one row</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Shift+Down
+Arrow</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana"> If in a
+combobox/dropdown list column, this will navigate down through the list
+items without having to drop the list down.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Alt+Down Arrow</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana"> If in a
+combobox/dropdown list column, this displays the list portion of the
+combobox/dropdown list if it is not visible</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Tab</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana">Move to next cell</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Right Arrow</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana"> If at end of text,
+moves to next cell</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Shift+Tab</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana">Move to previous cell</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Left Arrow</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana"> If at beginning of
+text, moves to previous cell</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Page Up</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana">Display previous page
+of records</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Page Down</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana">Display next page of
+records</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Control+Tab</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana">Move to next child
+window</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>Shift+Control+Tab</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana">Move to prior child
+window</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="177">
+      
+      <p><font face="Verdana"><b>F4</b></font></p>
+
+
+      </td>
+
+
+      <td width="410">
+      
+      <p><font face="Verdana"> If in a
+combobox/dropdown list column, this will display or hide the list
+portion of the combobox/dropdown list. &nbsp;</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+  
+  </tbody>
+</table>
+
+
+<p><font face="Verdana"><b>Mouse Navigation:</b></font></p>
+
+
+<p><font face="Verdana"><b>Vertical and
+horizontal scroll bars</b></font><font face="Verdana">
+appear automatically if the grid is too large to be displayed in the
+window. Use these to move through rows and columns. The </font><font face="Verdana"><b>mousewheel</b></font><font face="Verdana"> can be also be used to move up and down
+through rows (not Windows 95).</font></p>
+
+
+<p><font face="Verdana"><b>Columns can be
+resized</b></font><font face="Verdana"> by
+clicking on the right hand margin of column headers and dragging the
+mouse to the required width. At present, visible columns can only be
+resized to a minimum width of about 5 pixels and cannot be made wider
+than the grid window width.</font></p>
+
+
+<p><font face="Verdana"><b> Columns can be
+sorted </b></font><font face="Verdana">by
+right-clicking on column headers. &nbsp;This displays a popup menu
+with options to sort the grid by the contents of the column in either
+ascending or descending order.</font></p>
+
+
+<p>&nbsp;<font face="Verdana"><b>Multiple rows can be selected</b>
+by holding down either the shift or control key and clicking on the row
+headers for the required rows.&nbsp; Holding the shift key down
+selects all rows between the clicked row and the last selected
+row.&nbsp; Holding down the control key allows you to select
+multiple non-contiguous rows.</font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="Demo Programs">Demo Programs</a></font></p>
+
+
+<p><font face="Verdana">Five demo programs are
+included:</font></p>
+
+
+<table border="1">
+
+
+  <tbody>
+
+
+    <tr>
+
+
+      <td width="197">
+      
+      <p><font face="Verdana"><b>simple.exw</b></font></p>
+
+
+      </td>
+
+
+      <td width="591">
+      
+      <p><font face="Verdana">Displays sample data
+in a grid. A second grid displays information on keyboard and mouse
+navigation</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="197">
+      
+      <p><font face="Verdana"><b>style.exw</b></font></p>
+
+
+      </td>
+
+
+      <td width="591">
+      
+      <p><font face="Verdana">Demonstrates a variety
+of EuGrid display options. This displays multiple grids in a tab window
+control</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="197">
+      
+      <p><font face="Verdana"><b>noah.exw</b></font></p>
+
+
+      </td>
+
+
+      <td width="591">
+      
+      <p><font face="Verdana">A sample database
+editing program using EuGrid and EDS</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="197">
+      
+      <p><font face="Verdana"><b>xctest.exw</b></font></p>
+
+
+      </td>
+
+
+      <td width="591">
+      
+      <p><font face="Verdana">Demo using EuGrid with
+Don Phillips' geometry manager (part of xControls library)</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="197"><font face="Verdana"><b>keymsg.exw</b></font></td>
+
+
+      <td width="591"><font face="Verdana">Demo
+of the new keyboard messages introduced in 1.3.2</font></td>
+
+
+    </tr>
+
+
+  
+  </tbody>
+</table>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="End User Licence Agreement">End User Licence Agreement</a></font></p>
+
+
+<p><font face="Verdana">EuGrid consists of all files
+contained in <b>eugrid</b>nnn<b>.zip</b>
+(where 'nnn' is the release number). EuGrid is freeware. EuGrid is
+released for private, public, and commercial use subject to these
+conditions:</font>
+</p>
+
+
+<ol>
+
+
+  <li><font face="Verdana">All distributions of
+EuGrid, modifications of EuGrid, or programs incorporating EuGrid shall
+include this End User License Agreement and the Disclaimer. </font>
+  </li>
+
+
+  <li><font face="Verdana">You may freely copy and
+distribute EuGrid provided that you give due credit to me as author. </font>
+  </li>
+
+
+  <li><font face="Verdana">You may modify EuGrid,
+and may freely distribute modifications if you give notice of the fact
+that you have made modifications and the general nature of these
+modifications. </font> </li>
+
+
+  <li><font face="Verdana">You may incorporate
+EuGrid, either as-is or modified, into a larger program. You may freely
+distribute such program subject to conditions 1, 2, and 3 if you
+distribute your program without charge. </font> </li>
+
+
+  <li><font face="Verdana">If you wish to </font><font face="Verdana"><b>sell</b></font><font face="Verdana"> a program which incorporates EuGrid, </font><font face="Verdana"><b>you may do so provided that your
+program has a purpose distinct from EuGrid's own purpose</b></font><font face="Verdana"> (the provision of a grid control for MS
+Windows) and that you comply with conditions 1, 2, and 3. </font>
+  </li>
+
+
+</ol>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="Disclaimer">Disclaimer</a></font></p>
+
+
+<p><font face="Verdana">EuGrid is released </font><font face="Verdana"><b>WITHOUT WARRANTY OF ANY KIND
+WHATSOEVER</b></font><font face="Verdana">,
+whether express or implied. The author is not responsible for any
+damages arising from the use of this software, whether direct or
+indirect, incidental or consequential. </font></p>
+
+
+<p align="center"><font face="Verdana"><b><u>USE
+AT YOUR OWN RISK</u></b></font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="Support">Support</a></font></p>
+
+
+<p><font face="Verdana">Basically there isn't any
+(officially), but feel free to post questions and bug reports to the </font><font face="Verdana"><a href="http://www.topica.com/lists/EUforum/read">Euphoria
+Forum</a></font><font face="Verdana">.</font></p>
+
+
+<p><font face="Verdana">I don't guarantee that I
+will respond swiftly/at all (I have a job &amp; 3 kids!) but
+I hope to be as helpful as possible. It would be helpful when reporting
+bugs if a short program could be supplied which illustrates the problem.</font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="Future Enhancements">Future Enhancements</a></font></p>
+
+<p><font face="Verdana">I'm currently working on a ground-up rewrite (the
+near-mythical version 2.0) which may include some or all of the following, or at
+least make implementing them a bit easier:</font></p>
+
+
+<ul type="disc">
+
+  <li><font face="Verdana">Date/time cell type</font>
+  </li>
+
+  <li><font face="Verdana">Individual row height resizing</font> 
+  </li>
+
+  <li><font face="Verdana">Multiple column selection</font> 
+  </li>
+
+  <li><font face="Verdana">Multicolumn sorting</font> 
+  </li>
+
+  <li><font face="Verdana">Improved user messaging</font> 
+  </li>
+
+  <li><font face="Verdana">Ability to add custom cell types</font> 
+  </li>
+
+  <li><font face="Verdana">Better integration with win32lib</font> 
+  </li>
+
+</ul>
+
+<p><font face="Verdana">If there is anything
+specific that you would like to request, please let me know via the <a href="http://www.listfilter.com/EUforum/">Euphoria Forum</a>.</font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="Change History">Change History</a></font></p>
+
+
+<table border="1">
+
+
+  <tbody>
+
+
+    <tr>
+
+
+      <td width="204">
+      
+      <p><b>Date</b></p>
+
+
+      </td>
+
+
+      <td width="74">
+      
+      <p><b>Version</b></p>
+
+
+      </td>
+
+
+      <td width="554">
+      
+      <p><b>Description</b></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="204">
+      
+      <p><font face="Verdana">12th June 2002</font></p>
+
+
+      </td>
+
+
+      <td width="74">
+      
+      <p><font face="Verdana">1.0.0</font></p>
+
+
+      </td>
+
+
+      <td width="554">
+      
+      <p><font face="Verdana">Initial Release.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="204">
+      
+      <p><font face="Verdana">17th September
+2002&nbsp;</font></p>
+
+
+      </td>
+
+
+      <td width="74">
+      
+      <p><font face="Verdana">1.0.1</font></p>
+
+
+      </td>
+
+
+      <td width="554">
+      
+      <p><font face="Verdana">Interim release with
+support for tab windows and Don Phillips' geometry manager
+library&nbsp;</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="204">
+      
+      <p><font face="Verdana">23rd October 2002</font></p>
+
+
+      </td>
+
+
+      <td width="74">
+      
+      <p><font face="Verdana"><a name="1.1.0">1.1.0</a></font></p>
+
+
+      </td>
+
+
+      <td width="554">
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana">Combobox columns </font>
+        </li>
+
+
+        <li><font face="Verdana">Checkbox columns </font>
+        </li>
+
+
+        <li><font face="Verdana">Edit columns can be
+multiline</font> </li>
+
+
+        <li><font face="Verdana">Column sorting</font>
+        </li>
+
+
+        <li><font face="Verdana">Improved drawing
+(less flicker)</font> </li>
+
+
+        <li><font face="Verdana">Improved keyboard
+support</font> </li>
+
+
+        <li><font face="Verdana">3D headers can be
+turned on or off</font> </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="204">
+      
+      <p><font face="Verdana">14th February 2003</font></p>
+
+
+      </td>
+
+
+      <td width="74">
+      
+      <p><font face="Verdana">1.1.1</font></p>
+
+
+      </td>
+
+
+      <td width="554">
+      
+      <p><font face="Verdana">Minor enhancement and
+bugfix</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="204"><font face="Verdana">7th
+October 2003</font></td>
+
+
+      <td width="74"><font face="Verdana">1.2.0</font></td>
+
+
+      <td width="554">
+      
+      <ul>
+
+
+        <li><font face="Verdana">Radiobutton cell</font></li>
+
+
+        <li><font face="Verdana">Change cell type
+for individual cells</font></li>
+
+
+        <li><font face="Verdana">Custom sort routines</font></li>
+
+
+        <li><font face="Verdana">Ability to disable
+columns and cells</font></li>
+
+
+        <li><font face="Verdana">Interim file
+eugrid_mem.e supplied to cope with expected future releases of win32lib</font></li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="204"><font face="Verdana">12th
+August 2004</font></td>
+
+
+      <td width="74"><font face="Verdana">1.3.0</font></td>
+
+
+      <td width="554">
+      
+      <ul>
+
+
+        <li><font face="Verdana">Picture cells</font></li>
+
+
+        <li><font face="Verdana">Picture headers</font></li>
+
+
+        <li><font face="Verdana">Dropdown cells</font></li>
+
+
+        <li><font face="Verdana">Selection buttons</font></li>
+
+
+        <li><font face="Verdana">Multiple row
+selection</font></li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="204"><font face="Verdana">15th
+March 2005</font></td>
+
+
+      <td width="74"><font face="Verdana">1.3.1</font></td>
+
+
+      <td width="554"><font face="Verdana">Minor
+bugfixes</font> </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="204"><font face="Verdana">13th
+April 2005</font></td>
+
+
+      <td width="74"><font face="Verdana">1.3.2</font></td>
+
+
+      <td width="554"><font face="Verdana">New
+keypress messages</font> </td>
+
+
+    </tr>
+
+
+    <tr>
+
+      <td width="204"><font face="Verdana">7th October 2006</font></td>
+
+      <td width="74"><font face="Verdana">1.3.3</font></td>
+
+      <td width="554"><font face="Verdana">Minor bugfixes. Improved documentation.</font> </td>
+
+    </tr>
+
+  
+    <tr>
+
+      <td width="204"><font face="Verdana">17th March 2008</font></td>
+
+      <td width="74"><font face="Verdana">1.3.4</font></td>
+
+      <td width="554"><font face="Verdana">Minor bugfixes. Win32lib 0.7.*
+        compatibility.</font> </td>
+
+    </tr>
+
+  
+  </tbody>
+</table>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr>&nbsp;</font><font color="#400080" face="Verdana" size="4"><a name="EuGrid Functions">EuGrid
+Functions</a></font>
+<table border="1">
+
+
+  <tbody>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_AddColumn">EGW_AddColumn</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Add a display column
+to the grid window</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_AddDataRow">EGW_AddDataRow</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Add a row to the
+underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_CreateGrid">EGW_CreateGrid</a></font></p>
+
+
+      </td>
+
+
+      <td width="600"><font face="Verdana">Create
+a new grid window</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_CreateGridEx">EGW_CreateGridEx</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Create a new grid
+window with additional windows flags</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_DeleteColumn">EGW_DeleteColumn</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Delete a display
+column from the grid window</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_DeleteDataRow">EGW_DeleteDataRow</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Delete a row from the
+underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_EnumColumns">EGW_EnumColumns</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Return a list of the
+currently defined display columns</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetCellFromPoint">EGW_GetCellFromPoint</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Return the cell that
+contains a specified screen position</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetCellProperty">EGW_GetCellProperty</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Get display property
+of an individual cell (only valid when processing a </font><font face="Verdana"><a href="#EGW_CELLFORMAT">EGW_CELLFORMAT</a></font><font face="Verdana"> message)</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetColumnProperty">EGW_GetColumnProperty</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Get display property
+of a specified display column</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetCurrentCell">EGW_GetCurrentCell</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Get the cell which
+currently has the focus</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <font face="Verdana"><a href="#EGW_GetCurrentCellValue">EGW_GetCurrentCellValue</a></font>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <font face="Verdana">Return the value of the currently active edit control</font>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetDataCellValue">EGW_GetDataCellValue</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Get the value for a
+particular cell in the underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetDataRow">EGW_GetDataRow</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Return a specified row
+in the underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetDataRowFlag">EGW_GetDataRowFlag</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Return a row flag
+value for a specified row in the underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetGridProperty">EGW_GetGridProperty</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Get a display property
+for the grid window</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_GetRowCount">EGW_GetRowCount</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Return the number of
+rows in the underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <font face="Verdana">EGW_IsRowVisible</font>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <font face="Verdana">Is the specified row currently visible</font>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_LoadData">EGW_LoadData</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Load a dataset into a
+grid window</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_SaveCellData">EGW_SaveCellData</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Save any user changes
+from an editable cell into the underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_ScrollToCell">EGW_ScrollToCell</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Set the focus to a
+specified cell and bring it into view</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_SetCellProperty">EGW_SetCellProperty</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Set display property
+of an individual cell (only valid when processing a </font><font face="Verdana"><a href="#EGW_CELLFORMAT">EGW_CELLFORMAT</a></font><font face="Verdana"> message)</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_SetColumnProperty">EGW_SetColumnProperty</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Set display property
+of a specified display column</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_SetCurrentCell">EGW_SetCurrentCell</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Set focus to a
+specified cell (without bringing it into view if it is not currently
+visible)</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_SetDataCellValue">EGW_SetDataCellValue</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Set the value for a
+particular cell in the underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_SetDataRowFlag">EGW_SetDataRowFlag</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Set a row flag value
+for a specified row in the underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_SetGridProperty">EGW_SetGridProperty</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Set a display property
+for the grid window</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_SortByColumn">EGW_SortByColumn</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana"> Sort grid data by
+specifed column</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="247">
+      
+      <p><font face="Verdana"><a href="#EGW_UnLoadData">EGW_UnloadData</a></font></p>
+
+
+      </td>
+
+
+      <td width="600">
+      
+      <p><font face="Verdana">Return the entire
+underlying dataset</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+  
+  </tbody>
+</table>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_AddColumn">EGW_AddColumn</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">integer = EGW_AddColumn(
+integer id, sequence colName, integer colWidth, integer colPosition,
+integer colType, integer DataColumn)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function adds a visible
+column to the grid window. If successful the return value is the
+column_id of the column. If an error occurs the function returns -1.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>colName:</i></b></font><font face="Verdana"> Name of column (displayed in column header)</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>colWidth:</i></b></font><font face="Verdana"> The initial width of the column in pixels</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>colPosition:</i></b></font><font face="Verdana"> Where the column appears in the
+left-to-right order. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_FIRST">EGW_FIRST</a></font><font face="Verdana"> Add leftmost column</font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_LAST">EGW_LAST</a></font><font face="Verdana"> Add rightmost column</font> </li>
+
+
+            <li><font face="Verdana"><i>column_position</i></font><font face="Verdana"> Insert column at specified position</font>
+            </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>colType:</i></b></font><font face="Verdana"> The column type. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_EDIT">EGW_EDIT</a></font><font face="Verdana"> Editable text column</font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_STATIC">EGW_STATIC</a></font><font face="Verdana"> Static text column</font> </li>
+
+
+            <li><span class="style1"><a href="#EGW_COMBO">EGW_COMBO</a> Combobox column</span>
+            </li>
+
+
+            <li> <span class="style1"><a href="#EGW_CHECKBOX" class="style1">EGW_CHECKBOX</a>
+Checkbox column</span> </li>
+
+
+            <li> <span class="style1"><a href="#EGW_RADIOBUTTON">EGW_RADIOBUTTON</a>
+Radiobutton column</span> </li>
+
+
+            <li> <span class="style1"><a href="#EGW_PICTURE">EGW_PICTURE</a> Bitmap image</span>
+            </li>
+
+
+            <li><span class="style1"><a href="#EGW_DROPDOWN">EGW_DROPDOWN</a>Dropdown list
+column </span> </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>DataColumn:</i></b></font><font face="Verdana"> The index value of the item in the
+underlying dataset which this grid column will display</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font color="#400080" face="Verdana" size="4">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_AddDataRow">EGW_AddDataRow</a></font><font color="#400080" face="Verdana" size="4">&nbsp;</font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">integer = EGW_AddDataRow (
+integer id, sequence rowdata, atom insert_position )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function adds a single
+data row to the underlying dataset. If successful the return value is
+the row number of the inserted row. If an error occurs the function
+returns &ndash;1.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>rowdata:</i></b></font><font face="Verdana"> A sequence containing a single row of data
+e.g. {col1, col2, col3}</font> </li>
+
+
+  <li><font face="Verdana"><b><i>insert_position:</i></b></font><font face="Verdana"> The row number where the row should be
+added. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul>
+
+
+            
+            <ul type="disc">
+
+
+              <li><font face="Verdana"><a href="#EGW_FIRST">EGW_FIRST</a></font><font face="Verdana"> Prepend row to start of dataset</font>
+              </li>
+
+
+              <li><font face="Verdana"><a href="#EGW_LAST">EGW_LAST</a></font><font face="Verdana"> Append row to end of dataset</font> </li>
+
+
+              <li><font face="Verdana"><i>row_number</i></font><font face="Verdana"> Insert row at specified row number in
+dataset (must be &gt;0 and &lt;= current length of dataset)</font>
+              </li>
+
+
+            
+            </ul>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_CreateGrid">EGW_CreateGrid</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">integer = EGW_CreateGrid(
+integer parent, integer x, integer y, integer width, integer height,
+integer visible)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function creates a new
+EuGrid grid control, and is analogous to the win32lib create command.
+If successful the function returns the win32lib control id. If
+unsuccessful a win32lib error will be displayed.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>parent:</i></b></font><font face="Verdana"> The win32lib control id of the grid's parent
+window</font> </li>
+
+
+  <li><font face="Verdana"><b><i>x:</i></b></font><font face="Verdana"> The horizontal position of the upper left
+corner of the grid window, in pixels, relative to the left edge of the
+client area of the parent window</font> </li>
+
+
+  <li><font face="Verdana"><b><i>y:</i></b></font><font face="Verdana"> The vertical position of the upper left
+corner of the grid window, in pixels, relative to the top edge of the
+client area of the parent window</font> </li>
+
+
+  <li><font face="Verdana"><b><i>visible:</i></b></font><font face="Verdana"> If True, the grid window is visible when the
+parent window is first opened. If False the window is not visible when
+the parent window opens.</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_CreateGridEx">EGW_CreateGridEx</a>&nbsp;</font>
+</p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">integer = EGW_CreateGridEx(
+integer parent, integer x, integer y, integer width, integer height,
+integer&nbsp;&nbsp;&nbsp;&nbsp; visible, object
+ex_win_flags)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function creates a new
+EuGrid grid control and is identical to the EGW_CreateGrid function
+with the addition of a parameter for passing Windows extended style
+flags. If successful the function returns the win32lib control id. If
+unsuccessful a win32lib error will be displayed.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>parent:</i></b>
+The win32lib control id of the grid's parent window</font> </li>
+
+
+  <li><font face="Verdana"><b><i>x:</i></b>
+The horizontal position of the upper left corner of the grid window, in
+pixels, relative to the left edge of the client area of the parent
+window</font> </li>
+
+
+  <li><font face="Verdana"><b><i>y:</i></b>
+The vertical position of the upper left corner of the grid window, in
+pixels, relative to the top edge of the client area of the parent window</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>visible:</i></b>
+If True, the grid window is visible when the parent window is first
+opened. If False the window is not visible when the parent window opens.</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>ex_win_flags:</i></b>
+A sequence containing required Windows style flags, or 0 (zero) if not
+required.</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_DeleteColumn">EGW_DeleteColumn</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean = EGW_DeleteColumn(
+integer id, integer col_id )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function deletes a
+specified visible column from a grid. If successful the function
+returns True.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>col_id:</i></b></font><font face="Verdana"> A valid column id for the grid</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_DeleteDataRow">EGW_DeleteDataRow</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">integer = EGW_DeleteDataRow
+( integer id, object row )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function deletes one or
+more specified rows from the underlying dataset. If successful the
+function returns the number of rows deleted. If unsuccessful the
+function returns zero.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>row:</i></b></font><font face="Verdana"> Either an atom containing a valid row
+number, or a sequence containing one or more valid row numbers</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_EnumColumns">EGW_EnumColumns</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">object = EGW_EnumColumns
+(integer id)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns a
+sequence containing the column ids of the currently defined display
+columns for a specified grid. The column ids are returned in their
+current left-to-right display order. If an invalid grid id is supplied
+the function returns False.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_GetCellFromPoint">EGW_GetCellFromPoint</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">sequence =
+EGW_GetCellFromPoint( integer id, integer x, integer y)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns the
+cell id of the visible cell which contains the specified point (x and y
+values, in pixels, relative to the client area of the grid control). If
+a visible cell is found which contains the point, the function returns
+a 2-element sequence {row, column_id} identifying the cell. If no cell
+is found which contains the point, the return value is {-1, -1}</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b>x:</b></font><font face="Verdana"> The horizontal position of the point, in
+pixels, relative to the left edge of the client area of the grid window</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>y:</i></b></font><font face="Verdana"> The vertical position of the point, in
+pixels, relative to the top edge of the client area of the grid window</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_GetCellProperty">EGW_GetCellProperty</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">object = EGW_GetCellProperty
+(integer id, integer index, integer property)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns the
+specified display property for an individual visible cell, prior to it
+being drawn on the screen. NB This function is only valid when
+processing an </font><font face="Verdana"><a href="#EGW_CELLFORMAT">EGW_CELLFORMAT</a></font><font face="Verdana"> message. If called elsewhere it will always
+return False.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id: </i></b></font><font face="Verdana">The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>index: </i></b></font><font face="Verdana">The wParam of the </font><font face="Verdana"><a href="#EGW_CELLFORMAT">EGW_CELLFORMAT</a></font><font face="Verdana"> message. One </font><font face="Verdana"><a href="#EGW_CELLFORMAT">EGW_CELLFORMAT</a></font><font face="Verdana"> message is sent for each visible cell just
+prior to it being drawn. An application may use this function at that
+point to extract the display attributes for the cell.</font> </li>
+
+
+  <li><font face="Verdana"><b><i>property:</i></b></font><font face="Verdana"> The display property of the cell. Valid
+values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><a href="#EGW_CELL_ALIGN"><font face="Verdana">EGW_CELL_ALIGN</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_BACKGROUND_COLOR">EGW_CELL_BACKGROUND_COLOR</a></font>
+            </li>
+
+
+            <li><a href="#EGW_CELL_BITMAP_ROP"><font face="Verdana">EGW_CELL_BITMAP_ROP</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_COL_ID">EGW_CELL_COL_ID</a></font>
+            </li>
+
+
+            <li><a href="#EGW_CELL_DATATYPE"><font face="Verdana">EGW_CELL_DATATYPE</font></a> </li>
+
+
+            <li><a href="#EGW_CELL_DISABLED"><font face="Verdana">EGW_CELL_DISABLED</font></a> </li>
+
+
+            <li><a href="#EGW_CELL_EDITABLE"><font face="Verdana">EGW_CELL_EDITABLE</font></a> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_FONT">EGW_CELL_FONT</a></font> </li>
+
+
+            <li><a href="#EGW_CELL_MAXCHARS"><font face="Verdana">EGW_CELL_MAXCHARS</font></a> </li>
+
+
+            <li><a href="#EGW_CELL_MULTILINE"><font face="Verdana">EGW_CELL_MULTILINE</font></a> </li>
+
+
+            <li><a href="#EGW_CELL_NUMFORMAT"><font face="Verdana">EGW_CELL_NUMFORMAT</font></a> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_ROW">EGW_CELL_ROW</a></font> </li>
+
+
+            <li><a href="#EGW_COL_SELECTBUTTON"><font face="Verdana">EGW_CELL_SELECTBUTTON</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><a href="#EGW_CELL_SELECTBUTTON_BITMAP"><font face="Verdana">EGW_CELL_SELECTBUTTON_BITMAP</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><a href="#EGW_CELL_SELECTBUTTON_HEIGHT"><font face="Verdana">EGW_CELL_SELECTBUTTON_HEIGHT</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><a href="#EGW_CELL_SELECTBUTTON_TEXT"><font face="Verdana">EGW_CELL_SELECTBUTTON_TEXT</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><a href="#EGW_CELL_SELECTBUTTON_WIDTH"><font face="Verdana">EGW_CELL_SELECTBUTTON_WIDTH</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><a href="#EGW_CELL_SHOW_LIST"><font face="Verdana">EGW_CELL_SHOW_LIST</font></a> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_TEXT">EGW_CELL_TEXT</a></font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_TEXT_COLOR">EGW_CELL_TEXT_COLOR</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_TYPE">EGW_CELL_TYPE</a></font> </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_GetColumnProperty">EGW_GetColumnProperty</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">object =
+EGW_GetColumnProperty (integer id, integer col_id, integer property).
+If unsuccessful the function returns &ndash;1.</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns the
+specified display property for a visible column </font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id: </i></b></font><font face="Verdana">The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>col_id:
+    </i></b></font><font face="Verdana">The
+column id of the visible column</font> </li>
+
+
+  <li><font face="Verdana"><b><i>property:
+    </i></b></font><font face="Verdana">The
+display property for the column. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_ALIGN">EGW_COL_ALIGN</a></font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_BACKGROUND_COLOR">EGW_COL_BACKGROUND_COLOR</a></font>
+            </li>
+
+
+            <li><a href="#EGW_COL_BITMAP_ROP"><font face="Verdana">EGW_COL_BITMAP_ROP</font></a>&nbsp;
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_DATACOL">EGW_COL_DATACOL</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_DATATYPE">EGW_COL_DATATYPE</a></font>
+            </li>
+
+
+            <li><a href="#EGW_COL_DISABLED"><font face="Verdana">EGW_COL_DISABLED</font></a> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_EDITABLE">EGW_COL_EDITABLE</a></font>
+            </li>
+
+
+            <li><a href="#EGW_COL_HEADER_BITMAP"><font face="Verdana">EGW_COL_HEADER_BITMAP</font></a>&nbsp;
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_MAXCHARS">EGW_COL_MAXCHARS</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_MULTILINE">EGW_COL_MULTILINE</a></font><a href="#EGW_COL_MULTILINE"> </a><font color="red">&nbsp;</font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_LIST_DATACOL">EGW_COL_LIST_DATACOL</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_LISTVALUES">EGW_COL_LISTVALUES</a></font>
+&nbsp; </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_NAME">EGW_COL_NAME</a></font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_NUMFORMAT">EGW_COL_NUMFORMAT</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_POSITION">EGW_COL_POSITION</a></font>
+            </li>
+
+
+            <li><a href="#EGW_COL_SELECTBUTTON"><font face="Verdana">EGW_COL_SELECTBUTTON</font></a>&nbsp;
+            </li>
+
+
+            <li><a href="#EGW_COL_SELECTBUTTON_BITMAP"><font face="Verdana">EGW_COL_SELECTBUTTON_BITMAP</font></a>&nbsp;
+            </li>
+
+
+            <li><a href="#EGW_COL_SELECTBUTTON_HEIGHT"><font face="Verdana">EGW_COL_SELECTBUTTON_HEIGHT</font></a>&nbsp;
+            </li>
+
+
+            <li><a href="#EGW_COL_SELECTBUTTON_TEXT"><font face="Verdana">EGW_COL_SELECTBUTTON_TEXT</font></a>&nbsp;
+            </li>
+
+
+            <li><a href="#EGW_COL_SELECTBUTTON_WIDTH"><font face="Verdana">EGW_COL_SELECTBUTTON_WIDTH</font></a>&nbsp;
+            </li>
+
+
+            <li><a href="#EGW_COL_SORT_ROUTINE_ID"><font face="Verdana">EGW_COL_SORT_ROUTINE_ID</font></a>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_TEXT_COLOR">EGW_COL_TEXT_COLOR</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_TYPE">EGW_COL_TYPE</a></font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_WIDTH">EGW_COL_WIDTH</a></font> 
+            </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_GetCurrentCell">EGW_GetCurrentCell</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">sequence =
+EGW_GetCurrentCell ( integer id )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns a
+2-element sequence {row, column_id} identifying the cell which
+currently has the focus. If no cell currently has the focus then the
+return value is {-1, -1}</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+<font color="#400080" face="Verdana" size="4"><a name="EGW_GetCurrentCellValue">EGW_GetCurrentCellValue</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">object =
+EGW_GetCurrentCellValue ( integer id )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns the text value of the currently
+active edit control.&nbsp; If no edit control is currently active, the function
+returns zero.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b> The win32lib control id of the grid</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_GetDataCellValue">EGW_GetDataCellValue</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">object =
+EGW_GetDataCellValue ( integer id, atom row, atom datacol )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns an
+individual value from a specified row in the underlying dataset. If
+unsuccessful the function returns zero.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>row:</i></b></font><font face="Verdana"> A valid row number in the underlying dataset</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>datacol:</i></b></font><font face="Verdana"> A valid column in the underlying dataset</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_GetDataRow">EGW_GetDataRow</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">object = EGW_GetDataRow (
+integer id, atom row )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns a
+sequence containing the specified row in the underlying dataset. If
+unsuccessful the function returns zero.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>row:</i></b></font><font face="Verdana"> A valid row number in the dataset</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_GetDataRowFlag">EGW_GetDataRowFlag</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean = EGW_GetDataRowFlag
+( integer id, atom row, integer flag )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns the
+True or False value for a specified row flag for a specifed row in the
+underlying dataset. If unsuccessful the function returns -1.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>row:</i></b></font><font face="Verdana"> A valid row number in the dataset</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>flag:</i></b></font><font face="Verdana"> A valid row flag. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_EDITED">EGW_ROW_EDITED</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_MARKDELETED">EGW_ROW_MARKDELETED</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_NEW">EGW_ROW_NEW</a></font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_SELECTED">EGW_ROW_SELECTED</a></font>
+            </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_GetGridProperty">EGW_GetGridProperty</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">object = EGW_GetGridProperty
+(integer id, integer property)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns the
+specified display property for a specified grid control. If
+unsuccessful the function returns &ndash;1.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>property:</i></b></font><font face="Verdana"> A valid grid property. Valid values are:</font>
+    
+    <ul type="disc">
+
+
+      <li><font face="Verdana"><a href="#EGW_ACTIVE_HEADERS">EGW_ACTIVE_HEADERS</a></font>
+      </li>
+
+
+    
+    </ul>
+
+
+    
+    <ul type="disc">
+
+
+      <li><font face="Verdana"><a href="#EGW_ALLOW_COL_RESIZE">EGW_ALLOW_COL_RESIZE</a></font>
+      </li>
+
+
+    
+    </ul>
+
+
+    
+    <ul type="disc">
+
+
+      <li><font face="Verdana"><a href="#EGW_ALLOW_COL_SORT">EGW_ALLOW_COL_SORT</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_ALLOW_SELECT_ALL">EGW_ALLOW_SELECT_ALL</a>&nbsp;</font>
+      </li>
+
+
+    
+    </ul>
+
+
+    
+    <ul type="disc">
+
+
+      <li><font face="Verdana"><a href="#EGW_BACKGROUND_COLOR">EGW_BACKGROUND_COLOR </a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_BACKGROUND_COLOR_SELECT">EGW_BACKGROUND_COLOR_SELECT</a></font>
+      </li>
+
+
+      <li><a href="#EGW_BITMAP_ROP"><font face="Verdana">EGW_BITMAP_ROP</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_CELL_BORDER">EGW_CELL_BORDER</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_CELL_BORDER_COLOR">EGW_CELL_BORDER_COLOR</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_COL_HEADER_HEIGHT">EGW_COL_HEADER_HEIGHT</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_FONT">EGW_FONT</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_HEADER_BACKGROUND_COLOR">EGW_HEADER_BACKGROUND_COLOR</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_HIGHLIGHT_TEXT">EGW_HIGHLIGHT_TEXT</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_LINE_COLOR">EGW_LINE_COLOR</a></font>
+      </li>
+
+
+      <li><a href="#EGW_MAX_ARROW_HEIGHT"><font face="Verdana">EGW_MAX_ARROW_HEIGHT</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_MAX_CHECKBOX_HEIGHT">EGW_MAX_CHECKBOX_HEIGHT</a></font>
+      </li>
+
+
+      <li><a href="#EGW_MOUSE_CLICK_POSITION"><font face="Verdana">EGW_MOUSE_CLICK_POSITION</font></a>&nbsp;
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_NULL_GRID_COLOR">EGW_NULL_GRID_COLOR</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_NUMBER_FORMAT">EGW_NUMBER_FORMAT</a></font>
+      </li>
+
+
+      <li><a href="#EGW_ROW_HEADER_BITMAP"><font face="Verdana">EGW_ROW_HEADER_BITMAP</font></a>&nbsp;
+      </li>
+
+
+      <li><a href="#EGW_ROW_HEADER_BITMAP_DATACOL"><font face="Verdana">EGW_ROW_HEADER_BITMAP_DATACOL</font></a>&nbsp;
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_ROW_HEADER_DATACOL">EGW_ROW_HEADER_DATACOL</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_ROW_HEADER_WIDTH">EGW_ROW_HEADER_WIDTH</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_ROW_HEIGHT">EGW_ROW_HEIGHT</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_ROW_SELECT">EGW_ROW_SELECT</a></font>
+      </li>
+
+
+      <li><a href="#EGW_SELECTBUTTON_HEIGHT"><font face="Verdana">EGW_SELECTBUTTON_HEIGHT</font></a>&nbsp;
+      </li>
+
+
+      <li><a href="#EGW_SELECTBUTTON_WIDTH"><font face="Verdana">EGW_SELECTBUTTON_WIDTH</font></a>&nbsp;
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_SORT_ROUTINE_ID">EGW_SORT_ROUTINE_ID</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_TEXT_ALIGN">EGW_TEXT_ALIGN</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_TEXT_COLOR">EGW_TEXT_COLOR</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_TEXT_COLOR_SELECT">EGW_TEXT_COLOR_SELECT</a></font>
+      </li>
+
+
+      <li><font face="Verdana"><a href="#EGW_TEXT_DISABLED_COLOR">EGW_TEXT_DISABLED_COLOR</a></font>
+      </li>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_GetRowCount">EGW_GetRowCount</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">atom = EGW_GetRowCount (
+integer id )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns the
+number of rows in the underlying dataset for a specified grid control.
+If unsuccessful the function returns -1.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_IsRowVisible">EGW_IsRowVisible</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">integer = EGW_IsRowVisible (
+integer id, integer row )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns a number &gt; 0 (specifically the
+index to the internal GridDraw sequence) if the specified row is currently
+visible, or 0 if it isn't.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b>row:</b> The row number to be tested</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_LoadData">EGW_LoadData</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">integer = EGW_LoadData (
+integer id, sequence data, integer insert_position )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function loads a
+dataset into a grid at a specified position. If successful the function
+returns the insert position. If unsuccessful the function returns -1.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>data:</i></b></font><font face="Verdana"> The dataset to be loaded</font> </li>
+
+
+  <li><font face="Verdana"><b><i>insert_position:</i></b></font><font face="Verdana"> The row number where the row should be
+added. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul type="disc">
+
+
+          <li><font face="Verdana"><a href="#EGW_FIRST">EGW_FIRST</a></font><font face="Verdana"> Prepend data to start of dataset</font>
+          </li>
+
+
+          <li><font face="Verdana"><a href="#EGW_LAST">EGW_LAST</a></font><font face="Verdana"> Append data to end of dataset</font> </li>
+
+
+        
+        </ul>
+
+
+        
+        <ul type="disc">
+
+
+          <li><font face="Verdana"><a href="#EGW_REPLACE">EGW_REPLACE</a></font><font face="Verdana"> Replace existing dataset</font> </li>
+
+
+          <li><font face="Verdana"><i>row_number</i></font><font face="Verdana"> Insert data at specified row number in
+dataset (must be &gt;0 and &lt;= current length of dataset)</font>
+          </li>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_SaveCellData">EGW_SaveCellData</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean = EGW_SaveCellData(
+integer id, sequence cell )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function saves any
+pending user edit changes to the underlying dataset. If the value in
+the cell has been changed then the row flag </font><font face="Verdana"><a href="#EGW_ROW_EDITED">EGW_ROW_EDITED</a></font><font face="Verdana"> is set to True. If successful the function
+returns True. NB user edit changes are saved automatically if a user
+changes the cell focus, but occasionally it is useful to be able to
+force a save.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>cell:</i></b></font><font face="Verdana"> The visible cell to save changes for, in
+{row, column_id} format</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_ScrollToCell">EGW_ScrollToCell</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">EGW_ScrollToCell ( integer
+id, integer row, integer col_id )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function sets the focus
+to the current cell, and if necessary scrolls the grid to bring the
+cell into view. If successful the function returns True, if
+unsuccessful the function returns False.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>row:</i></b></font><font face="Verdana"> The row number of the required cell</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>col_id:</i></b></font><font face="Verdana"> The column_id of the required cell</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_SetCellProperty">EGW_SetCellProperty</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean =
+EGW_SetCellProperty (integer id, integer index, integer property,
+object value)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function sets the
+specified display property for an individual visible cell, prior to it
+being drawn on the screen. If successful the function returns True, if
+unsuccessful the function returns False. NB This function is only valid
+when processing an </font><font face="Verdana"><a href="#EGW_CELLFORMAT">EGW_CELLFORMAT</a></font><font face="Verdana"> message. If called elsewhere it will always
+return False.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>index:</i></b></font><font face="Verdana"> The wParam of the </font><font face="Verdana"><a href="#EGW_CELLFORMAT">EGW_CELLFORMAT</a></font><font face="Verdana"> message. One </font><font face="Verdana"><a href="#EGW_CELLFORMAT">EGW_CELLFORMAT</a></font><font face="Verdana"> message is sent for each visible cell just
+prior to it being drawn. An application may use this function at that
+point to set the display attributes for the cell.</font> </li>
+
+
+  <li><font face="Verdana"><b><i>property:</i></b></font><font face="Verdana"> The display property of the cell. Valid
+values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><a href="#EGW_CELL_ALIGN"><font face="Verdana">EGW_CELL_ALIGN</font></a> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_BACKGROUND_COLOR">EGW_CELL_BACKGROUND_COLOR</a></font>
+            </li>
+
+
+            <li><a href="#EGW_CELL_BITMAP_ROP"><font face="Verdana">EGW_CELL_BITMAP_ROP</font></a>&nbsp;
+            </li>
+
+
+            <li><a href="#EGW_CELL_DATATYPE"><font face="Verdana">EGW_CELL_DATATYPE</font></a> </li>
+
+
+            <li><a href="#EGW_CELL_DISABLED"><font face="Verdana">EGW_CELL_DISABLED</font></a> </li>
+
+
+            <li><a href="#EGW_CELL_EDITABLE"><font face="Verdana">EGW_CELL_EDITABLE</font></a> </li>
+
+
+          
+          </ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_FONT">EGW_CELL_FONT</a></font> </li>
+
+
+            <li><a href="#EGW_CELL_MAXCHARS"><font face="Verdana">EGW_CELL_MAXCHARS</font></a> </li>
+
+
+            <li><a href="#EGW_CELL_EDITABLE"><font face="Verdana">EGW_CELL_MULTILINE</font></a> </li>
+
+
+            <li><a href="#EGW_CELL_NUMFORMAT"><font face="Verdana">EGW_CELL_NUMFORMAT</font></a> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_SELECTBUTTON">EGW_CELL_SELECTBUTTON</a>&nbsp;</font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_SELECTBUTTON_BITMAP">EGW_CELL_SELECTBUTTON_BITMAP</a>&nbsp;</font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_SELECTBUTTON_HEIGHT">EGW_CELL_SELECTBUTTON_HEIGHT</a>&nbsp;</font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_SELECTBUTTON_TEXT">EGW_CELL_SELECTBUTTON_TEXT</a>&nbsp;</font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_SELECTBUTTON_WIDTH">EGW_CELL_SELECTBUTTON_WIDTH</a>&nbsp;</font>
+            </li>
+
+
+            <li><a href="#EGW_CELL_SHOW_LIST"><font face="Verdana">EGW_CELL_SHOW_LIST</font></a> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_TEXT">EGW_CELL_TEXT</a></font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_TEXT_COLOR">EGW_CELL_TEXT_COLOR</a></font>
+            </li>
+
+
+            <li><a href="#EGW_CELL_TYPE"><font face="Verdana">EGW_CELL_TYPE</font></a> </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+  <li><font face="Verdana"><b><i>value:</i></b></font><font face="Verdana"> The required value for the property</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_SetColumnProperty">EGW_SetColumnProperty</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean =
+EGW_SetColumnProperty (integer id, integer col_id, integer property,
+object value)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function sets the
+specified display property for a visible column. If successful the
+function returns True, if unsuccessful the function returns False.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>col_id:</i></b></font><font face="Verdana"> The column id of the visible column</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>property:</i></b></font><font face="Verdana"> The display property for the column. Valid
+values are:</font> </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_ALIGN">EGW_COL_ALIGN</a></font> </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_BACKGROUND_COLOR">EGW_COL_BACKGROUND_COLOR</a></font>
+  </li>
+
+
+  <li><a href="#EGW_COL_BITMAP_ROP"><font face="Verdana">EGW_COL_BITMAP_ROP</font></a>&nbsp;
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_DATACOL">EGW_COL_DATACOL</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_DATATYPE">EGW_COL_DATATYPE</a></font>
+  </li>
+
+
+  <li><a href="#EGW_COL_DISABLED"><font face="Verdana">EGW_COL_DISABLED</font></a> </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_EDITABLE">EGW_COL_EDITABLE</a></font>
+  </li>
+
+
+  <li><a href="#EGW_COL_HEADER_BITMAP"><font face="Verdana">EGW_COL_HEADER_BITMAP</font></a>&nbsp;
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_MAXCHARS">EGW_COL_MAXCHARS</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_MULTILINE">EGW_COL_MULTILINE</a></font><a href="#EGW_COL_MULTILINE"> </a><font color="red">&nbsp;</font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_LIST_DATACOL">EGW_COL_LIST_DATACOL</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_LISTVALUES">EGW_COL_LISTVALUES</a></font>
+&nbsp; </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_NAME">EGW_COL_NAME</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_NUMFORMAT">EGW_COL_NUMFORMAT</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#egw_col_position">EGW_COL_POSITION</a></font>
+  </li>
+
+
+  <li><a href="#EGW_COL_SELECTBUTTON"><font face="Verdana">EGW_COL_SELECTBUTTON</font></a>&nbsp;
+  </li>
+
+
+  <li><a href="#EGW_COL_SELECTBUTTON_BITMAP"><font face="Verdana">EGW_COL_SELECTBUTTON_BITMAP</font></a>&nbsp;
+  </li>
+
+
+  <li><a href="#EGW_COL_SELECTBUTTON_HEIGHT"><font face="Verdana">EGW_COL_SELECTBUTTON_HEIGHT</font></a>&nbsp;
+  </li>
+
+
+  <li><a href="#EGW_COL_SELECTBUTTON_TEXT"><font face="Verdana">EGW_COL_SELECTBUTTON_TEXT</font></a>&nbsp;
+  </li>
+
+
+  <li><a href="#EGW_COL_SELECTBUTTON_WIDTH"><font face="Verdana">EGW_COL_SELECTBUTTON_WIDTH</font></a>&nbsp;
+  </li>
+
+
+  <li><a href="#EGW_COL_SORT_ROUTINE_ID"><font face="Verdana">EGW_COL_SORT_ROUTINE_ID</font></a>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#%3EEGW_COL_TEXT_COLOR">EGW_COL_TEXT_COLOR</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_TYPE">EGW_COL_TYPE</a></font>
+  </li>
+
+
+  <li><font face="Verdana"><a href="#EGW_COL_WIDTH">EGW_COL_WIDTH</a></font>
+  </li>
+
+
+</ul>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>value:</i></b></font><font face="Verdana"> The required value for the property</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_SetCurrentCell">EGW_SetCurrentCell</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean = EGW_SetCurrentCell
+( integer id, atom row, atom col_id )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function sets the focus
+to the specified cell. If the function is successful it returns True.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>row:</i></b></font><font face="Verdana"> The row number of the required cell</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>col_id:</i></b></font><font face="Verdana"> The column_id of the required cell</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_SetDataCellValue">EGW_SetDataCellValue</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean =
+EGW_SetDataCellValue ( integer id, atom row, atom datacol, object value
+)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function sets a value
+in the underlying dataset. If successful the function returns True.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>row:</i></b></font><font face="Verdana"> A valid row number in the underlying dataset</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>datacol:</i></b></font><font face="Verdana"> A valid column in the underlying dataset</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>value:</i></b></font><font face="Verdana"> The required value</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_SetDataRowFlag">EGW_SetDataRowFlag</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean = EGW_SetDataRowFlag
+( integer id, atom row, integer flag, integer value )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function sets the True
+or False value for a specified row flag for a specifed row in the
+underlying dataset. If successful the function returns True.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>row:</i></b></font><font face="Verdana"> A valid row number in the dataset</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>flag:</i></b></font><font face="Verdana"> A valid row flag. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_EDITED">EGW_ROW_EDITED</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_MARKDELETED">EGW_ROW_MARKDELETED</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_NEW">EGW_ROW_NEW</a></font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_SELECTED">EGW_ROW_SELECTED</a></font>
+            </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+  <li><font face="Verdana"><b><i>value:</i></b></font><font face="Verdana"> The required True/False value for the flag</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font><font color="#400080" face="Verdana" size="4"><a name="EGW_SetGridProperty">EGW_SetGridProperty</a></font>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean =
+EGW_SetGridProperty (integer id, integer property, object value)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function sets the
+specified display property for a specified grid control. If successful
+the function returns True.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>property:</i></b></font><font face="Verdana"> A valid grid property. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_ACTIVE_HEADERS">EGW_ACTIVE_HEADERS</a></font>
+            </li>
+
+
+          
+          </ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_ALLOW_COL_RESIZE">EGW_ALLOW_COL_RESIZE</a></font>
+            </li>
+
+
+          
+          </ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_ALLOW_COL_SORT">EGW_ALLOW_COL_SORT</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ALLOW_SELECT_ALL">EGW_ALLOW_SELECT_ALL</a>&nbsp;</font>
+            </li>
+
+
+          
+          </ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_BACKGROUND_COLOR">EGW_BACKGROUND_COLOR </a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_BACKGROUND_COLOR_SELECT">EGW_BACKGROUND_COLOR_SELECT</a></font>
+            </li>
+
+
+            <li><a href="#EGW_BITMAP_ROP"><font face="Verdana">EGW_BITMAP_ROP</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_BORDER">EGW_CELL_BORDER</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_CELL_BORDER_COLOR">EGW_CELL_BORDER_COLOR</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_COL_HEADER_HEIGHT">EGW_COL_HEADER_HEIGHT</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_FONT">EGW_FONT</a></font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_HEADER_BACKGROUND_COLOR">EGW_HEADER_BACKGROUND_COLOR</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_HIGHLIGHT_TEXT">EGW_HIGHLIGHT_TEXT</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_LINE_COLOR">EGW_LINE_COLOR</a></font>
+            </li>
+
+
+            <li><a href="#EGW_MAX_ARROW_HEIGHT"><font face="Verdana">EGW_MAX_ARROW_HEIGHT</font></a><font face="Verdana">&nbsp;</font> </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_MAX_CHECKBOX_HEIGHT">EGW_MAX_CHECKBOX_HEIGHT</a></font>
+            </li>
+
+
+            <li><a href="#EGW_MOUSE_CLICK_POSITION"><font face="Verdana">EGW_MOUSE_CLICK_POSITION</font></a>&nbsp;
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_NULL_GRID_COLOR">EGW_NULL_GRID_COLOR</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_NUMBER_FORMAT">EGW_NUMBER_FORMAT</a></font>
+            </li>
+
+
+            <li><a href="#EGW_ROW_HEADER_BITMAP"><font face="Verdana">EGW_ROW_HEADER_BITMAP</font></a>&nbsp;
+            </li>
+
+
+            <li><a href="#EGW_ROW_HEADER_BITMAP_DATACOL"><font face="Verdana">EGW_ROW_HEADER_BITMAP_DATACOL</font></a>&nbsp;
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_HEADER_DATACOL">EGW_ROW_HEADER_DATACOL</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_HEADER_WIDTH">EGW_ROW_HEADER_WIDTH</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_HEIGHT">EGW_ROW_HEIGHT</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_ROW_SELECT">EGW_ROW_SELECT</a></font>
+            </li>
+
+
+            <li><a href="#EGW_SELECTBUTTON_HEIGHT"><font face="Verdana">EGW_SELECTBUTTON_HEIGHT</font></a>&nbsp;
+            </li>
+
+
+            <li><a href="#EGW_SELECTBUTTON_WIDTH"><font face="Verdana">EGW_SELECTBUTTON_WIDTH</font></a>&nbsp;
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_SORT_ROUTINE_ID">EGW_SORT_ROUTINE_ID</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_TEXT_ALIGN">EGW_TEXT_ALIGN</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_TEXT_COLOR">EGW_TEXT_COLOR</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_TEXT_COLOR_SELECT">EGW_TEXT_COLOR_SELECT</a></font>
+            </li>
+
+
+            <li><font face="Verdana"><a href="#EGW_TEXT_DISABLED_COLOR">EGW_TEXT_DISABLED_COLOR</a></font>
+            </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+  <li><font face="Verdana"><b><i>value:</i></b></font><font face="Verdana"> The required value for the property</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_SortByColumn">EGW_SortByColumn</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">boolean = function
+EGW_SortByColumn( integer id, integer col_id, integer direction)</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function sorts then
+entire underlying dataset by the contents of the specified column. If
+successful the function returns True.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>col_id:</i></b></font><font face="Verdana"> The column id of the column to be sorted</font>
+  </li>
+
+
+  <li><font face="Verdana"><b><i>direction:</i></b></font><font face="Verdana"> The type of sort. Valid values are:</font>
+    
+    <ul>
+
+
+      
+      <ul>
+
+
+        
+        <ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_ASCEND">EGW_ASCEND</a></font> </li>
+
+
+          
+          </ul>
+
+
+          
+          <ul type="disc">
+
+
+            <li><font face="Verdana"><a href="#EGW_DESCEND">EGW_DESCEND</a></font> </li>
+
+
+          
+          </ul>
+
+
+        
+        </ul>
+
+
+      
+      </ul>
+
+
+    
+    </ul>
+
+
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EGW_UnLoadData">EGW_UnLoadData</a></font></p>
+
+
+<p><font face="Verdana"><b>Syntax</b></font></p>
+
+
+<p><font face="Verdana">object = EGW_UnloadData (
+integer id )</font></p>
+
+
+<p><font face="Verdana"><b>Description</b></font></p>
+
+
+<p><font face="Verdana">This function returns the
+entire underlying dataset as a sequence. If unsuccessful the function
+returns False.</font></p>
+
+
+<p><font face="Verdana"><b>Parameters</b></font>
+</p>
+
+
+<ul type="disc">
+
+
+  <li><font face="Verdana"><b><i>id:</i></b></font><font face="Verdana"> The win32lib control id of the grid</font>
+  </li>
+
+
+</ul>
+
+
+<p><font face="Verdana" size="1"><i><a href="#EuGrid%20Functions">Back to Function List</a></i></font>
+<font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EuGrid Messages">EuGrid Messages</a></font></p>
+
+
+<table border="1">
+
+
+  <tbody>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELLCHANGE">EGW_CELLCHANGE</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user tries to change the focus away from the current cell</font>
+      </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The row with the focus</font> </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The column id with the focus</font> </li>
+
+
+      
+      </ul>
+
+
+      
+      <p><font face="Verdana">Returning a value of
+True for this message prevents the change of focus from occurring.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELLEDIT">EGW_CELLEDIT</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user types a character into an editable cell.</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The virtual key code of the entered character</font>
+        </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The column id of the cell being edited</font>
+        </li>
+
+
+      
+      </ul>
+
+
+      
+      <p><font face="Verdana">Returning a value of
+True for this message prevents the typed character from being displayed
+in the cell.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELLFORMAT">EGW_CELLFORMAT</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+for each visible cell, just prior to it being drawn. Applications can
+trap this message and use the supplied parameters to alter the display
+attributes for an individual cell.</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The cell identifier. This is only meaningful
+in the context of the </font><font face="Verdana"><a href="#EGW_GetCellProperty">EGW_GetCellProperty</a></font><font face="Verdana"> or </font><font face="Verdana"><a href="#EGW_SetCellProperty">EGW_SetCellProperty</a></font><font face="Verdana"> functions. </font> </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The cell type </font><font face="Verdana"><a href="#EGW_STATIC">EGW_STATIC</a></font><font face="Verdana"> or </font><font face="Verdana"><a href="#EGW_EDIT">EGW_EDIT</a></font> </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CLICK">EGW_CLICK</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user clicks on the grid control with the left mouse button.</font>
+      <font color="red">DEPRECATED</font>: use <a href="#EGW_LEFTBUTTONDOWN">EGW_LEFTBUTTONDOWN</a>
+instead </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The row number of the clicked cell</font>
+        </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The column id of the clicked cell</font>
+        </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_DOUBLECLICK">EGW_DOUBLECLICK</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user double-clicks on the grid control with the left mouse
+button.</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The row number of the clicked cell</font>
+        </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The column id of the clicked cell</font>
+        </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_KEYCHAR">EGW_KEYCHAR</a></font></td>
+
+
+      <td width="747"><font face="Verdana">A
+copy of a WM_CHAR message sent to the grid.&nbsp; Returning a
+non-zero value will prevent processing of the WM_CHAR message.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_KEYDOWN">EGW_KEYDOWN</a></font></td>
+
+
+      <td width="747"><font face="Verdana">A
+copy of a WM_KEYDOWN message sent to the grid.&nbsp; Returning a
+non-zero value will prevent processing of the WM_KEYDOWN message.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_KEYUP">EGW_KEYUP</a></font></td>
+
+
+      <td width="747"><font face="Verdana">A
+copy of a WM_KEYUP message sent to the grid.&nbsp; Returning a
+non-zero value will prevent processing of the WM_KEYUP message.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_LASTCELLTAB">EGW_LASTCELLTAB</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user attempts to tab right beyond the last cell in the last row
+of the grid. By default, this will cause the focus to change to the
+next child control of the grid&rsquo;s parent window. Applications
+can trap this message and automatically insert a new row, if required
+(see demo program noah.exw).</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The row number of the cell being tabbed from</font>
+        </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The column id of the cell being tabbed from</font>
+        </li>
+
+
+      
+      </ul>
+
+
+      
+      <p><font face="Verdana">Returning a value of
+True for this message will prevent the default change of focus
+occurring.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_LEFTBUTTONDOWN">EGW_LEFTBUTTONDOWN</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user depresses the left mouse button with the cursor on the grid
+control. &nbsp;Use this instead of EGW_CLICK.</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The row number of the clicked cell </font>
+        </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The column id of the clicked cell</font>
+        </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_LEFTBUTTONUP">EGW_LEFTBUTTONUP</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user releases the left mouse button with the cursor on the grid
+control. In checkbox cells, this message is also sent when the user
+releases the space bar (which can be used instead of the mouse to
+change the value of a checkbox).</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The row number of the clicked cell </font>
+        </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The column id of the clicked cell</font>
+        </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_MOUSEMOVE">EGW_MOUSEMOVE</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+instead of WM_MOUSEMOVE as Win32lib seems to suppress this message for
+button controls (EuGrid is based on an owner-draw button window). </font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_RIGHTBUTTONDOWN">EGW_RIGHTBUTTONDOWN&nbsp;</a></font>
+      </p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user depresses the right mouse button with the cursor on the
+grid control.&nbsp;</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b>
+The row number of the clicked cell</font> </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b>
+The column id of the clicked cell</font> </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_RIGHTBUTTONUP">EGW_RIGHTBUTTONUP</a></font>&nbsp;
+      </p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user releases the right mouse button with the cursor on the grid
+control.</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b>
+The row number of the clicked cell</font> </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b>
+The column id of the clicked cell</font> </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_SELECTBUTTONUP">EGW_SELECTBUTTONUP</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user releases the left mouse button after having clicked on a
+selection button within a cell.&nbsp; The message is only sent if
+the cursor is still within the button area of the pressed button.</font>
+      </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b>
+The row number of the clicked cell</font> </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b>
+The column id of the clicked cell</font> </li>
+
+
+      
+      </ul>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="183">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROWCHANGE">EGW_ROWCHANGE</a></font></p>
+
+
+      </td>
+
+
+      <td width="780">
+      
+      <p><font face="Verdana">This message is sent
+when a user tries to change the focus away from the current cell, and
+the target cell is on a different row. This message is always preceded
+by a </font><font face="Verdana"><a href="#EGW_CELLCHANGE">EGW_CELLCHANGE</a></font><font face="Verdana"> message.</font> </p>
+
+
+      
+      <ul type="disc">
+
+
+        <li><font face="Verdana"><b><i>wParam:</i></b></font><font face="Verdana"> The row with the focus</font> </li>
+
+
+        <li><font face="Verdana"><b><i>lParam:</i></b></font><font face="Verdana"> The column id with the focus</font> </li>
+
+
+      
+      </ul>
+
+
+      
+      <p><font face="Verdana">Returning a value of
+True for this message prevents the change of focus from occurring.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+  
+  </tbody>
+</table>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> <font face="Verdana">
+<hr></font>
+
+
+<p><font color="#400080" face="Verdana" size="4"><a name="EuGrid Properties &amp; Constants">EuGrid Properties
+&amp; Constants</a></font></p>
+
+
+<table border="1">
+
+
+  <tbody>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ACTIVE_HEADERS">EGW_ACTIVE_HEADERS</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> Whether or not to
+show 3D 'button' behaviour when row and column headers are clicked.
+Default = True.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ALLOW_COL_RESIZE">EGW_ALLOW_COL_RESIZE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> Whether or not column
+headers can be resized by the user. Default = True.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ALLOW_COL_SORT">EGW_ALLOW_COL_SORT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> Are columns user
+sortable. If True then right-clicking on a column header displays a
+popup menu with options to sort the grid by the contents of the column
+in ascending or descending order. Default = True.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_ALLOW_SELECT_ALL">EGW_ALLOW_SELECT_ALL</a></font><font face="Verdana">&nbsp;</font> </td>
+
+
+      <td width="747"><font face="Verdana">Allow
+select all rows by clicking on [0,0] (only applies if EGW_MULTIPLE is
+True (1))</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ASCEND">EGW_ASCEND</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> Sort column in
+ascending order.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_BACKGROUND_COLOR">EGW_BACKGROUND_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The default background
+color property for cells in the grid. Can be any valid RGB color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_BACKGROUND_COLOR_SELECT">EGW_BACKGROUND_COLOR_SELECT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The default background
+color property for highlighted cells in the grid. Can be any valid RGB
+color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_BITMAP_ROP">EGW_BITMAP_ROP</a></font><font face="Verdana">&nbsp;</font> </td>
+
+
+      <td width="747"><font face="Verdana">Specifies
+the default raster operation for BitBlt operations when drawing picture
+cells and picture headers.&nbsp; The default is SRCAND, but any
+valid value for the GDI BitBlt function can be used.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_ALIGN">EGW_CELL_ALIGN</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The text alignment
+property for the cell. Can be <a href="#EGW_CENTER">EGW_CENTER</a>,
+      <a href="#EGW_LEFT">EGW_LEFT</a> or <a href="#EGW_RIGHT">EGW_RIGHT</a>. Default = <a href="#EGW_COL_ALIGN">EGW_COL ALIGN</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_BACKGROUND_COLOR">EGW_CELL_BACKGROUND_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The background color
+for an individual cell. Can be any valid RGB color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_BITMAP_ROP">EGW_CELL_BITMAP_ROP</a></font><font face="Verdana">&nbsp;</font> </td>
+
+
+      <td width="747"><font face="Verdana">Specifies
+the raster operation for BitBlt operations when drawing pictures in a
+cell.&nbsp; The default is taken from <a href="#EGW_COL_BITMAP_ROP">EGW_COL_BITMAP_ROP</a>.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_BORDER">EGW_CELL_BORDER</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Whether or not to draw
+a border around the cell with the focus. Default = True. NB: This is a
+grid-level property, despite the name.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_BORDER_COLOR">EGW_CELL_BORDER_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The color of the
+border drawn around the cell with the focus. Can be any valid RGB color
+value. NB: This is a grid-level property, despite the name. </font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_COL_ID">EGW_CELL_COL_ID</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The column id for an
+individual cell.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_DATATYPE">EGW_CELL_DATATYPE</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The datatype for a the
+cell. Can be <a href="#EGW_CHAR">EGW_CHAR</a> or <a href="#EGW_NUMBER">EGW_NUMBER</a>. Default=<a href="#EGW_COL_DATATYPE">EGW_COL_DATATYPE</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_DISABLED">EGW_CELL_DISABLED</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Whether cell text is
+drawn as static text in a 'greyed-out' manner. Default = <a href="#EGW_COL_DISABLED">EGW_COL_DISABLED</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_EDITABLE">EGW_CELL_EDITABLE</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">For an editable cell,
+whether or not the text in the edit window is protected against edit.
+NB: by contrast with <a href="#EGW_CELL_ALIGN">EGW_CELL_DISABLED</a>,
+this will still allow users to copy the contents of the cell. Default =
+      <a href="#EGW_COL_EDITABLE">EGW_COL_EDITABLE</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_FONT">EGW_CELL_FONT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The windows font
+handle for an individual cell. </font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_MAXCHARS">EGW_CELL_MAXCHARS</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">For an editable cell,
+the maximum number of characters that can be entered. Default=<a href="#EGW_COL_MAXCHARS">EGW_COL_MAXCHARS</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_MULTILINE">EGW_CELL_MULTILINE</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> For a cell, whether
+or not text should be displayed and edited as multiline text. Default =
+      <a href="#EGW_COL_MULTILINE">EGW_COL_MULTILINE</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_NUMFORMAT">EGW_CELL_NUMFORMAT</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The number format for
+a cell. This is used when converting atom values to text for display.
+Use format syntax as for the Euphoria <b>printf</b>
+function. Default = <a href="#EGW_COL_NUMFORMAT">EGW_COL_NUMFORMAT</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td height="22" width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_ROW">EGW_CELL_ROW</a></font></p>
+
+
+      </td>
+
+
+      <td height="22" width="747">
+      
+      <p><font face="Verdana">The row number for an
+individual cell.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_SHOW_LIST">EGW_CELL_SHOW_LIST</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">For <a href="#EGW_COMBO">EGW_COMBO</a> or <a href="#EGW_CHECKBOX">EGW_DROPDOWN</a> cell types, this
+determines whether the dropdown list is displayed. Default=True</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td height="20" width="217"><font color="#000080" face="Verdana" size="4"><a name="EGW_CELL_SELECTBUTTON">EGW_CELL_SELECTBUTTON</a>&nbsp;</font>
+      </td>
+
+
+      <td height="20" width="747"><font face="Verdana">Does this cell have a selectbutton
+(True/False)</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td height="20" width="217"><font color="#000080" face="Verdana" size="4"><a name="EGW_CELL_SELECTBUTTON_BITMAP">EGW_CELL_SELECTBUTTON_BITMAP</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+default bitmap (bitmap handle OR filename) to display in the selection
+button in this cell.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td height="20" width="217"><font color="#000080" face="Verdana" size="4"><a name="EGW_CELL_SELECTBUTTON_HEIGHT">EGW_CELL_SELECTBUTTON_HEIGHT</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+height, in pixels, of the selection button in this cell. The default is
+taken from <a href="#EGW_COL_SELECTBUTTON_HEIGHT">EGW_COL_SELECTBUTTON_HEIGHT</a>.
+      </font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td height="20" width="217"><font color="#000080" face="Verdana" size="4"><a name="EGW_CELL_SELECTBUTTON_TEXT">EGW_CELL_SELECTBUTTON_TEXT</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+text to draw on then selection button in this cell. NB this text is not
+drawn if a bitmap has been defined via <a href="#EGW_CELL_SELECTBUTTON_BITMAP">EGW_CELL_SELECTBUTTON_BITMAP</a>.
+      </font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td height="20" width="217"><font color="#000080" face="Verdana" size="4"><a name="EGW_CELL_SELECTBUTTON_WIDTH">EGW_CELL_SELECTBUTTON_WIDTH</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+width, in pixels, of then selection button in this cell. The default is
+taken from <a href="#EGW_COL_SELECTBUTTON_WIDTH">EGW_COL_SELECTBUTTON_WIDTH</a>.
+      </font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td height="20" width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_TEXT">EGW_CELL_TEXT</a></font></p>
+
+
+      </td>
+
+
+      <td height="20" width="747">
+      
+      <p><font face="Verdana">The text or bitmap
+that will be displayed in an individual cell. For a bitmap, the
+reference can be a path name to a bitmap file, or a handle to a bitmap
+image. </font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_TEXT_COLOR">EGW_CELL_TEXT_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The text color for an
+individual cell. Can be any valid RGB color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CELL_TYPE">EGW_CELL_TYPE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p class="style1"><font face="Verdana">The
+cell type for an individual cell. Can be </font><a href="eugrid.htm#EGW_EDIT">EGW_EDIT</a>, <a href="eugrid.htm#EGW_STATIC">EGW_STATIC</a>, <a href="eugrid.htm#EGW_COMBO">EGW_COMBO</a>, <a href="eugrid.htm#EGW_CHECKBOX">EGW_CHECKBOX</a>, <a href="eugrid.htm#EGW_RADIOBUTTON">EGW_RADIOBUTTON</a>, <a href="eugrid.htm#EGW_PICTURE">EGW_PICTURE</a> or <a href="eugrid.htm#EGW_DROPDOWN">EGW_DROPDOWN</a></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CENTER">EGW_CENTER</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+center-aligned text.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CHAR">EGW_CHAR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+that a cell contains character (i.e. sequence) data</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_CHECKBOX">EGW_CHECKBOX</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying a
+checkbox column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_ALIGN">EGW_COL_ALIGN</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The text alignment
+property for a visible column. Can be </font><font face="Verdana"><a href="#EGW_CENTER">EGW_CENTER</a></font><font face="Verdana">, </font><font face="Verdana"><a href="#EGW_LEFT">EGW_LEFT</a></font><font face="Verdana"> (the default) or </font><font face="Verdana"><a href="#EGW_RIGHT">EGW_RIGHT</a></font><font face="Verdana">.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_BACKGROUND_COLOR">EGW_COL_BACKGROUND_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The background color
+property for a visible column. Can be any valid RGB color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_BITMAP_ROP">EGW_COL_BITMAP_ROP</a></font><font face="Verdana">&nbsp;</font> </td>
+
+
+      <td width="747"><font face="Verdana">Specifies
+the raster operation for BitBlt operations when drawing picture cells
+and picture headers in a specified column.&nbsp; The default is
+taken from <a href="#EGW_BITMAP_ROP">EGW_BITMAP_ROP</a>.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_DATACOL">EGW_COL_DATACOL</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The underlying data
+column for a visible column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_DATATYPE">EGW_COL_DATATYPE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The datatype for a
+visible column. Can be </font><font face="Verdana"><a href="#EGW_CHAR">EGW_CHAR</a> or </font><font face="Verdana"><a href="#EGW_NUMBER">EGW_NUMBER</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_DISABLED">EGW_COL_DISABLED</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">If True (1), then this
+column is drawn as static text in a 'greyed-out' manner.&nbsp; The
+specific color used is specified by the grid-level property <a href="#EGW_TEXT_DISABLED_COLOR">EGW_TEXT_DISABLED_COLOR</a>.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_EDITABLE">EGW_COL_EDITABLE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The editable property
+for a visible column with a column type of </font><font face="Verdana"><a href="#EGW_EDIT">EGW_EDIT</a></font><font face="Verdana">. Can be True or False. Default = True.
+Setting this property to False means that text can be selected and
+copied, but not altered.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_HEADER_BITMAP">EGW_COL_HEADER_BITMAP</a></font><font face="Verdana">&nbsp;</font> </td>
+
+
+      <td width="747"><font face="Verdana">The
+default bitmap (bitmap handle OR filename) to display in the column
+header</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_HEADER_HEIGHT">EGW_COL_HEADER_HEIGHT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The height of column
+headers, in pixels.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_LIST_DATACOL">EGW_COL_LIST_DATACOL</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> For a combobox
+column, the data column which contains the list items to be displayed
+by the dropdown list for each row. &nbsp;If the specified
+datacolumn contains a null sequence for a particular row then the
+values specified by&nbsp;</font><font face="Verdana"><a href="#EGW_COL_LISTVALUES">EGW_COL_LISTVALUES</a></font><font face="Verdana"> are displayed instead.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_LISTVALUES">EGW_COL_LISTVALUES</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> For a combobox
+column, a sequence containing the list items to be displayed by the
+dropdown list for this column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_MAXCHARS">EGW_COL_MAXCHARS</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">For an editable
+column, the maximum number of characters that can be entered.
+Default=0, no restriction on number of characters.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_MULTILINE">EGW_COL_MULTILINE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> For an editable
+column, whether or not cells should be displayed and edited as
+multiline text. Default = False.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_NAME">EGW_COL_NAME</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The column name for a
+visible column. This is displayed in the column header.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_NUMFORMAT">EGW_COL_NUMFORMAT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The number format for
+a visible column. This is used when converting atom values to text for
+display. Use format syntax as for the Euphoria </font><font face="Verdana"><b>printf</b></font><font face="Verdana"> function.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_POSITION">EGW_COL_POSITION</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The position of a
+visible column in the left-to-right display order.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td height="20" width="217"><font color="#000080" face="Verdana" size="4"><a name="EGW_COL_SELECTBUTTON">EGW_COL_SELECTBUTTON</a>&nbsp;</font>
+      </td>
+
+
+      <td height="20" width="747"><font face="Verdana">Do cells in this column have selectbuttons
+(True/False)</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_SELECTBUTTON_BITMAP">EGW_</a></font><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_SELECTBUTTON_BITMAP">COL_SELECTBUTTON_BITMAP</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+default bitmap (bitmap handle OR filename) to display in selection
+buttons in this column.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_SELECTBUTTON_HEIGHT">EGW_COL_SELECTBUTTON_HEIGHT</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+height, in pixels, of selection buttons in </font><font face="Verdana">this column. The default is taken from <a href="#EGW_SELECTBUTTON_HEIGHT">EGW_SELECTBUTTON_HEIGHT</a>.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_SELECTBUTTON_TEXT">EGW_COL_SELECTBUTTON_TEXT</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+      </font><font face="Verdana">text to draw on
+selection buttons in this column. NB this text is not drawn if a bitmap
+has been defined via <a href="#EGW_COL_SELECTBUTTON_BITMAP">EGW_COL_SELECTBUTTON_BITMAP</a>.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_SELECTBUTTON_WIDTH">EGW_COL_SELECTBUTTON_WIDTH</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+width, in pixels, of selection buttons in </font><font face="Verdana">this column. The default is taken from <a href="#EGW_SELECTBUTTON_WIDTH">EGW_SELECTBUTTON_WIDTH</a>.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_SORT_ROUTINE_ID">EGW_COL_SORT_ROUTINE_ID</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The routine id of the
+sorting function to be used for sort requests on a particular column.
+If not specified then the sort routine specified at the grid level by <a href="#EGW_TEXT_DISABLED_COLOR">EGW_SORT_ROUTINE_ID</a>
+is used by default</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_TEXT_COLOR">EGW_COL_TEXT_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The text color for a
+visible column. Can be any valid RGB color value</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_TYPE">EGW_COL_TYPE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p class="style1"><font face="Verdana">The
+cell type for a visible column. Can be </font><a href="#EGW_EDIT">EGW_EDIT</a>, <a href="#EGW_STATIC">EGW_STATIC</a>, <a href="#EGW_COMBO">EGW_COMBO</a>, <a href="#EGW_CHECKBOX">EGW_CHECKBOX</a>, <a href="#EGW_RADIOBUTTON">EGW_RADIOBUTTON</a>, <a href="#EGW_PICTURE">EGW_PICTURE</a> or <a href="#EGW_DROPDOWN">EGW_DROPDOWN</a></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COL_WIDTH">EGW_COL_WIDTH</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The current width, in
+pixels, of a visible column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_COMBO">EGW_COMBO</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying a
+combobox column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_DEFAULT">EGW_DEFAULT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying a
+default row header.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_DESCEND">EGW_DESCEND</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana"> Sort column in
+descending order.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_DROPDOWN">EGW_DROPDOWN</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying a
+dropdown list column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_EDIT">EGW_EDIT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying an
+editable column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_False">EGW_False</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747"><font face="Verdana">Use
+for functions requiring booleans (value=0)</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_FIRST">EGW_FIRST</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+the beginning of the underlying dataset or list of visible columns</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_FONT">EGW_FONT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The windows font
+handle for the default font for the grid.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_HEADER_BACKGROUND_COLOR">EGW_HEADER_BACKGROUND_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The background color
+of row and column headers. Can be any valid RGB color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_HIGHLIGHT_TEXT">EGW_HIGHLIGHT_TEXT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Grid property
+specifying whether text should be automatically highlighted when a user
+tabs into an editable cell. Default = False.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_LAST">EGW_LAST</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+the end of the underlying dataset or list of visible columns.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_LEFT">EGW_LEFT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+left-aligned text.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_LINE_COLOR">EGW_LINE_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The color of the grid
+lines. Can be any valid RGB color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_MAX_ARROW_HEIGHT">EGW_MAX_ARROW_HEIGHT</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+default current row indicator &gt;&gt; has been replaced with a
+filled triangle (or 'arrow', rather grandly here). This grid property
+allows you to specifiy the maximum height of the vertical side of the
+triangle.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_MAX_CHECKBOX_HEIGHT">EGW_MAX_CHECKBOX_HEIGHT</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+      </font><font face="Verdana">maximum height
+(and width, more or less) for checkbox items.&nbsp; This stops
+checkboxes being drawn with silly dimensions in tall rows.</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_HEADER_BITMAP">EGW_</a></font><font color="#400080" face="Verdana" size="4"><a name="EGW_MOUSE_CLICK_POSITION">MOUSE_CLICK_POSITION</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+      </font><font face="Verdana">last position on
+the grid {x,y} where a left or right mouse button down or button up
+event occurred</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_NONE">EGW_NONE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying no
+row selection in the grid.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_NULL_GRID_COLOR">EGW_NULL_GRID_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The default color
+property for empty space around cells in the grid. Can be any valid RGB
+color value</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_NUMBER">EGW_NUMBER</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+that a cell contains numeric (i.e atom) data.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_NUMBER_FORMAT">EGW_NUMBER_FORMAT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The default number
+format for the grid. This is used when converting atom values to text
+for display. Use format syntax as for the Euphoria </font><font face="Verdana"><b>printf</b></font><font face="Verdana"> function</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_PICTURE">EGW_PICTURE</a>&nbsp;</font>
+      </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying a
+picture column or cell type.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_RADIOBUTTON">EGW_RADIOBUTTON</a>
+      </font> </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying a
+radiobutton column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_REPLACE">EGW_REPLACE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+that data being added to the grid should replace the existing contents.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_RIGHT">EGW_RIGHT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+right-aligned text</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_EDITED">EGW_ROW_EDITED</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Row flag. If true then
+the row has been edited. Set automatically when a user navigates out of
+an edited cell. Can also be set programmatically.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_HEADER_BITMAP">EGW_ROW_HEADER_BITMAP</a></font><font face="Verdana">&nbsp;</font> </td>
+
+
+      <td width="747"><font face="Verdana">The
+default bitmap (bitmap handle OR filename) to display in row header</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_HEADER_BITMAP_DATACOL">EGW_ROW_HEADER_BITMAP_DATACOL</a></font><font face="Verdana">&nbsp;</font> </td>
+
+
+      <td width="747"><font face="Verdana">The
+data column containing bitmap handle/filename to display in row header</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_HEADER_DATACOL">EGW_ROW_HEADER_DATACOL</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The column in the
+underlying dataset which contains the data to be displayed in the row
+header.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_HEADER_WIDTH">EGW_ROW_HEADER_WIDTH</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The width, in pixels,
+of row headers.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_HEIGHT">EGW_ROW_HEIGHT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The height, in pixels,
+of data rows.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_MARKDELETED">EGW_ROW_MARKDELETED</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Row flag. For
+application use.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_NEW">EGW_ROW_NEW</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Row flag. For
+application use.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_SELECT">EGW_ROW_SELECT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Row selection property
+for the grid. Can be </font><font face="Verdana"><a href="#EGW_NONE">EGW_NONE</a></font><font face="Verdana"> (no row selection) or </font><font face="Verdana"><a href="#EGW_SINGLE">EGW_SINGLE</a></font><font face="Verdana"> (one row at a time can be selected).</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_SELECTED">EGW_ROW_SELECTED</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Row flag. True if the
+row is currently selected (highlighted).</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_ROWNUM">EGW_ROWNUM</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+that the row header should contain the row number.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_HEADER_BITMAP">EGW_</a></font><font color="#400080" face="Verdana" size="4"><a name="EGW_SELECTBUTTON_HEIGHT">SELECTBUTTON_HEIGHT</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+default height, in pixels, of selection buttons in </font><font face="Verdana">cells</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217"><font color="#400080" face="Verdana" size="4"><a name="EGW_ROW_HEADER_BITMAP">EGW_</a></font><font color="#400080" face="Verdana" size="4"><a name="EGW_SELECTBUTTON_WIDTH">SELECTBUTTON_WIDTH</a>&nbsp;</font>
+      </td>
+
+
+      <td width="747"><font face="Verdana">The
+default width, in pixels, of selection buttons in </font><font face="Verdana">cells</font></td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_SINGLE">EGW_SINGLE</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying
+single-row selection in the grid.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_SORT_ROUTINE_ID">EGW_SORT_ROUTINE_ID</a>
+      </font> </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The routine id of the
+sorting function to be used for column sorting requests in the grid. If
+not specified then the default Euphoria sort is used.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_STATIC">EGW_STATIC</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">Constant specifying a
+static text column.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_TEXT_ALIGN">EGW_TEXT_ALIGN</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The default text
+alignment property for the grid. Can be </font><font face="Verdana"><a href="#EGW_CENTER">EGW_CENTER</a></font><font face="Verdana">, </font><font face="Verdana"><a href="#EGW_LEFT">EGW_LEFT</a></font><font face="Verdana"> (the default) or </font><font face="Verdana"><a href="#EGW_RIGHT">EGW_RIGHT</a></font><font face="Verdana">.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_TEXT_COLOR">EGW_TEXT_COLOR</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The default text color
+property for the grid. Can be any valid RGB color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_TEXT_COLOR_SELECT">EGW_TEXT_COLOR_SELECT</a></font></p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The default
+highlighted text color for the grid. Can be any valid RGB color value.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_TEXT_DISABLED_COLOR">EGW_TEXT_DISABLED_COLOR</a>
+      </font> </p>
+
+
+      </td>
+
+
+      <td width="747">
+      
+      <p><font face="Verdana">The text color used
+for drawing columns or cells which have the <a href="#EGW_COL_DISABLED">EGW_COL_DISABLED</a>/<a href="#EGW_CELL_DISABLED">EGW_CELL_DISABLED</a>
+property set.</font></p>
+
+
+      </td>
+
+
+    </tr>
+
+
+    <tr>
+
+
+      <td width="217">
+      
+      <p><font color="#400080" face="Verdana" size="4"><a name="EGW_True">EGW_True</a></font>&nbsp;
+      </p>
+
+
+      </td>
+
+
+      <td width="747"><font face="Verdana">Use
+for functions requiring booleans (value=1)</font></td>
+
+
+    </tr>
+
+
+  
+  </tbody>
+</table>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> 
+</p>
+
+
+<hr>
+<p><font color="#400080" face="Verdana" size="4"><a name="Win32lib Compatibility">Win32lib Compatibility</a></font></p>
+
+
+<p><font face="Verdana">** to be completed (one day)
+with list of EuGrid functions to use instead of base Win32lib functions.</font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font> 
+</p>
+
+
+<hr>
+<p><font color="#400080" face="Verdana" size="4"><a name="Known Problems">Known Problems</a></font>
+</p>
+
+
+<p><font face="Verdana">** must surely be something
+here?&nbsp;</font></p>
+
+
+<p><font face="Verdana" size="1"><i><a href="#Top">Back to Top</a></i></font></p>
+
+
+</body>
+</html>

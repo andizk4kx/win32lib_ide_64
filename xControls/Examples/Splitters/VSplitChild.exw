@@ -1,0 +1,23 @@
+without warning
+include Win32Lib.ew
+include xControls.ew
+
+constant
+main		= create( Window, "", NULL, 0.25, 0.25, 0.5, 0.5, 0 ),
+childwin	= create( Window, "", main, 0.25, 0.25, 0.5, 0.5, {WS_CHILD,WS_VISIBLE,WS_CLIPSIBLINGS} ),
+
+GMID		= xControl( Geometry, "", childwin, 0, 0, 0, 0, 0, 0 ),
+pane1		= create( Window, "", childwin, 0, 0, 0, 0, {WS_CHILD,WS_VISIBLE,WS_CLIPSIBLINGS} ),
+vsplit		= xControl( VSplitter, "", childwin, 100, 0, 0, 0, 0, GMID ),
+pane2		= create( Window, "", childwin, 0, 0, 0, 0, {WS_CHILD,WS_VISIBLE,WS_CLIPSIBLINGS} )
+
+manage( GMID, pane1, {0,0}, {0,0}, {vsplit,0}, {1.0,0} )
+manage( GMID, pane2, {vsplit,0}, {0,0}, {1.0,0}, {1.0,0} )
+manage_now( GMID )
+
+-- set background colors for easy viewing
+setWindowBackColor( main, #0000FF )
+setWindowBackColor( pane1, #000000 )
+setWindowBackColor( pane2, #00FF00 )
+
+WinMain( main, Normal )

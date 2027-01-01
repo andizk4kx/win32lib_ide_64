@@ -1,0 +1,374 @@
+-- noah.exw
+--
+-- Example of using EuGrid for database editing
+--
+-- Phil Russell August 2002
+-- 
+-- Updated Feb 2004: small fixes + allow multiple select for delete
+
+include win32lib.ew
+include eugrid.ew
+include database.e
+include noah.e as noah
+without warning
+
+object void
+integer grid_edited grid_edited=EGW_False
+-- 130 Get bitmap
+constant bmpArk = loadBitmapFromFile( "ark.bmp" ),
+		 bmpHand = loadBitmapFromFile( "handr.bmp" )
+--*------------------------------------------------------*
+-- Create Window Items
+--*------------------------------------------------------*
+-- Windows
+constant
+MainWin			= create( Window, "Noah's Ark", 0, Default, Default, 580, 405, 0 ),
+Grid			= EGW_CreateGrid( MainWin, 10, 10, 550, 300, EGW_True ),
+NewButton		= create( PushButton, "&New Animal", MainWin, 10, 315, 85, 30, 0 ),
+SaveButton 		= create( PushButton, "&Save Changes", MainWin, 100, 315, 85, 30, 0 ),
+DeleteButton 	= create( PushButton, "&Delete Selected", MainWin, 190, 315, 85, 30, 0 ),
+ReloadButton 	= create( PushButton, "&Reload Data", MainWin, 280, 315, 85, 30, 0 )
+
+-- Menus
+constant
+FileMenu = create( Menu, "&File", MainWin, 0, 0, 0, 0, 0 ),
+    MenuNew     = create( MenuItem, "&New Animal",     FileMenu, 0,0,0,0,0 ),
+   	MenuSep1    = create( MenuItem, "-",        FileMenu, 0,0,0,0,0 ),
+   	MenuSave    = create( MenuItem, "&Save Changes",     FileMenu, 0,0,0,0,0 ),
+   	MenuSep2    = create( MenuItem, "-",        FileMenu, 0,0,0,0,0 ),
+   	MenuDelete  = create( MenuItem, "&Delete Selected",  FileMenu, 0,0,0,0,0 ),
+   	MenuSep3    = create( MenuItem, "-",        FileMenu, 0,0,0,0,0 ),
+   	MenuReload  = create( MenuItem, "&Reload Data",  FileMenu, 0,0,0,0,0 ),
+   	MenuSep4    = create( MenuItem, "-",        FileMenu, 0,0,0,0,0 ),
+   	MenuExit    = create( MenuItem, "E&xit",    FileMenu, 0,0,0,0,0 ),
+
+HelpMenu = create( Menu, "&Help", MainWin, 0, 0, 0, 0, 0 ),
+   	MenuAbout   = create( MenuItem, "&About...\tAlt+A", HelpMenu, 0,0,0,0,0 )
+
+-- Create Grid columns
+constant
+ColAnimal = EGW_AddColumn(Grid, "Animal", 100, EGW_LAST, EGW_EDIT, ANIMAL ),
+ColNumber = EGW_AddColumn(Grid, "Number ", 60, EGW_LAST, EGW_EDIT, NUMBER ),
+ColNotes  = EGW_AddColumn(Grid, "Notes", 265, EGW_LAST, EGW_EDIT, NOTES )
+
+-- Set grid attributes
+void = EGW_SetGridProperty(Grid, EGW_COL_HEADER_HEIGHT, 72)
+void = EGW_SetGridProperty(Grid, EGW_ROW_HEADER_WIDTH, 101)
+void = EGW_SetGridProperty(Grid, EGW_ROW_HEADER_BITMAP, bmpHand )
+void = EGW_SetGridProperty(Grid, EGW_ROW_SELECT, EGW_MULTIPLE)
+void = EGW_SetGridProperty(Grid, EGW_CELL_BORDER_COLOR, Black)
+void = EGW_SetGridProperty(Grid, EGW_NUMBER_FORMAT, "%0d")
+void = EGW_SetGridProperty(Grid, EGW_HIGHLIGHT_TEXT, EGW_True)
+
+-- Set column attributes
+void = EGW_SetColumnProperty(Grid, ColNumber, EGW_COL_ALIGN, EGW_RIGHT)
+void = EGW_SetColumnProperty(Grid, ColNumber, EGW_COL_DATATYPE, EGW_NUMBER)
+void = EGW_SetColumnProperty(Grid, ColNumber, EGW_COL_NUMFORMAT, "%-0d")
+
+--*------------------------------------------------------*
+-- NewAnimal: Add new animal record to grid
+--*------------------------------------------------------*
+procedure NewAnimal()
+    sequence cell
+    integer row
+
+    -- Get currently selected cell
+    cell = EGW_GetCurrentCell(Grid)
+
+    -- If ok to exit current cell
+    if not sendMessage(Grid, EGW_CELLCHANGE, cell[1], cell[2])
+    and not sendMessage(Grid, EGW_ROWCHANGE, cell[1], cell[2]) then
+
+    	-- Add new row
+		row = EGW_AddDataRow(Grid, EmptyGridRow, EGW_LAST)
+		void = EGW_SetDataRowFlag(Grid, row, EGW_ROW_NEW, EGW_True)
+
+		-- Go to it
+		void = EGW_ScrollToCell(Grid, EGW_LAST, ColAnimal)
+
+		-- Set grid edited flag
+		grid_edited=EGW_True
+
+		-- Repaint window
+		repaintWindow(Grid)
+
+	end if
+
+end procedure
+--*------------------------------------------------------*
+-- DeleteAnimal: Remove animal record from grid and db
+--*------------------------------------------------------*
+procedure DeleteAnimal()
+
+    sequence cell, dataset
+    object rowdata
+
+   	-- Give user the chance to bail out
+   	if IDNO =  message_box( "Delete selected Animal(s)?", "Noah's Ark", MB_ICONQUESTION + MB_YESNO ) then
+   		return
+   	end if
+
+   	-- Get dataset
+	dataset = EGW_UnloadData(Grid)
+		
+	-- 130 Find all selected rows and delete
+	for i=1 to length(dataset) do
+
+		if EGW_GetDataRowFlag(Grid, i, EGW_ROW_SELECTED) then
+	
+			-- Get data row
+			rowdata = EGW_GetDataRow(Grid, i)
+
+			-- If record has a key then it should be deleted from the db
+			if sequence(rowdata) and not equal(rowdata[KEY],{}) then
+				-- Delete row in db
+				void = noah:DeleteAnimalData(rowdata[KEY])
+			end if
+
+			-- Delete row in grid
+			void = EGW_DeleteDataRow(Grid, i)
+		end if
+	end for
+
+	repaintWindow(Grid)
+
+end procedure
+--*------------------------------------------------------*
+-- SaveChanges: Save new and edited records to db
+--*------------------------------------------------------*
+procedure SaveChanges()
+
+    sequence cell, dataset
+    object rowdata
+    atom newkey
+
+	-- Get currently selected cell
+    cell = EGW_GetCurrentCell(Grid)
+
+    -- If ok to exit current cell
+    if not sendMessage(Grid, EGW_CELLCHANGE, cell[1], cell[2])
+    and not sendMessage(Grid, EGW_ROWCHANGE, cell[1], cell[2]) then
+
+    	-- Get dataset
+		dataset = EGW_UnloadData(Grid)
+
+		-- Find all new or edited rows and save changes
+		for i=1 to length(dataset) do
+
+			if EGW_GetDataRowFlag(Grid, i, EGW_ROW_NEW)
+			or EGW_GetDataRowFlag(Grid, i, EGW_ROW_EDITED) then
+
+				-- Save changes to row
+				if sequence(dataset[i]) then
+					newkey=noah:SaveAnimalData(dataset[i])
+					if newkey>0 then
+						void=EGW_SetDataCellValue( Grid, i, KEY, newkey )
+					end if
+				end if
+
+				-- Reset row flags
+				void=EGW_SetDataRowFlag(Grid, i, EGW_ROW_NEW, EGW_False)
+				void=EGW_SetDataRowFlag(Grid, i, EGW_ROW_EDITED, EGW_False)
+
+			end if
+		end for
+		
+		-- Reset grid edited flag
+		grid_edited=EGW_False
+
+	end if
+
+	-- Repaint grid
+	repaintWindow(Grid)
+
+end procedure
+--*------------------------------------------------------*
+-- LoadData: Reload Database
+--*------------------------------------------------------*
+procedure LoadData()
+    sequence cell
+    integer row
+
+    cell = EGW_GetCurrentCell(Grid)
+
+    -- If ok to exit current cell
+   	if not sendMessage(Grid, EGW_CELLCHANGE, cell[1], cell[2])
+   	and not sendMessage(Grid, EGW_ROWCHANGE, cell[1], cell[2]) then
+
+    	-- Give user the chance to save changes if any pending
+    	if EGW_GetRowCount(Grid)>0
+    	and grid_edited
+    	and IDYES = message_box( "Save changes before reloading data?", "Noah's Ark", MB_ICONQUESTION + MB_YESNO ) then
+    		SaveChanges()
+    	end if
+	
+    	-- Reload dataset
+    	void = EGW_LoadData( Grid, GetAnimalData(), EGW_REPLACE)
+		void = EGW_SetCurrentCell( Grid, 1, ColAnimal )
+	
+		-- Reset grid edited flag
+		grid_edited=EGW_False
+	
+		-- Repaint window
+		repaintWindow(Grid)
+
+	end if
+
+end procedure
+--*------------------------------------------------------*
+-- AboutMenu: Display about box for app
+--*------------------------------------------------------*
+procedure AboutMenu()
+    integer result
+
+    result = message_box(   "An example of using EuGrid v1.3.1 \n" &
+    						"for database editing.\n\n" &
+    						"(c) Phil Russell 2003-5.", -- text
+                            "Noah's Ark",              			-- title
+                            MB_ICONINFORMATION+MB_TASKMODAL )   -- icon
+end procedure
+--*------------------------------------------------------*
+-- ExitMenu: Processing for File/Exit menu item
+--*------------------------------------------------------*
+procedure ExitMenu()
+    closeWindow( MainWin )
+end procedure
+--*------------------------------------------------------*
+-- onClickEvent: Process click messages
+--*------------------------------------------------------*
+procedure onClickEvent (atom self, atom event, sequence parms)
+
+	if self = NewButton or self = MenuNew then
+		NewAnimal()
+	elsif self = SaveButton or self = MenuSave then
+		SaveChanges()
+	elsif self = DeleteButton or self = MenuDelete then
+		DeleteAnimal()
+	elsif self = ReloadButton or self = MenuReload then
+		LoadData()
+	elsif self = MenuAbout then
+		AboutMenu()
+	elsif self = MenuExit then
+		ExitMenu()
+	end if
+
+end procedure
+--*------------------------------------------------------*
+-- Set menu options
+setHandler( {MenuNew, MenuSave, MenuDelete, MenuReload, MenuAbout, MenuExit}, w32HClick, routine_id("onClickEvent"))
+
+-- Set button behaviour
+setHandler( {NewButton, SaveButton, DeleteButton, ReloadButton}, w32HClick, routine_id("onClickEvent"))
+
+--*------------------------------------------------------*
+-- onGridEvent: Process messages for grid control
+--*------------------------------------------------------*
+procedure onGridEvent (atom self, atom event, sequence parms)
+	atom msg, wParam, lParam, row, col
+	object rowdata, cell
+
+	msg = parms[1]
+	wParam = parms[2]
+	lParam = parms[3]
+
+	-- User is trying to change the current cell
+	if msg = EGW_CELLCHANGE then
+
+		-- Save any pending changes for current cell to dataset
+		void = EGW_SaveCellData( Grid, EGW_GetCurrentCell(Grid) )
+
+		-- 130 Set grid edit flag if moving off non-header cell
+		if wParam>0 and lParam<0 and EGW_GetDataRowFlag(Grid, wParam, EGW_ROW_EDITED) then
+			grid_edited=EGW_True
+		end if
+
+	-- User is trying to change the row focus
+	elsif msg = EGW_ROWCHANGE then
+
+		-- Get data row
+		rowdata = EGW_GetDataRow(Grid, wParam)
+
+		-- Check that a valid animal name has been entered
+		if sequence(rowdata) and equal(rowdata[ANIMAL],"") then
+			void = message_box( "Error: Animal name must not be blank", "Noah's Ark", MB_ICONEXCLAMATION + MB_OK )
+			setFocus(Grid)
+			void=EGW_ScrollToCell(Grid, wParam, ColAnimal)
+			returnValue(EGW_True)
+		end if
+		repaintWindow(Grid)
+
+	-- Set attributes for individual cells as they are drawn
+	elsif msg=EGW_CELLFORMAT then
+
+		-- Get row number, column and row data
+		row = EGW_GetCellProperty(Grid, wParam, EGW_CELL_ROW)
+		col = EGW_GetCellProperty(Grid, wParam, EGW_CELL_COL_ID)
+		rowdata = EGW_GetDataRow(Grid, row)
+
+		-- If new or edited row & row not selected then display using blue text
+		if EGW_GetDataRowFlag(Grid, row, EGW_ROW_NEW)
+		or EGW_GetDataRowFlag(Grid, row, EGW_ROW_EDITED)
+		and not EGW_GetDataRowFlag(Grid, row, EGW_ROW_SELECTED) then
+			void=EGW_SetCellProperty(Grid, wParam, EGW_CELL_TEXT_COLOR, Blue)
+		end if
+		
+		-- If grid corner cell then put in bitmap
+		if row=0 and col=0 then
+			void=EGW_SetCellProperty(Grid, wParam, EGW_CELL_TEXT, "ark.bmp" )
+			void=EGW_SetCellProperty(Grid, wParam, EGW_CELL_DATATYPE, EGW_HEADER_BITMAP )
+			void=EGW_SetCellProperty(Grid, wParam, EGW_CELL_BITMAP_ROP, SRCCOPY )
+		end if
+
+	-- Validate keyboard input
+	elsif msg=EGW_CELLEDIT then
+		grid_edited=EGW_True
+		-- Only allow positive number of animals (plus delete & backspace)
+		if lParam = ColNumber
+		and not find( {wParam}, {"0","1","2","3","4","5","6","7","8","9", {VK_DELETE}, {VK_BACKSPACE}}) then
+			returnValue(EGW_True)
+		end if
+
+	-- If tabbing off last cell, insert new animal record
+	elsif msg=EGW_LASTCELLTAB then
+		NewAnimal()
+		returnValue(EGW_True)
+	end if
+
+end procedure
+setHandler(Grid, w32HEvent, routine_id("onGridEvent"))
+
+--*------------------------------------------------------*
+-- onCloseMainWin: Processing when app is closing
+--*------------------------------------------------------*
+procedure onCloseMainWin(atom self, atom event, sequence parms)
+    sequence cell
+    integer row, ret
+
+    -- Give user the chance to save changes if any pending
+    if grid_edited then
+    	ret = message_box( "Save changes before closing window?", "Noah's Ark", MB_ICONQUESTION + MB_YESNOCANCEL )
+    	if ret = IDYES then
+    		SaveChanges()
+    		-- If save failed then do not exit
+    		if grid_edited then
+    		   returnValue(EGW_True)
+    		end if
+		elsif ret = IDCANCEL then
+			returnValue(EGW_True)
+		end if
+    end if
+
+end procedure
+setHandler(MainWin, w32HClose, routine_id("onCloseMainWin"))
+--*------------------------------------------------------*
+--
+-- MAINLINE
+--
+-- Load animal data into grid
+LoadData()
+
+-- Open window
+WinMain( MainWin, Normal )
+
+-- Shut database
+CloseAnimalDB()

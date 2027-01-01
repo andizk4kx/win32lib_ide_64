@@ -1,0 +1,247 @@
+--System Tray Icon
+--23/June/2001
+--Thomas Parslow (PatRat)
+--patrat@rat-software.com
+
+-- updated 07/April/2003
+-- by Greg Haberek (g.haberek@comcast.net)
+-- now supports setHandler()
+
+
+--Yes, I am aware that it's called the Taskbar Notification Area but I've always called it the System Tray and I'm not gonna stop now so there! ;)
+include win32lib.ew
+constant SHELL32 = open_dll("shell32")
+constant Shell_NotifyIcon = define_c_func(SHELL32,"Shell_NotifyIconA",{C_ULONG,C_POINTER},C_INT)
+constant ExtractIcon = define_c_func(SHELL32,"ExtractIconA",{C_POINTER,C_POINTER,C_UINT},C_POINTER)
+constant NIM_ADD     = 0,
+         NIM_MODIFY  = 1,
+         NIM_DELETE  = 2,
+         NIF_MESSAGE = 1,
+         NIF_ICON    = 2,
+         NIF_TIP     = 4
+
+constant SM_SYSTRAY  = WM_USER + 5
+
+constant USER32 = open_dll("user32")
+constant CreateIconIndirect = define_c_func(USER32,"CreateIconIndirect",{C_POINTER},C_POINTER)
+
+sequence Ico
+Ico = {}
+sequence Tip
+Tip = {}
+sequence hWnd
+hWnd = {}
+sequence WinID
+WinID = {}
+sequence Event --routine ids for procedures that accept (index,event)
+Event = {}
+sequence Visible
+Visible = {}
+
+sequence OldonEvent --{winid,oldoneventhandler}
+OldonEvent = {}
+
+
+--how did i live without this function?:)
+function sub_find(object fnd, sequence in, integer sub_element)
+    for i = 1 to length(in) do
+        if equal(fnd,in[i][sub_element]) then
+            return i
+        end if
+    end for
+    return 0
+end function
+
+-- 64 bit: hWnd at 8, uID at 16, uFlags at 20, uCallbackMessage at 24, hIcon at 32, szTip at 40
+constant sizeofNOTIFYICONDATA = 40+64
+function struct_NOTIFYICONDATA(atom hwnd, atom id, object flags, atom callbackmessage, atom icon, object tip)
+    atom mem
+    
+    if sequence(flags) then
+        flags = or_all(flags)
+    end if
+    mem = allocate(sizeofNOTIFYICONDATA)
+    --cbSize
+    mem_set(mem,0,sizeofNOTIFYICONDATA)
+    poke4(mem,sizeofNOTIFYICONDATA)
+    --hWnd
+    poke_pointer(mem+8,hwnd)
+    --uID
+    poke4(mem+16,id)
+    --uFlags
+    poke4(mem+20,flags)
+    --uCallbackMessage
+    poke4(mem+24,callbackmessage)
+    --hIcon
+    poke_pointer(mem+32,icon)
+    --szTip
+    poke(mem+40,repeat(0,64))
+    if sequence(tip) then
+        if length(tip) > 63 then
+            tip = tip[1..63]
+        end if
+        poke(mem+40,tip)
+    end if
+    
+
+    return mem
+end function
+
+procedure Update(integer index)
+    atom lpdata
+    lpdata = struct_NOTIFYICONDATA(hWnd[index],index,{NIF_ICON,NIF_TIP},0,Ico[index],Tip[index])
+    if c_func(Shell_NotifyIcon,{NIM_MODIFY,lpdata}) then end if
+    free(lpdata)
+end procedure
+
+--procedure onevent( integer event, atom wParam, atom lParam)
+procedure onevent( integer self, integer msg, sequence params )
+
+    integer event
+    atom wParam, lParam
+
+    event = params[1]
+    wParam = params[2]
+    lParam = params[3]
+    
+    if event = SM_SYSTRAY then
+        if wParam > 0 and wParam <= length(hWnd) then
+            if Event[wParam] != -1 then
+                call_proc(Event[wParam],{wParam,lParam})
+            end if
+        end if
+    end if
+
+--	--Pass the event on
+--	loc = sub_find(getSelf(),OldonEvent,1)
+--	if loc and OldonEvent[loc][2] != -1 then
+--		call_proc(OldonEvent[loc][2],{event,wParam,lParam})
+--	end if
+
+end procedure
+
+global function systray_Create(integer winid) 
+atom hwnd
+sequence handler_ids
+
+    hwnd = getHandle(winid)
+    hWnd &= hwnd
+    Event &= -1
+    Ico &= 0
+    Tip = append(Tip,"")
+    Visible &= 0
+    WinID &= winid
+
+    -- link our event handler and any existing handler
+    handler_ids = getHandler( winid, w32HEvent )
+    setHandler( winid, w32HEvent, routine_id("onevent") & handler_ids )
+    
+    return length(hWnd)
+end function
+
+global procedure systray_Show(integer index)
+    atom lpdata
+--	if onEvent[WinID[index]] != routine_id("onevent") then
+--		if not sub_find(WinID[index],OldonEvent,1) then
+--			OldonEvent = append(OldonEvent,{WinID[index],onEvent[WinID[index]]})
+--		end if
+--		onEvent[WinID[index]] = routine_id("onevent")
+--	end if
+
+    if not Visible[index] then      
+        lpdata = struct_NOTIFYICONDATA(hWnd[index],index,{NIF_MESSAGE,NIF_ICON,NIF_TIP},SM_SYSTRAY,Ico[index],Tip[index])
+        if c_func(Shell_NotifyIcon,{NIM_ADD,lpdata}) then end if
+        free(lpdata)
+        Visible[index] = 1
+    end if
+end procedure
+
+global procedure systray_Hide(integer index)
+    atom lpdata
+    if Visible[index] then
+        lpdata = struct_NOTIFYICONDATA(hWnd[index],index,{NIF_ICON,NIF_TIP},0,0,0)
+        if c_func(Shell_NotifyIcon,{NIM_DELETE,lpdata}) then end if
+        free(lpdata)
+        Visible[index] = 0
+    end if
+end procedure
+
+global procedure systray_SetTip(integer index, sequence tip)
+    if length(tip) > 63 then
+        tip = tip[1..63]
+    end if      
+    if not equal(Tip[index],tip) then
+        Tip[index] = tip
+        Update(index)
+    end if
+end procedure
+
+global function systray_LoadIcon(sequence icon) 
+    atom pstr,hicon
+    pstr = allocate_string(icon)
+    hicon = c_func(ExtractIcon,{0,pstr,0})
+    free(pstr)
+    return hicon
+end function
+
+global procedure systray_SetIcon(integer index, object icon)
+    if not equal(icon,Ico[index]) then
+        if sequence(icon) then
+            icon = systray_LoadIcon(icon)
+        end if
+        Ico[index] = icon
+        Update(index)
+    end if
+end procedure
+
+global procedure systray_SetEvent(integer index, atom rid)
+    Event[index] = rid
+end procedure
+
+--create a 16 color icon from a bitmap, mask color is {255,0,255}
+--NOTE: This function can only create 16 color icons, bitmaps can be supplied with more but they will be converted
+global function systray_Bitmap2Icon(atom src) --src must be a bitmap
+    atom maskDC, srcDC,hMaskBmp,hMaskPrevBmp,Success,OrigColor
+    
+    sequence size
+    
+    atom ICONINFO
+    
+    atom ret
+    
+    size = getCtlSize( src )
+    
+    srcDC = getDC(src)
+    maskDC = w32Func( xCreateCompatibleDC, {srcDC} )
+    -- Create monochrome bitmaps for the mask-related bitmaps:
+    hMaskBmp = w32Func( xCreateBitmap, {size[1], size[2], 1, 1, 0} )
+    
+    hMaskPrevBmp = w32Func( xSelectObject, {maskDC, hMaskBmp} )
+
+
+    -- Create mask: set background color of source to transparent color.
+    OrigColor = w32Func( xSetBkColor, {srcDC, rgb(255,0,255)} )
+    Success = w32Func( xBitBlt, {maskDC, 0, 0, size[1], size[2], srcDC, 0, 0, SRCCOPY} )
+        
+    -- restore the original color
+    Success = w32Func( xSetBkColor, {srcDC, OrigColor} )
+    
+    Success = w32Func( xSelectObject, {maskDC, hMaskPrevBmp} )
+    Success = w32Func( xDeleteDC, {maskDC} )
+    
+    ----
+    -- 64 bit: hbmMask at 16, hbmColor at 24
+    ICONINFO = allocate(32)
+    --{bool icon, hotspotx,hotspoty,hbmMask,hbmColor)
+    releaseDC(src)
+    poke4(ICONINFO,{1,0,0,0})
+    -- src: bitmap handle or (new) id of a Pixmap
+    if validId(src) then
+        src = getHandle(src)
+    end if
+    poke_pointer(ICONINFO+16,{hMaskBmp,src})
+    ret = c_func(CreateIconIndirect,{ICONINFO})
+    free(ICONINFO)
+    Success = w32Func( xDeleteObject, {hMaskBmp} )
+    return ret
+end function

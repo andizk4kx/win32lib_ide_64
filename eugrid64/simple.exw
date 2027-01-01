@@ -1,0 +1,115 @@
+-- simple.exw
+--
+-- Basic EuGrid example
+--
+-- Phil Russell August 2002
+without warning
+
+include win32lib.ew
+include	eugrid.ew
+
+atom		void
+integer		grid1, grid2, colname, coldob, colphone, colemail, colnavkey, coltext
+
+constant testdata =
+{
+	{"Nobby Wombat",	"23-04-66",	"01273 772244",	"nobby@aol.com"		},
+	{"Benny Bear", 		"01-05-77", "0181 123456",	"benny@aol.com"		},
+	{"Carl Cat", 		"22-07-92", "01273 665544",	"carlcat@aol.com"	},
+	{"Winnie Wallaby",	"20-05-54", "0208 6772555",	"winnie@aol.com"	},
+	{"Sid Snake", 		"17-09-01", "01273 998877",	"sid@aol.com"		},
+	{"Fred Frog", 		"05-12-95", "01273 010101",	"fred@frog.com"		},
+	{"Steve Sheep", 	"17-09-01", "01273 498857",	"steve@aol.com"		},
+	{"Dennis Dog", 		"12-09-55", "01273 999999",	"dennis@aol.com"	},
+	{"Bjorn Badger", 	"02-11-88", "09191 224455",	"bjorn@virgin.net"	},
+	{"Pete Platypus",	"02-02-77", "0208 1996678",	"pete@aol.com"		},
+	{"Velma Vole", 		"10-09-43", "01273 121212",	"velma@aol.com"		},
+	{"Eric Bison", 		"17-12-66", "01273 202020",	"eric@bison.com"	},
+	{"Percy Pig", 		"23-09-49", "01273 554433",	"hogboy@aol.com"	},
+	{"Bill Beetle", 	"13-10-84", "01203 191919",	"creepy@aol.com"	}
+}
+
+constant navdata =
+{
+	{"GRID NAVIGATION:", ""},
+	{"Up Arrow", "Move up one row"},
+	{"Down Arrow", "Move down one row"},
+	{"Tab", "Move to next cell"},
+	{"Shift+Tab", "Move to previous cell"},
+	{"Page Up", "Display previous page of records"},
+	{"Page Down", "Display next page of records"},
+	{"Mouse 1", "Use scroll bars to move through rows and columns"},
+	{"Mouse 2", "Click on right column header margins to resize"},
+	{"Mouse Wheel", "Use to move up and down through rows (Win98, 2K, XP only)"},
+	{"Control+Tab", "Move to next child window"},
+	{"Shift+Control+Tab", "Move to prior child window"}
+}
+--*------------------------------------------------------*
+-- Top level window
+--*------------------------------------------------------*
+-- WS_OVERLAPPEDWINDOW: replicates default window style
+-- WS_CLIPCHILDREN: stops flicker on resize
+constant MainWin = create( Window, "EuGrid Demo", 0, 50, 50, 480, 400, {WS_OVERLAPPEDWINDOW, WS_CLIPCHILDREN} )
+
+--*------------------------------------------------------*
+-- First grid window
+--*------------------------------------------------------*
+-- Create grid, create parms=(parent, x, y, width, height, show_window)
+grid1 = EGW_CreateGrid( MainWin, 10, 15, 450, 200, EGW_True )
+
+-- Set row header to display row number
+void	 = EGW_SetGridProperty( grid1, EGW_ROW_HEADER_DATACOL, EGW_ROWNUM )
+
+-- Name column - static text, left-aligned by default
+colname	 = EGW_AddColumn( grid1, "Name (Static)", 100, EGW_LAST, EGW_STATIC, 1 )
+void 	 = EGW_SetColumnProperty( grid1, colname, EGW_COL_WIDTH, 75 )
+
+-- Date of Birth column, editable + right aligned
+coldob = EGW_AddColumn( grid1, "DOB", 100, EGW_LAST, EGW_EDIT, 2 )
+void 	 = EGW_SetColumnProperty( grid1, coldob, EGW_COL_ALIGN, EGW_RIGHT )
+
+-- Phone Number column, non-editable but selectable, center-aligned
+colphone = EGW_AddColumn( grid1, "Phone", 100, EGW_LAST, EGW_EDIT, 3 )
+void 	 = EGW_SetColumnProperty( grid1, colphone, EGW_COL_ALIGN, EGW_CENTER )
+-- Set to maximum of 10 characters
+void 	 = EGW_SetColumnProperty( grid1, colphone, EGW_COL_MAXCHARS, 10 )
+
+-- Email Address column, editable, left aligned by default
+colemail = EGW_AddColumn( grid1, "Email", 125, EGW_LAST, EGW_EDIT, 4 )
+
+-- Load dataset into grid1
+void = EGW_LoadData( grid1, testdata, EGW_REPLACE )
+
+--*------------------------------------------------------*
+-- Second grid window containing navigation instructions
+--*------------------------------------------------------*
+-- Create grid window
+grid2 = EGW_CreateGrid( MainWin, 10, 235, 450, 125, EGW_True )
+
+-- Don't display grid lines
+void = EGW_SetGridProperty( grid2, EGW_LINE_COLOR, BrightWhite )
+void = EGW_SetGridProperty( grid2, EGW_NULL_GRID_COLOR, BrightWhite )
+
+-- Don't show box around current cell
+void = EGW_SetGridProperty( grid2, EGW_CELL_BORDER, EGW_False )
+
+-- Show text in blue
+void = EGW_SetGridProperty( grid2, EGW_TEXT_COLOR, Blue )
+
+-- Don't display headers
+void = EGW_SetGridProperty( grid2, EGW_ROW_HEADER_WIDTH, 0 )
+void = EGW_SetGridProperty( grid2, EGW_COL_HEADER_HEIGHT, 0 )
+
+-- Navigation key column
+colnavkey 	= EGW_AddColumn( grid2, "", 125, EGW_LAST, EGW_STATIC, 1)
+
+-- Description column
+coltext 	= EGW_AddColumn( grid2, "", 300, EGW_LAST, EGW_STATIC, 2)
+
+-- Load dataset into grid1
+void = EGW_LoadData( grid2, navdata, EGW_REPLACE )
+
+--*------------------------------------------------------*
+-- Open main window
+--*------------------------------------------------------*-----------------------------------------------------------------------------
+WinMain( MainWin, Normal  )
